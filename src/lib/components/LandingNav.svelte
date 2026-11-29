@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Menu, X } from '@lucide/svelte';
 	import Logo from './Logo.svelte';
+	import ThemeToggle from './ThemeToggle.svelte';
 	import { session } from '$lib/stores/session';
 
 	let open = $state(false);
@@ -22,6 +23,7 @@
 			{/each}
 		</nav>
 		<div class="hidden items-center gap-2 sm:flex">
+			<ThemeToggle />
 			{#if $session.user}
 				<a href="/app" class="btn btn-primary btn-sm">Go to dashboard</a>
 			{:else}

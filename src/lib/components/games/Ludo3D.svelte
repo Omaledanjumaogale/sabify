@@ -108,8 +108,9 @@
 
 	function buildScene() {
 		if (!host) return;
-		renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-		renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+		const smallScreen = Math.min(window.innerWidth, window.innerHeight) <= 700;
+				renderer = new THREE.WebGLRenderer({ antialias: !smallScreen, alpha: true, powerPreference: 'high-performance' });
+				renderer.setPixelRatio(smallScreen ? Math.min(devicePixelRatio, 1.5) : Math.min(devicePixelRatio, 2));
 		renderer.setSize(host.clientWidth, host.clientHeight);
 		host.appendChild(renderer.domElement);
 		scene = new THREE.Scene();

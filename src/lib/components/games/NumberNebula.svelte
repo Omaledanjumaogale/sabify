@@ -138,12 +138,13 @@
 	onMount(() => {
 		if (!host) return;
 		let renderer: THREE.WebGLRenderer;
+		const smallScreen = Math.min(window.innerWidth, window.innerHeight) <= 700;
 		try {
-			renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+			renderer = new THREE.WebGLRenderer({ antialias: !smallScreen, alpha: true, powerPreference: 'high-performance' });
 		} catch {
 			return;
 		}
-		renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+		renderer.setPixelRatio(smallScreen ? Math.min(devicePixelRatio, 1.5) : Math.min(devicePixelRatio, 2));
 		renderer.setSize(host.clientWidth, host.clientHeight);
 		host.appendChild(renderer.domElement);
 

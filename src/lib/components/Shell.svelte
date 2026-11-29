@@ -34,6 +34,7 @@
 	import { level, levelProgress, progress, rankTitle } from '$lib/stores/progress';
 	import { myPresence, onlineCount } from '$lib/stores/presence';
 	import PresenceDot from './PresenceDot.svelte';
+	import ThemeToggle from './ThemeToggle.svelte';
 	import { notifications } from '$lib/data/seed';
 
 	type NavItem = { label: string; href: string; icon: Component; exact?: boolean };
@@ -250,6 +251,10 @@
 				<span class="flex-1">{$onlineCount} players online now</span>
 				<span class="text-[0.6rem] font-semibold text-white/40">{$myPresence === 'online' ? 'you: in app' : $myPresence === 'away' ? 'you: away' : 'you: offline'}</span>
 			</a>
+			<div class="flex items-center justify-between rounded-xl bg-white/[0.06] px-3 py-2">
+				<span class="text-[0.66rem] font-bold text-white/60">Appearance</span>
+				<ThemeToggle variant="dark" />
+			</div>
 			<button class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[0.8rem] font-bold text-white/55 transition hover:bg-white/[0.07] hover:text-white" onclick={signOut}>
 				<LogOut size={17} /> Sign out
 			</button>
@@ -280,7 +285,8 @@
 							<Flame size={14} /> {$progress.streak}
 						</span>
 					{/if}
-					<div class="relative">
+						<ThemeToggle />
+						<div class="relative">
 						<button class="btn btn-ghost btn-icon relative" onclick={() => (bellOpen = !bellOpen)} aria-label="Notifications">
 							<Bell size={18} />
 							<span class="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-coral ring-2 ring-cream"></span>

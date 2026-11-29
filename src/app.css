@@ -610,6 +610,48 @@ select.input {
 	animation: pulse-ring 2.2s infinite;
 }
 
+/* ---------- Touch & tap responsiveness ----------
+   Instant taps on every device: no grey tap flash, no double-tap-zoom
+   delay on buttons/links, no iOS zoom-on-focus in inputs. */
+html {
+	-webkit-tap-highlight-color: transparent;
+	tap-highlight-color: transparent;
+}
+a,
+button,
+[role='button'],
+input,
+select,
+textarea,
+label,
+summary,
+canvas {
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+}
+button,
+[role='button'],
+.chip,
+.btn {
+	-webkit-user-select: none;
+	user-select: none;
+}
+/* Touch devices: hover lift never sticks after a tap. */
+@media (hover: none) {
+	.btn:hover,
+	.card-hover:hover {
+		transform: none;
+	}
+}
+/* iOS zooms into any focused input below 16px — keep forms calm on phones. */
+@media (max-width: 640px) {
+	input,
+	select,
+	textarea {
+		font-size: 16px !important;
+	}
+}
+
 .press {
 	transition: transform 120ms ease;
 }
@@ -644,4 +686,129 @@ select.input {
 	from {
 		opacity: 0;
 	}
+}
+
+/* ---------- Dark theme ----------
+   Token flips first (Tailwind v4 utilities read these vars), then targeted
+   overrides for the arbitrary-hex utilities used across the app. Dark
+   gradients (heroes, 3D game panels) stay untouched - they already carry
+   their own light text. */
+.dark {
+	color-scheme: dark;
+	--page: #0c1712;
+	--surface: #14231c;
+	--line: #293c31;
+	--muted: #a3b8ac;
+
+	--color-cream: #0e1a14;
+	--color-cloud: #16261e;
+	--color-sand: #1a2b23;
+	--color-slate: #a3b8ac;
+	--color-forest: #2ea06c;
+	--color-moss: #7fe3a8;
+
+	--shadow-soft: 0 18px 50px -24px rgba(0, 0, 0, 0.65);
+	--shadow-lift: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+}
+
+.dark body {
+	color: #e8f1ea;
+}
+
+/* Base text tones */
+.dark .text-ink { color: #e8f1ea; }
+.dark .text-\[\#3f564b\], .dark .text-\[\#2f4a3d\], .dark .text-\[\#466055\] { color: #c3d5c9; }
+.dark .text-\[\#0b6b45\] { color: #7ee0a8; }
+.dark .text-\[\#256b16\] { color: #a8ef77; }
+.dark .text-\[\#a23c17\], .dark .text-\[\#b42318\] { color: #ffa49a; }
+.dark .text-\[\#7a4f00\], .dark .text-\[\#a27000\] { color: #ffd27a; }
+.dark .text-\[\#0a6486\] { color: #8fdcff; }
+
+/* Surfaces */
+.dark .bg-white { background-color: #16261e; }
+.dark .bg-\[\#fbf8ef\] { background-color: #0e1a14; }
+.dark .bg-\[\#f7f5ec\], .dark .bg-\[\#f7f5ed\], .dark .bg-\[\#faf8f0\], .dark .bg-\[\#f1eee3\],
+.dark .bg-\[\#f4f1e4\], .dark .bg-\[\#f4f8ec\], .dark .bg-\[\#fafcf5\], .dark .bg-\[\#ece9dd\],
+.dark .bg-\[\#f2f7e8\], .dark .bg-\[\#e5e0d1\] { background-color: #1a2b23; }
+
+/* Colour washes stay colourful, just darker */
+.dark .bg-\[\#e9fbf1\] { background-color: rgba(16, 185, 129, 0.12); }
+.dark .bg-\[\#eaf8ff\] { background-color: rgba(89, 200, 245, 0.12); }
+.dark .bg-\[\#f0edff\] { background-color: rgba(124, 108, 246, 0.16); }
+.dark .bg-\[\#fff4d2\], .dark .bg-\[\#fff8e8\] { background-color: rgba(255, 197, 61, 0.13); }
+.dark .bg-\[\#fff0ee\], .dark .bg-\[\#fff1ee\], .dark .bg-\[\#fff1e6\] { background-color: rgba(255, 107, 94, 0.12); }
+.dark .bg-\[\#f2fbdf\], .dark .bg-\[\#eef6df\] { background-color: rgba(201, 242, 107, 0.1); }
+.dark .bg-\[\#eef6ef\] { background-color: rgba(255, 255, 255, 0.06); }
+.dark .hover\:bg-\[\#eef6ef\]:hover, .dark .hover\:bg-\[\#f7f5ed\]:hover { background-color: rgba(255, 255, 255, 0.07); }
+
+/* Borders */
+.dark .border-\[\#eee9dc\], .dark .border-\[\#e3ddca\], .dark .border-\[\#e5e0d1\],
+.dark .border-\[\#e9e4d6\], .dark .border-\[\#e7e2d3\], .dark .border-\[\#e1dccd\],
+.dark .border-\[\#e8e3d4\], .dark .border-\[\#d8d3c2\], .dark .border-\[\#ddd8c8\],
+.dark .border-\[\#c9d7b8\], .dark .border-\[\#dfe7e2\], .dark .border-\[\#e6e2d5\] { border-color: rgba(255, 255, 255, 0.1); }
+.dark .border-\[\#0b6b45\] { border-color: rgba(126, 224, 168, 0.45); }
+.dark .divide-\[\#f4f1e6\] > :not(:last-child),
+.dark .divide-\[\#eee9dc\] > :not(:last-child) { border-color: rgba(255, 255, 255, 0.08); }
+
+
+/* Opacity variants of themed surfaces (headers, overlays) */
+.dark .bg-\[\#fbf8ef\]\/80 { background-color: rgba(10, 20, 15, 0.82); }
+.dark .bg-\[\#fbf8ef\]\/95 { background-color: rgba(13, 25, 19, 0.96); }
+.dark .border-\[\#e8e3d4\]\/70 { border-color: rgba(255, 255, 255, 0.1); }
+.dark .text-\[\#3f564b\]\/80 { color: rgba(195, 213, 201, 0.8); }
+.dark .text-\[\#7a4f00\]\/75 { color: rgba(255, 210, 122, 0.75); }
+.dark .text-\[\#4a3500\]\/80 { color: rgba(255, 210, 122, 0.8); }
+.dark .text-\[\#256b16\]\/70 { color: rgba(168, 239, 119, 0.7); }
+.dark .text-\[\#0a6486\]\/70 { color: rgba(143, 220, 255, 0.7); }
+
+/* Component classes */
+.dark .chip { background: #1a2b23; color: #c3d5c9; }
+.dark .input { background: #0f1d16; border-color: rgba(255, 255, 255, 0.14); }
+.dark .input::placeholder { color: #7b9184; }
+.dark .pill { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.25); color: #8fe6b4; }
+.dark .pill-gold { background: rgba(255, 197, 61, 0.13); color: #ffd27a; border-color: rgba(255, 197, 61, 0.3); }
+.dark .pill-coral { background: rgba(255, 107, 94, 0.13); color: #ffa49a; border-color: rgba(255, 107, 94, 0.3); }
+.dark .pill-sky { background: rgba(89, 200, 245, 0.13); color: #8fdcff; border-color: rgba(89, 200, 245, 0.3); }
+.dark .pill-grape { background: rgba(124, 108, 246, 0.16); color: #c5bdff; border-color: rgba(124, 108, 246, 0.32); }
+.dark .btn-ghost { border-color: rgba(255, 255, 255, 0.18); color: #e8f1ea; }
+.dark .btn-ghost:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.32); }
+.dark .btn-danger { background: rgba(255, 107, 94, 0.12); color: #ffa49a; border-color: rgba(255, 107, 94, 0.3); }
+.dark .soft { background: #1a2b23; border-color: #2a3d33; }
+.dark .panel { background: rgba(15, 27, 21, 0.72); border-color: rgba(255, 255, 255, 0.09); }
+.dark .nav-link { color: #b9cdc1; }
+.dark .nav-link:hover { background: rgba(255, 255, 255, 0.07); color: #d9e8de; }
+.dark .label { color: #c3d5c9; }
+.dark .progress-track { background: #22352b; }
+.dark .shimmer { background: linear-gradient(100deg, #1a2b23 20%, #22352b 40%, #1a2b23 60%); background-size: 200% 100%; }
+
+/* Tinted cards become dark colour washes */
+.dark .tint-lime { background: linear-gradient(145deg, rgba(201, 242, 107, 0.16), rgba(201, 242, 107, 0.06)); }
+.dark .tint-gold { background: linear-gradient(145deg, rgba(255, 197, 61, 0.18), rgba(255, 197, 61, 0.07)); }
+.dark .tint-sky { background: linear-gradient(145deg, rgba(89, 200, 245, 0.16), rgba(89, 200, 245, 0.06)); }
+.dark .tint-coral { background: linear-gradient(145deg, rgba(255, 107, 94, 0.16), rgba(255, 107, 94, 0.06)); }
+.dark .tint-grape { background: linear-gradient(145deg, rgba(124, 108, 246, 0.18), rgba(124, 108, 246, 0.07)); }
+
+/* Marketing hero mesh + decorative grids */
+.dark .mesh-hero {
+	background:
+		radial-gradient(60% 70% at 12% 10%, rgba(201, 242, 107, 0.14), transparent 60%),
+		radial-gradient(45% 55% at 88% 15%, rgba(89, 200, 245, 0.12), transparent 60%),
+		radial-gradient(55% 65% at 75% 85%, rgba(255, 197, 61, 0.1), transparent 62%),
+		linear-gradient(150deg, #0c1712 0%, #101f18 45%, #0e1a14 100%);
+}
+.dark .grid-bg {
+	background-image:
+		linear-gradient(rgba(201, 242, 107, 0.07) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(201, 242, 107, 0.07) 1px, transparent 1px);
+}
+.dark .dot-bg {
+	background-image: radial-gradient(rgba(201, 242, 107, 0.18) 1.2px, transparent 1.2px);
+}
+
+.dark ::selection {
+	background: var(--color-lime);
+	color: #082018;
+}
+.dark :focus-visible {
+	outline-color: #7ee0a8;
 }

@@ -44,8 +44,7 @@ export async function celebrate(colors = ['#c9f26b', '#ffc53d', '#59c8f5', '#ff6
 			particleCount: 90,
 			spread: 80,
 			origin: { y: 0.65 },
-			colors,
-			disableForReducedMotion: true
+			colors
 		});
 	} catch {
 		/* optional */
