@@ -171,7 +171,7 @@
 				</button>
 			</div>
 			{#if step === 3}
-				<p class="mt-2 flex items-center justify-center gap-1 text-[0.62rem] font-semibold text-slate"><Sparkles size={11} /> Free plan starts now. Upgrade for ₦5,000/month anytime.</p>
+				<p class="mt-2 flex items-center justify-center gap-1 text-[0.62rem] font-semibold text-slate"><Sparkles size={11} /> Free plan starts now. Pay ₦100 any day for a full 24-hour Day Pass.</p>
 			{/if}
 		</div>
 	</div>

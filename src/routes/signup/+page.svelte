@@ -46,7 +46,7 @@
 		<div class="relative mx-auto max-w-md">
 			<Mascot size={160} expression="cheer" float />
 			<h1 class="mt-6 display text-4xl font-semibold leading-[1.02]">Start free.<br />Stay curious.</h1>
-			<p class="mt-3 text-sm leading-relaxed text-white/55">No card needed. Your first lesson, game and quest are waiting. Unlock everything later for ₦5,000/month.</p>
+			<p class="mt-3 text-sm leading-relaxed text-white/55">No card needed. Your first lesson, game and quest are waiting. Pay ₦100 any day for a full 24-hour Day Pass.</p>
 			<div class="mt-6 space-y-2.5">
 				{#each ['Two free lessons every week', 'Two learning games included', 'Daily streak, XP and badges', 'Upgrade or cancel anytime'] as f}
 					<div class="flex items-center gap-2 text-sm font-semibold text-white/70"><Check size={15} class="text-lime" /> {f}</div>
@@ -139,7 +139,7 @@
 				<button class="btn btn-ghost mt-2 w-full" onclick={demo}>Skip and explore the demo</button>
 			{/if}
 
-			<p class="mt-6 text-center text-[0.6rem] font-semibold text-slate">Child-safe by design · NERDC aligned · ₦5,000/month when you upgrade</p>
+			<p class="mt-6 text-center text-[0.6rem] font-semibold text-slate">Child-safe by design · NERDC aligned · ₦100 Day Pass · Sabi Keys for families & schools</p>
 		</div>
 	</div>
 </div>

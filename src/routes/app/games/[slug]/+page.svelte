@@ -9,6 +9,14 @@
 	import QuizArena from '$lib/components/games/QuizArena.svelte';
 	import LogicLab from '$lib/components/games/LogicLab.svelte';
 	import MoneyQuest from '$lib/components/games/MoneyQuest.svelte';
+	import MiniSudoku from '$lib/components/games/MiniSudoku.svelte';
+	import Tango from '$lib/components/games/Tango.svelte';
+	import Queens from '$lib/components/games/Queens.svelte';
+	import Crossclimb from '$lib/components/games/Crossclimb.svelte';
+	import Pinpoint from '$lib/components/games/Pinpoint.svelte';
+	import Chess3D from '$lib/components/games/Chess3D.svelte';
+	import Ludo3D from '$lib/components/games/Ludo3D.svelte';
+	import JujuCards from '$lib/components/games/JujuCards.svelte';
 
 	let slug = $derived($page.params.slug ?? '');
 	let game = $derived(getGame(slug));
@@ -30,6 +38,22 @@
 	<LogicLab />
 {:else if slug === 'money-quest'}
 	<MoneyQuest />
+{:else if slug === 'mini-sudoku'}
+	<MiniSudoku />
+{:else if slug === 'tango'}
+	<Tango />
+{:else if slug === 'queens'}
+	<Queens />
+{:else if slug === 'crossclimb'}
+	<Crossclimb />
+{:else if slug === 'pinpoint'}
+	<Pinpoint />
+{:else if slug === 'chess-3d'}
+	<Chess3D />
+{:else if slug === 'ludo-3d'}
+	<Ludo3D />
+{:else if slug === 'juju-cards'}
+	<JujuCards />
 {:else}
 	<EmptyState title="Game not found" body="That game may have moved. Head back to the arcade and pick a new challenge." cta="Back to arcade" href="/app/games" emoji="🎮" />
 {/if}

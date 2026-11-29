@@ -316,8 +316,16 @@ export const faqs = [
 		a: 'Yes. Core pathways are mapped to NERDC learning objectives for Primary and JSS, with WAEC/JAMB-style practice for senior learners. You can also switch to Common Core, UK National, Cambridge or IB alignment from your profile.'
 	},
 	{
-		q: 'What does ₦5,000 per month include?',
-		a: 'One learner profile gets unlimited lessons, all seven learning games, daily quizzes, the AI study buddy, offline-friendly resources and weekly progress reports. The Family plan covers up to four learners for ₦12,000 per month. Schools get seat-based pricing.'
+		q: 'What does the ₦100 Day Pass include?',
+		a: 'Everything — for 24 hours. Unlimited lessons, ALL 15 games, daily puzzles (Mini Sudoku, Tango, Queens, Crossclimb, Pinpoint), 3D Chess and Ludo, the AI study buddy and weekly parent reports. It locks itself when the 24 hours end; pay ₦100 again any day you want to play.'
+	},
+	{
+		q: 'How do Sabi Keys work for families and schools?',
+		a: 'Family Plus (₦5,000/month) and School plans give the owner a Sabi Key — a short code. Family members or students paste it once and they are on the plan instantly, sharing the same expiry date. When the plan expires or is cancelled, every key locks automatically.'
+	},
+	{
+		q: 'How many students can a School plan carry?',
+		a: 'School (₦10,000/month) carries up to 150 students on one plan. School XL (₦20,000/month) carries between 1 and 500 students. Seat usage is tracked live and keys stop working when the seats are full or the plan expires.'
 	},
 	{
 		q: 'Can my child use it on a phone?',
@@ -337,45 +345,49 @@ export const faqs = [
 	}
 ];
 
+/** Sabi Keys are shareable plan codes: the owner shares them, members paste
+ *  them to join the plan, and everything locks when the plan expires. */
+export const SEAT_LIMITS = { school: 150, 'school-xl': 500 } as const;
+
 export const pricingPlans = [
 	{
-		id: 'free',
-		name: 'Explorer',
-		price: 0,
-		cadence: 'forever',
-		description: 'Try the universe with no card needed.',
-		features: ['1 learner profile', '2 lessons per week', '2 learning games', 'Daily streak & XP', 'Community leaderboard'],
-		cta: 'Start free',
-		highlight: false
-	},
-	{
-		id: 'family',
-		name: 'Family',
-		price: 5000,
-		cadence: 'per month',
-		description: 'Everything a curious learner needs, all month.',
-		features: ['1 learner profile included', 'Unlimited lessons & all 7 games', 'AI study buddy', 'Daily quizzes & exam practice', 'Weekly parent report', 'Offline mode & mobile app', 'Cancel anytime'],
-		cta: 'Choose Family',
+		id: 'sabi-day',
+		name: 'Sabi Day Pass',
+		price: 100,
+		cadence: 'per 24 hours',
+		description: 'One small payment. One full day of everything.',
+		features: ['Everything in one day pass', 'Unlimited lessons & ALL 15 games', 'AI study buddy (Agnes AI)', 'Daily quizzes & exam practice', 'Daily puzzles: Sudoku, Tango, Queens, Chess, Ludo', 'Weekly parent report', 'Locked automatically after 24 hours'],
+		cta: 'Pay ₦100 · play for 24 hours',
 		highlight: true
 	},
 	{
 		id: 'family-plus',
 		name: 'Family Plus',
-		price: 12000,
+		price: 5000,
 		cadence: 'per month',
-		description: 'Up to 4 learners under one roof.',
-		features: ['Up to 4 learner profiles', 'Everything in Family', 'Parent controls & screen-time limits', 'Sibling leaderboards', 'Priority support'],
+		description: 'One plan for the whole household, with a shareable Sabi Key.',
+		features: ['Everything in the Day Pass, all month', 'Up to 5 learner profiles', 'One Sabi Key to share — members paste it and join instantly', 'Members ride on the same expiry date', 'Parent controls & sibling leaderboards', 'Priority support'],
 		cta: 'Choose Family Plus',
 		highlight: false
 	},
 	{
 		id: 'school',
 		name: 'School',
-		price: 3500,
-		cadence: 'per learner / month',
-		description: 'For classrooms that want real insight.',
-		features: ['Teacher dashboard & class analytics', 'Assignments & Content Studio', 'Curriculum mapping', 'Risk alerts & reports', 'SSO-ready admin console', 'Dedicated onboarding'],
-		cta: 'Talk to us',
+		price: 10000,
+		cadence: 'per school / month',
+		description: 'A whole classroom of learners on one invoice.',
+		features: ['Up to 150 students on one plan', 'Shareable student Sabi Keys', 'Teacher dashboard & class analytics', 'Assignments & Content Studio', 'Risk alerts & reports', 'Dedicated onboarding'],
+		cta: 'Choose School · 150 students',
+		highlight: false
+	},
+	{
+		id: 'school-xl',
+		name: 'School XL',
+		price: 20000,
+		cadence: 'per school / month',
+		description: 'For big schools that want everyone in.',
+		features: ['1–500 students on one plan', 'Unlimited student Sabi Keys within seats', 'Everything in School', 'Multi-class analytics & exports', 'School admin console', 'Priority onboarding & support'],
+		cta: 'Choose School XL · 500 students',
 		highlight: false
 	}
 ];

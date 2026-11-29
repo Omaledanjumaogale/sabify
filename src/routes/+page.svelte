@@ -88,7 +88,7 @@
 
 <svelte:head>
 	<title>Sabify — Learn it. Play it. Own it.</title>
-	<meta name="description" content="Nigeria's gamified learning universe for kids, youths and students. 8 subjects, 7 learning games, AI study buddy and real progress — from ₦5,000/month." />
+	<meta name="description" content="Nigeria's gamified learning universe for kids, youths and students. 8 subjects, 15 learning games, AI study buddy and real progress — from ₦100/day." />
 	<link rel="canonical" href="https://sabify.ewinproject.org/" />
 </svelte:head>
 
@@ -611,7 +611,7 @@
 					</div>
 				{/each}
 			</div>
-			<p class="mt-5 text-center text-xs text-slate">All plans include the ₦5,000/month Family subscription option. School pricing is per learner, billed termly or annually.</p>
+			<p class="mt-5 text-center text-xs text-slate">The ₦100 Day Pass unlocks everything for 24 hours. Family Plus shares one Sabi Key; School plans carry 150–500 students.</p>
 		</div>
 	</section>
 
@@ -653,7 +653,7 @@
 					<div>
 						<p class="eyebrow !text-lime">Your first quest starts now</p>
 						<h2 class="mt-3 display text-3xl font-semibold leading-[1.02] sm:text-5xl">Give them a reason<br />to love learning.</h2>
-						<p class="mt-4 max-w-lg text-sm leading-relaxed text-white/60">Start free, no card needed. Unlock everything for ₦5,000/month when you’re ready. Their future self will thank you.</p>
+						<p class="mt-4 max-w-lg text-sm leading-relaxed text-white/60">Start free, no card needed. Pay ₦100 for a full 24-hour Day Pass whenever you’re ready. Their future self will thank you.</p>
 						<div class="mt-6 flex flex-col gap-2.5 sm:flex-row">
 							<a href="/signup" class="btn btn-lime btn-lg">Create a free account <ArrowRight size={18} /></a>
 							<a href="/app" class="btn btn-white btn-lg">Explore the demo</a>

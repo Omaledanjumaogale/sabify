@@ -2,7 +2,15 @@ import { defineSchema, defineTable } from 'convex/server';
 import { v } from 'convex/values';
 
 const role = v.union(v.literal('learner'), v.literal('teacher'), v.literal('parent'), v.literal('admin'));
-const plan = v.union(v.literal('free'), v.literal('family'), v.literal('family-plus'), v.literal('school'), v.literal('educator'));
+const plan = v.union(
+	v.literal('free'),
+	v.literal('sabi-day'),
+	v.literal('family'),
+	v.literal('family-plus'),
+	v.literal('school'),
+	v.literal('school-xl'),
+	v.literal('educator')
+);
 const level = v.union(v.literal('Starter'), v.literal('Explorer'), v.literal('Champion'));
 
 export default defineSchema({
@@ -215,6 +223,23 @@ export default defineSchema({
 		.index('by_user', ['userId'])
 		.index('by_reference', ['reference'])
 		.index('by_status', ['status']),
+
+	/** Shareable plan codes: the owner shares, members redeem, everything
+	 *  locks when `expiresAt` passes. Seats cap school plans at 150/500. */
+	planKeys: defineTable({
+		code: v.string(),
+		plan: v.union(v.literal('family-plus'), v.literal('school'), v.literal('school-xl')),
+		ownerId: v.optional(v.id('users')),
+		schoolId: v.optional(v.id('schools')),
+		seats: v.number(),
+		used: v.number(),
+		expiresAt: v.number(),
+		locked: v.boolean(),
+		createdAt: v.number()
+	})
+		.index('by_code', ['code'])
+		.index('by_owner', ['ownerId'])
+		.index('by_school', ['schoolId']),
 
 	payments: defineTable({
 		userId: v.optional(v.id('users')),

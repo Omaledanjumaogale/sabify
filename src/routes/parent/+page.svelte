@@ -141,7 +141,7 @@
 			<div class="card p-4 sm:p-5">
 				<div class="flex items-center gap-2"><Bell size={16} class="text-forest" /><p class="text-sm font-extrabold">Family reminders</p></div>
 				<div class="mt-2 space-y-2">
-					{#each [{ t: 'Fractions assignment due Friday', d: 'Ada · 24/32 submitted', e: '📋' }, { t: 'Weekly report ready', d: 'Sunday summary for both children', e: '📊' }, { t: 'Renewal on 24 Dec', d: 'Family plan · ₦5,000/month', e: '💳' }] as r}
+					{#each [{ t: 'Fractions assignment due Friday', d: 'Ada · 24/32 submitted', e: '📋' }, { t: 'Weekly report ready', d: 'Sunday summary for both children', e: '📊' }, { t: 'Renewal on 24 Dec', d: 'Family Plus plan · Sabi Key shared', e: '💳' }] as r}
 						<div class="flex items-center gap-2.5 rounded-xl bg-[#faf8f0] p-2.5">
 							<span class="text-base">{r.e}</span>
 							<div class="min-w-0 flex-1"><p class="truncate text-[0.7rem] font-extrabold">{r.t}</p><p class="text-[0.6rem] text-slate">{r.d}</p></div>

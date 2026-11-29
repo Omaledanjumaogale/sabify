@@ -18,6 +18,8 @@ export interface GameMeta {
 	controls: string;
 	howTo: string[];
 	featured?: boolean;
+	/** Part of the daily puzzle rotation. */
+	daily?: boolean;
 }
 
 export const games: GameMeta[] = [
@@ -183,6 +185,187 @@ export const games: GameMeta[] = [
 			'Each scene asks you to make a spending or saving choice.',
 			'Every choice changes your balance and your “future score”.',
 			'Reach the end of the month with savings and a positive score.'
+		]
+	},
+	{
+		id: 'mini-sudoku',
+		slug: 'mini-sudoku',
+		name: 'Mini Sudoku',
+		tagline: 'A fresh 4×4 logic grid every day.',
+		description: 'Fill the 4×4 grid so every row, column and 2×2 box holds 1–4 exactly once. A new puzzle number every day.',
+		emoji: '🟩',
+		gradient: 'from-[#59c8f5] to-[#a7ed9a]',
+		accent: '#062a3a',
+		skill: 'Logic & deduction',
+		players: '1 player · daily',
+		minutes: 3,
+		xp: 90,
+		difficulty: 'Starter',
+		controls: 'Tap a cell, then a number',
+		howTo: [
+			'Every row, column and 2×2 box needs the digits 1–4 once each.',
+			'Tap a cell, then tap the number you want to place.',
+			'Conflicts flash red — trust pure logic, no guessing needed.',
+			'Solve faster for a higher score. New puzzle daily.'
+		],
+		daily: true
+	},
+	{
+		id: 'tango',
+		slug: 'tango',
+		name: 'Tango',
+		tagline: 'Balance suns and moons.',
+		description: 'Fill the grid with suns and moons so equalities and inequalities between neighbours are satisfied. A fresh daily dance.',
+		emoji: '🌞',
+		gradient: 'from-[#ffc53d] to-[#ff8f7a]',
+		accent: '#3b2a00',
+		skill: 'Constraint logic',
+		players: '1 player · daily',
+		minutes: 4,
+		xp: 100,
+		difficulty: 'Explorer',
+		controls: 'Tap to cycle sun · moon · empty',
+		howTo: [
+			'Place a sun or moon in every cell.',
+			'An = sign means the two neighbours must match.',
+			'An × sign means they must be different.',
+			'No three of the same in a row. New challenge every day.'
+		],
+		daily: true
+	},
+	{
+		id: 'queens',
+		slug: 'queens',
+		name: 'Queens',
+		tagline: 'Crown one queen in every colour.',
+		description: 'Place one queen in each row, each column and each colour region — with no queens touching. Pure royal logic.',
+		emoji: '👑',
+		gradient: 'from-[#7c6cf6] to-[#59c8f5]',
+		accent: '#1a0b45',
+		skill: 'Deduction & planning',
+		players: '1 player · daily',
+		minutes: 5,
+		xp: 120,
+		difficulty: 'Champion',
+		controls: 'Tap once for a queen, twice for an X',
+		howTo: [
+			'Every row, column and colour region holds exactly one queen.',
+			'Queens can never touch — not even diagonally.',
+			'Tap a cell once for a queen, again for an X, again to clear.',
+			'X marks help you remember where queens cannot go.'
+		],
+		daily: true
+	},
+	{
+		id: 'crossclimb',
+		slug: 'crossclimb',
+		name: 'Crossclimb',
+		tagline: 'Climb the word ladder one letter at a time.',
+		description: 'Change one letter per rung to climb from the start word to the finish word. Real words all the way up.',
+		emoji: '🪜',
+		gradient: 'from-[#0b6b45] to-[#c9f26b]',
+		accent: '#062a17',
+		skill: 'Spelling & vocabulary',
+		players: '1 player · daily',
+		minutes: 4,
+		xp: 110,
+		difficulty: 'Explorer',
+		controls: 'Type the next word',
+		howTo: [
+			'Each rung must change exactly one letter from the word before it.',
+			'Every word you type must be a real word from the ladder.',
+			'The first and last rungs are given — climb the middle.',
+			'A new ladder is served every day.'
+		],
+		daily: true
+	},
+	{
+		id: 'pinpoint',
+		slug: 'pinpoint',
+		name: 'Pinpoint',
+		tagline: 'Guess the category from the clues.',
+		description: 'Six clues get easier one by one. Guess the hidden category in as few clues as you can.',
+		emoji: '🎯',
+		gradient: 'from-[#3b82f6] to-[#22d3ee]',
+		accent: '#062a3a',
+		skill: 'General knowledge',
+		players: '1 player · daily',
+		minutes: 3,
+		xp: 100,
+		difficulty: 'Explorer',
+		controls: 'Tap a guess',
+		howTo: [
+			'Read the first clue — it is always the hardest.',
+			'Guess any time, or reveal an easier clue.',
+			'Each extra clue you need reduces your score.',
+			'A new hidden category is served every day.'
+		],
+		daily: true
+	},
+	{
+		id: 'chess-3d',
+		slug: 'chess-3d',
+		name: '3D Chess',
+		tagline: 'Play the royal game on a real 3D board.',
+		description: 'Full chess on a 3D board you can orbit. Tap controls, legal-move highlights and a smart little opponent.',
+		emoji: '♟️',
+		gradient: 'from-[#3a3630] to-[#8a6d3b]',
+		accent: '#c9f26b',
+		skill: 'Strategy & patience',
+		players: '1 player vs AI',
+		minutes: 8,
+		xp: 180,
+		difficulty: 'Champion',
+		controls: 'Tap a piece, tap its square',
+		howTo: [
+			'You play the white pieces and move first.',
+			'Tap your piece to see every legal square in green.',
+			'Tap a green square to move. Captures glow gold.',
+			'The engine replies instantly — trap its queen!'
+		]
+	},
+	{
+		id: 'ludo-3d',
+		slug: 'ludo-3d',
+		name: 'Ludo 3D',
+		tagline: 'Nigeria’s favourite board game, in 3D.',
+		description: 'Roll the dice, race your four tokens home and send your rivals back to base on a glowing 3D Ludo board.',
+		emoji: '🎲',
+		gradient: 'from-[#10b981] to-[#59c8f5]',
+		accent: '#062a17',
+		skill: 'Counting & tactics',
+		players: '1 player vs 3 AI',
+		minutes: 6,
+		xp: 150,
+		difficulty: 'Explorer',
+		controls: 'Tap to roll, tap a token',
+		howTo: [
+			'Roll a 6 to release a token from your yard.',
+			'Move a token the number of squares shown.',
+			'Land on a rival to send it back home!',
+			'First player to bring all four tokens home wins.'
+		]
+	},
+	{
+		id: 'juju-cards',
+		slug: 'juju-cards',
+		name: 'Juju Cards',
+		tagline: 'The classic 21-card mind trick, in 3D.',
+		description: 'Pick any card, keep its secret, and watch Sabi deal three columns and read your mind — every single time. Then learn the maths behind the magic.',
+		emoji: '🃏',
+		gradient: 'from-[#7a1f3d] to-[#ffc53d]',
+		accent: '#2a0a14',
+		skill: 'Fun with maths',
+		players: '1 player',
+		minutes: 3,
+		xp: 80,
+		difficulty: 'Starter',
+		controls: 'Tap the column holding your card',
+		howTo: [
+			'21 cards are dealt face up. Memorise ONE card silently.',
+			'The cards are dealt into three columns — tap the column your card is in.',
+			'This happens three times. Keep the secret!',
+			'After the third deal, Sabi names your card. It is binary search — maths, not magic!'
 		]
 	}
 ];

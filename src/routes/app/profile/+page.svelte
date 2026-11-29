@@ -198,7 +198,7 @@
 				<h2 class="display text-base font-semibold">Account</h2>
 				<div class="mt-2 space-y-2 text-[0.72rem]">
 					<div class="flex justify-between gap-2"><span class="text-slate">Email</span><span class="truncate font-bold">{user?.email}</span></div>
-					<div class="flex justify-between gap-2"><span class="text-slate">Plan</span><span class="font-bold">{user?.plan === 'free' ? 'Explorer (free)' : 'Family · ₦5,000/mo'}</span></div>
+					<div class="flex justify-between gap-2"><span class="text-slate">Plan</span><span class="font-bold">{user?.plan === 'free' ? 'Explorer (free)' : 'Family Plus · Sabi Key plan'}</span></div>
 					<div class="flex justify-between gap-2"><span class="text-slate">Member since</span><span class="font-bold">Sep 2026</span></div>
 					<div class="flex justify-between gap-2"><span class="text-slate">Language</span><span class="font-bold">English (Nigeria)</span></div>
 				</div>

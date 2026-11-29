@@ -49,6 +49,8 @@ if (browser) {
 export const currentUser = derived(session, ($s) => $s.user);
 export const isLoggedIn = derived(session, ($s) => Boolean($s.user));
 
+/** Kept for compatibility: persona-level paid plan. Real access control
+ *  (day pass, Sabi Keys, expiry locking) lives in stores/subscription.ts. */
 export const hasActiveSubscription = derived(session, ($s) => {
 	const plan = $s.user?.plan;
 	return plan === 'family' || plan === 'family-plus' || plan === 'school';

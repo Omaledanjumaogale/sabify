@@ -31,7 +31,7 @@ function context() {
 	return ctx;
 }
 
-export function playTone(kind: 'correct' | 'wrong' | 'click' | 'level' | 'win' = 'click') {
+export function playTone(kind: 'correct' | 'wrong' | 'click' | 'level' | 'win' | 'move' | 'power' | 'pop' = 'click') {
 	if (!browser) return;
 	let enabled = true;
 	soundOn.subscribe((v) => (enabled = v))();
@@ -44,7 +44,10 @@ export function playTone(kind: 'correct' | 'wrong' | 'click' | 'level' | 'win' =
 		wrong: [220, 174.61],
 		click: [440],
 		level: [523.25, 659.25, 783.99, 1046.5],
-		win: [523.25, 659.25, 783.99, 1046.5, 1318.5]
+		win: [523.25, 659.25, 783.99, 1046.5, 1318.5],
+		move: [392, 493.88],
+		power: [261.63, 329.63, 392, 523.25],
+		pop: [660]
 	};
 	const seq = notes[kind];
 	const start = ac.currentTime;

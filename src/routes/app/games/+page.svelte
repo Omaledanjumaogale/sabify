@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { ArrowRight, Flame, Gamepad2, Play, Sparkles, Trophy, Zap } from '@lucide/svelte';
 	import { games, getGame } from '$lib/data/games';
+	import { dailyNumber } from '$lib/data/daily';
 	import { progress } from '$lib/stores/progress';
 	import { leaderboard } from '$lib/data/seed';
 	import GameCard from '$lib/components/GameCard.svelte';
@@ -18,11 +19,16 @@
 	];
 	const categoryMap: Record<string, string[]> = {
 		maths: ['number-nebula', 'logic-lab'],
-		words: ['word-forge', 'memory-match'],
-		thinking: ['quiz-arena', 'logic-lab', 'memory-match'],
+		words: ['word-forge', 'memory-match', 'crossclimb'],
+		thinking: ['quiz-arena', 'logic-lab', 'memory-match', 'queens', 'tango', 'mini-sudoku', 'pinpoint'],
 		money: ['money-quest'],
-		typing: ['type-storm']
+		typing: ['type-storm'],
+		strategy: ['chess-3d', 'ludo-3d', 'juju-cards']
 	};
+	const dailyGames = ['mini-sudoku', 'tango', 'queens', 'crossclimb', 'pinpoint'] as const;
+	const DAILY_COLORS = ['#22c55e', '#ef4444', '#3b82f6', '#f97316', '#8b5cf6'];
+	const today = dailyNumber();
+	const todayLabel = new Date().toLocaleDateString('en-NG', { weekday: 'long', month: 'short', day: 'numeric' });
 	let filtered = $derived(filter === 'all' ? games : games.filter((g) => (categoryMap[filter] ?? []).includes(g.slug)));
 	let featured = $derived(getGame('number-nebula')!);
 	let totalPlays = $derived($progress.gamesPlayed);
@@ -39,7 +45,7 @@
 			<div>
 				<p class="eyebrow !text-lime">Sabify arcade</p>
 				<h1 class="mt-2 display text-3xl font-semibold sm:text-4xl">Play with a purpose.</h1>
-				<p class="mt-2 max-w-xl text-sm leading-relaxed text-white/60">Seven original games, each tied to a real skill. Ten minutes of play feeds your mastery map and earns XP you can actually use.</p>
+				<p class="mt-2 max-w-xl text-sm leading-relaxed text-white/60">Fifteen games — from 3D chess and ludo to daily logic puzzles — each tied to a real skill. Ten minutes of play feeds your mastery map and earns XP you can actually use.</p>
 				<div class="mt-4 flex flex-wrap gap-2">
 					<span class="pill pill-dark text-[0.62rem]"><Gamepad2 size={12} /> {games.length} games</span>
 					<span class="pill pill-dark text-[0.62rem]"><Zap size={12} /> {totalPlays} rounds played</span>
@@ -85,6 +91,27 @@
 					{/each}
 				</div>
 			</div>
+			<!-- Daily puzzle strip, like the big puzzle apps -->
+			<div class="mt-4 overflow-hidden rounded-[1.75rem] border border-[#e5e0d1] bg-white p-4">
+				<div class="flex flex-wrap items-center justify-between gap-2">
+					<h3 class="display text-lg font-semibold">Dive into more games</h3>
+					<span class="pill text-[0.56rem]">{todayLabel}</span>
+				</div>
+				<div class="mt-3 divide-y divide-[#f4f1e6]">
+					{#each dailyGames as slug, i}
+						{@const g = getGame(slug)!}
+						<div class="flex items-center gap-3 py-2.5">
+							<span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-lg" style={`background:${DAILY_COLORS[i]}1a`}>{g.emoji}</span>
+							<div class="min-w-0 flex-1">
+								<p class="truncate text-[0.78rem] font-extrabold">{g.name} <span class="text-slate/50">#{today}</span></p>
+								<p class="text-[0.6rem] font-bold text-slate">{todayLabel}</p>
+							</div>
+							<a href={`/app/games/${slug}`} class="btn btn-sm shrink-0 text-[0.62rem]" style={`background:${DAILY_COLORS[i]};color:#fff;border-radius:999px;padding-left:0.9rem;padding-right:0.9rem`}>Solve</a>
+						</div>
+					{/each}
+				</div>
+			</div>
+
 			<div class="mt-4 grid gap-3.5 sm:grid-cols-2">
 				{#each filtered as game}
 					<GameCard {game} best={$progress.gameBests[game.slug] ?? 0} href={`/app/games/${game.slug}`} />

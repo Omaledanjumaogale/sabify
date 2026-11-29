@@ -1,32 +1,32 @@
 <script lang="ts">
-	import { ArrowRight, Check, Minus, ShieldCheck, Sparkles, Star, Users, Zap } from '@lucide/svelte';
+	import { ArrowRight, Check, Clock, KeyRound, Minus, School, ShieldCheck, Sparkles, Star, Users, Zap } from '@lucide/svelte';
 	import LandingNav from '$lib/components/LandingNav.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import Mascot from '$lib/components/Mascot.svelte';
 	import { pricingPlans, faqs, testimonials } from '$lib/data/seed';
 	import { formatNaira } from '$lib/utils';
 
-	let annual = $state(false);
 	let activeFaq = $state(0);
 
 	const comparison = [
-		{ feature: 'Learner profiles', free: '1', family: '1', plus: 'Up to 4', school: 'Per seat' },
-		{ feature: 'Lessons per week', free: '2', family: 'Unlimited', plus: 'Unlimited', school: 'Unlimited' },
-		{ feature: 'Learning games', free: '2', family: 'All 7', plus: 'All 7', school: 'All 7' },
-		{ feature: 'Daily quizzes', free: '1 / week', family: 'Unlimited', plus: 'Unlimited', school: 'Unlimited' },
-		{ feature: 'AI study buddy', free: 'Limited', family: 'Included', plus: 'Included', school: 'Included' },
-		{ feature: 'Offline access', free: false, family: true, plus: true, school: true },
-		{ feature: 'Weekly progress report', free: false, family: true, plus: true, school: true },
-		{ feature: 'Parent screen-time controls', free: false, family: false, plus: true, school: true },
-		{ feature: 'Teacher dashboard & class analytics', free: false, family: false, plus: false, school: true },
-		{ feature: 'Content Studio & assignments', free: false, family: false, plus: false, school: true },
-		{ feature: 'School onboarding & invoices', free: false, family: false, plus: false, school: true }
+		{ feature: 'Access window', day: '24 hours', plus: 'Full month', school: 'Full month', xl: 'Full month' },
+		{ feature: 'Lessons per week', day: 'Unlimited', plus: 'Unlimited', school: 'Unlimited', xl: 'Unlimited' },
+		{ feature: 'Learning games', day: 'All 15', plus: 'All 15', school: 'All 15', xl: 'All 15' },
+		{ feature: 'Daily puzzles (Sudoku, Tango, Queens…)', day: 'Unlimited', plus: 'Unlimited', school: 'Unlimited', xl: 'Unlimited' },
+		{ feature: '3D games (Chess, Ludo, Juju Cards)', day: true, plus: true, school: true, xl: true },
+		{ feature: 'AI study buddy (Agnes AI)', day: 'Included', plus: 'Included', school: 'Included', xl: 'Included' },
+		{ feature: 'Weekly progress report', day: true, plus: true, school: true, xl: true },
+		{ feature: 'Shareable Sabi Key', day: false, plus: '1 key · up to 4 members', school: 'Up to 150 students', xl: 'Up to 500 students' },
+		{ feature: 'Parent screen-time controls', day: false, plus: true, school: true, xl: true },
+		{ feature: 'Teacher dashboard & class analytics', day: false, plus: false, school: true, xl: true },
+		{ feature: 'Multi-class analytics & exports', day: false, plus: false, school: false, xl: true },
+		{ feature: 'Auto-lock when plan expires', day: 'After 24 hours', plus: true, school: true, xl: true }
 	];
 </script>
 
 <svelte:head>
 	<title>Pricing · Sabify</title>
-	<meta name="description" content="Sabify pricing in Naira. Start free, unlock everything for ₦5,000 per month. Family Plus and school plans available." />
+	<meta name="description" content="Sabify pricing in Naira. Pay ₦100 for a 24-hour all-access Day Pass, ₦5,000/month Family Plus with a shareable Sabi Key, or school plans for 150–500 students." />
 </svelte:head>
 
 <LandingNav />
@@ -35,12 +35,8 @@
 	<section class="mesh-hero relative overflow-hidden">
 		<div class="container-page py-14 text-center sm:py-20">
 			<p class="eyebrow justify-center">Pricing</p>
-			<h1 class="mx-auto mt-3 max-w-3xl display text-4xl font-semibold leading-[1.02] sm:text-6xl">One subscription.<br />A whole learning universe.</h1>
-			<p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate sm:text-base">Start free with no card. Unlock every subject, game, quiz and report for <strong>₦5,000 per month</strong> — less than ₦167 a day. Cancel anytime.</p>
-			<div class="mt-6 inline-flex rounded-full border border-[#e1dccd] bg-white p-1 shadow-sm">
-				<button class={`rounded-full px-4 py-2 text-xs font-extrabold transition ${!annual ? 'bg-forest text-white' : 'text-slate'}`} onclick={() => (annual = false)}>Monthly</button>
-				<button class={`rounded-full px-4 py-2 text-xs font-extrabold transition ${annual ? 'bg-forest text-white' : 'text-slate'}`} onclick={() => (annual = true)}>Annual <span class="ml-1 rounded-full bg-lime px-1.5 py-0.5 text-[0.55rem] text-ink">2 months free</span></button>
-			</div>
+			<h1 class="mx-auto mt-3 max-w-3xl display text-4xl font-semibold leading-[1.02] sm:text-6xl">₦100 today.<br />A whole learning universe.</h1>
+			<p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate sm:text-base">No card needed to look around. Pay <strong>₦100</strong> for a full 24-hour Day Pass, or go monthly with a <strong>Sabi Key</strong> your family or school can share. Everything locks itself when the plan ends — nothing to chase.</p>
 		</div>
 	</section>
 
@@ -48,31 +44,32 @@
 		<div class="container-page">
 			<div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
 				{#each pricingPlans as plan}
-					{@const displayPrice = plan.id === 'family' && annual ? 50000 : plan.price}
 					<div class={`relative flex flex-col rounded-[1.9rem] border p-5 ${plan.highlight ? 'border-forest bg-[#0b2b1f] text-white shadow-lift xl:-translate-y-2' : 'border-[#e3ddca] bg-white'}`}>
 						{#if plan.highlight}
 							<span class="absolute -top-3 left-5 rounded-full bg-lime px-3 py-1 text-[0.58rem] font-extrabold uppercase tracking-wider text-ink">Most popular</span>
 						{/if}
 						<div class="flex items-center justify-between">
 							<p class="text-[0.62rem] font-extrabold uppercase tracking-wider opacity-60">{plan.name}</p>
-							{#if plan.id === 'family'}<Star size={15} class="text-[#ffc53d]" fill="currentColor" />{/if}
+							{#if plan.id === 'sabi-day'}<Star size={15} class="text-[#ffc53d]" fill="currentColor" />{/if}
+							{#if plan.id === 'family-plus'}<KeyRound size={15} class="text-[#0b6b45]" />{/if}
+							{#if plan.id === 'school' || plan.id === 'school-xl'}<School size={15} class={plan.highlight ? 'text-lime' : 'text-[#0b6b45]'} />{/if}
 						</div>
 						<div class="mt-2 flex items-end gap-1">
-							<span class="display text-3xl font-semibold">{displayPrice === 0 ? 'Free' : formatNaira(displayPrice)}</span>
-							{#if displayPrice > 0}<span class={`pb-1 text-[0.64rem] font-bold ${plan.highlight ? 'text-white/45' : 'text-slate'}`}>{plan.id === 'family' && annual ? '/year' : plan.cadence}</span>{/if}
+							<span class="display text-3xl font-semibold">{formatNaira(plan.price)}</span>
+							{#if plan.price > 0}<span class={`pb-1 text-[0.64rem] font-bold ${plan.highlight ? 'text-white/45' : 'text-slate'}`}>{plan.cadence}</span>{/if}
 						</div>
-						{#if plan.id === 'family' && annual}<p class="text-[0.62rem] font-bold text-lime">Save ₦10,000 every year</p>{/if}
 						<p class={`mt-1 text-[0.72rem] leading-snug ${plan.highlight ? 'text-white/55' : 'text-slate'}`}>{plan.description}</p>
 						<ul class="mt-4 flex-1 space-y-2">
 							{#each plan.features as f}
 								<li class="flex items-start gap-1.5 text-[0.72rem] font-semibold"><Check size={13} class={`mt-0.5 shrink-0 ${plan.highlight ? 'text-lime' : 'text-emerald'}`} /><span class={plan.highlight ? 'text-white/75' : 'text-[#3f564b]'}>{f}</span></li>
 							{/each}
 						</ul>
-						<a href={plan.id === 'school' ? '/teacher' : '/signup'} class={`btn mt-5 ${plan.highlight ? 'btn-lime' : 'btn-ghost'} btn-sm`}>{plan.cta}</a>
+						<a href="/signup" class={`btn mt-5 ${plan.highlight ? 'btn-lime' : 'btn-ghost'} btn-sm`}>{plan.cta}</a>
 					</div>
 				{/each}
 			</div>
 			<div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-[0.66rem] font-bold text-slate">
+				<span class="flex items-center gap-1"><Clock size={13} /> Day Pass locks itself after 24 hours</span>
 				<span class="flex items-center gap-1"><ShieldCheck size={13} /> Secure Paystack & Flutterwave checkout</span>
 				<span class="flex items-center gap-1"><Zap size={13} /> No hidden fees</span>
 				<span class="flex items-center gap-1"><Users size={13} /> School invoices available</span>
@@ -87,12 +84,12 @@
 				<h2 class="mt-3 display text-3xl font-semibold sm:text-4xl">Exactly what you get.</h2>
 			</div>
 			<div class="mt-8 overflow-x-auto">
-				<table class="w-full min-w-[720px] border-separate border-spacing-0 text-left">
+				<table class="w-full min-w-[780px] border-separate border-spacing-0 text-left">
 					<thead>
 						<tr>
 							<th class="rounded-tl-2xl bg-white px-4 py-3 text-[0.66rem] font-extrabold uppercase tracking-wider text-slate">Feature</th>
-							{#each ['Explorer', 'Family', 'Family Plus', 'School'] as h}
-								<th class={`bg-white px-4 py-3 text-center text-[0.66rem] font-extrabold uppercase tracking-wider ${h === 'Family' ? 'text-forest' : 'text-slate'} ${h === 'School' ? 'rounded-tr-2xl' : ''}`}>{h}</th>
+							{#each ['Day Pass', 'Family Plus', 'School', 'School XL'] as h, hi}
+								<th class={`bg-white px-4 py-3 text-center text-[0.66rem] font-extrabold uppercase tracking-wider ${h === 'Day Pass' ? 'text-forest' : 'text-slate'} ${hi === 3 ? 'rounded-tr-2xl' : ''}`}>{h}</th>
 							{/each}
 						</tr>
 					</thead>
@@ -100,7 +97,7 @@
 						{#each comparison as row, i}
 							<tr class={i % 2 === 0 ? 'bg-white/70' : 'bg-white'}>
 								<td class="border-t border-[#eee9dc] px-4 py-3 text-[0.74rem] font-bold">{row.feature}</td>
-								{#each [row.free, row.family, row.plus, row.school] as value}
+								{#each [row.day, row.plus, row.school, row.xl] as value}
 									<td class="border-t border-[#eee9dc] px-4 py-3 text-center">
 										{#if value === true}
 											<span class="inline-grid h-5 w-5 place-items-center rounded-full bg-[#e9fbf1] text-[#0b6b45]"><Check size={12} /></span>
@@ -122,25 +119,30 @@
 	<section class="section">
 		<div class="container-page grid gap-10 lg:grid-cols-2">
 			<div>
-				<p class="eyebrow">For schools</p>
-				<h2 class="mt-3 display text-3xl font-semibold sm:text-4xl">Bring Sabify to your whole school.</h2>
-				<p class="mt-3 text-sm leading-relaxed text-slate">Seat-based pricing from ₦3,500 per learner per month, billed termly or annually. Includes teacher training, curriculum mapping, admin analytics and a dedicated success partner.</p>
-				<div class="mt-5 grid grid-cols-2 gap-3">
-					{#each [{ l: 'Schools', v: '84' }, { l: 'Teachers', v: '640' }, { l: 'Learners', v: '12,480' }, { l: 'Mastery lift', v: '+23%' }] as s}
-						<div class="rounded-2xl border border-[#e5e0d1] bg-white p-3.5"><p class="display text-2xl font-semibold text-forest">{s.v}</p><p class="text-[0.6rem] font-bold uppercase tracking-wider text-slate">{s.l}</p></div>
+				<p class="eyebrow">Sabi Keys</p>
+				<h2 class="mt-3 display text-3xl font-semibold sm:text-4xl">One plan. One code. Everyone in.</h2>
+				<p class="mt-3 text-sm leading-relaxed text-slate">Family Plus and School owners get a <strong>Sabi Key</strong> — a short code like <span class="rounded-md bg-[#f2fbdf] px-1.5 py-0.5 font-mono text-[0.7rem] font-extrabold text-[#256b16]">SABI-FAM-9K2M-Q4TX</span>. Anyone who pastes it joins the plan instantly and rides on the same expiry date. When the plan expires, every key locks itself automatically — no chasing anyone.</p>
+				<div class="mt-5 space-y-2.5">
+					{#each [
+						{ e: '👨‍👩‍👧‍👦', t: 'Family Plus — ₦5,000/month', d: 'Up to 4 family members join with one key.' },
+						{ e: '🏫', t: 'School — ₦10,000/month', d: 'Up to 150 students join with student keys.' },
+						{ e: '🎒', t: 'School XL — ₦20,000/month', d: 'Between 1 and 500 students, unlimited keys within seats.' }
+					] as k}
+						<div class="flex items-start gap-3 rounded-2xl border border-[#e5e0d1] bg-white p-3.5">
+							<span class="text-xl">{k.e}</span>
+							<div><p class="text-[0.76rem] font-extrabold">{k.t}</p><p class="text-[0.66rem] text-slate">{k.d}</p></div>
+						</div>
 					{/each}
 				</div>
-				<div class="mt-5 flex flex-col gap-2 sm:flex-row">
-					<a href="mailto:schools@sabify.ng" class="btn btn-primary">Book a school tour <ArrowRight size={16} /></a>
-					<a href="/teacher" class="btn btn-ghost">Explore teacher dashboard</a>
-				</div>
+				<a href="mailto:schools@sabify.ng" class="btn btn-primary mt-5">Book a school tour <ArrowRight size={16} /></a>
 			</div>
 			<div class="card p-5">
 				<div class="flex items-center gap-2"><Sparkles size={17} class="text-[#7a4f00]" /><p class="text-sm font-extrabold">What school leaders ask us</p></div>
 				<div class="mt-3 space-y-3">
 					{#each [
 						{ q: 'Can we use our own curriculum?', a: 'Yes. We map your scheme of work to Sabify skills or build custom pathways with your academic team.' },
-						{ q: 'How do teachers get started?', a: 'A 90-minute onboarding workshop, ready-made class templates and a success partner for the first term.' },
+						{ q: 'What happens when our plan expires?', a: 'Every student Sabi Key locks at the same moment. Renew with one payment and the same keys come alive again.' },
+						{ q: 'Can we start with 150 and grow?', a: 'Yes — upgrade to School XL (₦20,000/month) any time for 1–500 students. Your keys and data carry over.' },
 						{ q: 'Is learner data safe?', a: 'Data is encrypted, access is role-based, and we sign a data processing agreement. No advertising, ever.' }
 					] as item}
 						<div class="rounded-2xl bg-[#f7f5ec] p-3">
@@ -182,10 +184,10 @@
 			<div class="relative overflow-hidden rounded-[2.5rem] bg-[#0b2b1f] px-6 py-12 text-center text-white sm:px-10">
 				<div class="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-lime/15 blur-3xl"></div>
 				<Mascot size={110} expression="cheer" float />
-				<h2 class="mt-3 display text-3xl font-semibold sm:text-4xl">Start free. Upgrade when it clicks.</h2>
-				<p class="mx-auto mt-2 max-w-xl text-sm text-white/55">No card needed to begin. ₦5,000/month unlocks everything, and you can cancel in two clicks.</p>
+				<h2 class="mt-3 display text-3xl font-semibold sm:text-4xl">Pay ₦100. Play all day.</h2>
+				<p class="mx-auto mt-2 max-w-xl text-sm text-white/55">The Day Pass unlocks everything for 24 hours. Monthly plans add Sabi Keys for the whole family or school.</p>
 				<div class="mt-5 flex flex-col justify-center gap-2 sm:flex-row">
-					<a href="/signup" class="btn btn-lime btn-lg">Create a free account <ArrowRight size={18} /></a>
+					<a href="/signup" class="btn btn-lime btn-lg">Start with a Day Pass <ArrowRight size={18} /></a>
 					<a href="/app" class="btn btn-white btn-lg">Explore the demo</a>
 				</div>
 			</div>

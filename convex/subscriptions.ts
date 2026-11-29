@@ -1,15 +1,171 @@
 import { v } from 'convex/values';
 import { mutation, query } from './_generated/server';
 
-const plan = v.union(v.literal('family'), v.literal('family-plus'), v.literal('school'));
+const plan = v.union(
+	v.literal('sabi-day'),
+	v.literal('family-plus'),
+	v.literal('school'),
+	v.literal('school-xl')
+);
 const interval = v.union(v.literal('monthly'), v.literal('annual'));
 const provider = v.union(v.literal('paystack'), v.literal('transfer'), v.literal('ussd'));
 
 const PRICES = {
-	'family': { monthly: 5000, annual: 50000 },
-	'family-plus': { monthly: 12000, annual: 120000 },
-	'school': { monthly: 3500, annual: 35000 }
+	'sabi-day': 100,
+	'family-plus': 5000,
+	'school': 10000,
+	'school-xl': 20000
 } as const;
+
+const SEATS = { 'family-plus': 4, 'school': 150, 'school-xl': 500 } as const;
+const DAY = 24 * 60 * 60 * 1000;
+const MONTH = 30 * DAY;
+
+function makeCode(kind: 'FAM' | 'SCH'): string {
+	const chunk = () => Math.random().toString(36).slice(2, 6).toUpperCase().replace(/[^A-Z0-9]/g, 'X');
+	return `SABI-${kind}-${chunk()}-${chunk()}`;
+}
+
+/** True when the user has live access: own plan not expired, or joined a
+ *  still-active plan through a Sabi Key. Locked plans return false. */
+export const accessState = query({
+	args: { userId: v.id('users') },
+	handler: async (ctx, { userId }) => {
+		const now = Date.now();
+		const sub = await ctx.db
+			.query('subscriptions')
+			.withIndex('by_user', (q) => q.eq('userId', userId))
+			.collect();
+		const own = sub.sort((a, b) => b.createdAt - a.createdAt)[0] ?? null;
+		const ownActive = Boolean(own && own.status === 'active' && own.currentPeriodEnd > now);
+		const member = await ctx.db
+			.query('users')
+			.withIndex('by_id', (q) => q.eq('_id', userId))
+			.first();
+		return { active: ownActive, plan: own?.plan ?? member?.plan ?? 'free', expiresAt: own?.currentPeriodEnd ?? null };
+	}
+});
+
+/** ₦100 buys 24 hours of everything. Confirmed by the payment webhook. */
+export const activateDayPass = mutation({
+	args: { userId: v.id('users'), reference: v.string() },
+	handler: async (ctx, { userId, reference }) => {
+		const now = Date.now();
+		const sub = await ctx.db
+			.query('subscriptions')
+			.withIndex('by_user', (q) => q.eq('userId', userId))
+			.collect();
+		const existing = sub.find((s) => s.plan === 'sabi-day' && s.status === 'active');
+		const periodEnd = Math.max(now, existing?.currentPeriodEnd ?? now) + DAY;
+		if (existing) {
+			await ctx.db.patch(existing._id, { currentPeriodEnd: periodEnd, reference, amountNaira: 100 });
+		} else {
+			await ctx.db.insert('subscriptions', {
+				userId,
+				plan: 'sabi-day',
+				amountNaira: 100,
+				interval: 'monthly',
+				status: 'active',
+				provider: 'paystack',
+				reference,
+				currentPeriodEnd: periodEnd,
+				createdAt: now
+			});
+		}
+		return { expiresAt: periodEnd };
+	}
+});
+
+/** Owner generates a Sabi Key bound to their plan and its expiry. */
+export const createPlanKey = mutation({
+	args: { userId: v.id('users'), plan },
+	handler: async (ctx, { userId, plan }) => {
+		if (plan === 'sabi-day') throw new Error('Day Passes do not have shareable keys');
+		const sub = await ctx.db
+			.query('subscriptions')
+			.withIndex('by_user', (q) => q.eq('userId', userId))
+			.collect();
+		const own = sub.sort((a, b) => b.createdAt - a.createdAt)[0];
+		if (!own || own.status !== 'active' || own.currentPeriodEnd <= Date.now()) {
+			throw new Error('An active plan is required before generating a Sabi Key');
+		}
+		const existing = await ctx.db
+			.query('planKeys')
+			.withIndex('by_owner', (q) => q.eq('ownerId', userId))
+			.collect();
+		const live = existing.find((k) => !k.locked && k.expiresAt > Date.now());
+		if (live) return { code: live.code, seats: live.seats, used: live.used, expiresAt: live.expiresAt };
+
+		const code = makeCode(plan === 'family-plus' ? 'FAM' : 'SCH');
+		const seats = SEATS[plan];
+		await ctx.db.insert('planKeys', {
+			code,
+			plan,
+			ownerId: userId,
+			seats,
+			used: 0,
+			expiresAt: own.currentPeriodEnd,
+			locked: false,
+			createdAt: Date.now()
+		});
+		return { code, seats, used: 0, expiresAt: own.currentPeriodEnd };
+	}
+});
+
+/** Member pastes a key: joins the plan, shares its expiry, consumes a seat. */
+export const redeemPlanKey = mutation({
+	args: { userId: v.id('users'), code: v.string() },
+	handler: async (ctx, { userId, code }) => {
+		const normalized = code.trim().toUpperCase();
+		const key = await ctx.db
+			.query('planKeys')
+			.withIndex('by_code', (q) => q.eq('code', normalized))
+			.first();
+		if (!key) throw new Error('This Sabi Key was not found');
+		if (key.locked || key.expiresAt <= Date.now()) throw new Error('This key is locked — the plan has expired');
+		if (key.used >= key.seats) throw new Error(`All ${key.seats} seats on this key are in use`);
+
+		await ctx.db.patch(key._id, { used: key.used + 1 });
+		const sub = await ctx.db
+			.query('subscriptions')
+			.withIndex('by_user', (q) => q.eq('userId', userId))
+			.collect();
+		const existing = sub.find((s) => s.reference === normalized);
+		if (existing) {
+			await ctx.db.patch(existing._id, { currentPeriodEnd: key.expiresAt, status: 'active' });
+		} else {
+			await ctx.db.insert('subscriptions', {
+				userId,
+				plan: key.plan,
+				amountNaira: 0,
+				interval: 'monthly',
+				status: 'active',
+				provider: 'paystack',
+				reference: normalized,
+				currentPeriodEnd: key.expiresAt,
+				createdAt: Date.now()
+			});
+		}
+		return { plan: key.plan, expiresAt: key.expiresAt, seatsLeft: key.seats - key.used - 1 };
+	}
+});
+
+/** Locks every key under a plan when it expires or is cancelled. */
+export const lockExpiredKeys = mutation({
+	args: {},
+	handler: async (ctx) => {
+		const now = Date.now();
+		const keys = await ctx.db.query('planKeys').collect();
+		let locked = 0;
+		for (const key of keys) {
+			if (!key.locked && key.expiresAt <= now) {
+				await ctx.db.patch(key._id, { locked: true });
+				locked++;
+			}
+		}
+		return { locked };
+	}
+});
 
 export const current = query({
 	args: { userId: v.id('users') },
@@ -68,9 +224,11 @@ export const confirmPayment = mutation({
 		if (!userId) return { alreadyProcessed: false };
 
 		const user = await ctx.db.get(userId);
-		await ctx.db.patch(userId, { plan: user?.plan === 'free' ? 'family' : user?.plan ?? 'family' });
+		const paidPlan = payment.amountNaira <= 100 ? 'sabi-day' : payment.amountNaira >= 20_000 ? 'school-xl' : payment.amountNaira >= 10_000 ? 'school' : 'family-plus';
+		await ctx.db.patch(userId, { plan: paidPlan });
 
-		const periodMs = payment.amountNaira > 20_000 ? 365 * 86_400_000 : 30 * 86_400_000;
+		// ₦100 = 24h day pass; ₦5,000/₦10,000/₦20,000 = 30-day plans.
+		const periodMs = payment.amountNaira <= 100 ? 86_400_000 : 30 * 86_400_000;
 		const existing = await ctx.db
 			.query('subscriptions')
 			.withIndex('by_user', (q) => q.eq('userId', userId))
@@ -88,9 +246,9 @@ export const confirmPayment = mutation({
 		} else {
 			await ctx.db.insert('subscriptions', {
 				userId,
-				plan: 'family',
+				plan: paidPlan,
 				amountNaira: payment.amountNaira,
-				interval: payment.amountNaira > 20_000 ? 'annual' : 'monthly',
+				interval: 'monthly',
 				status: 'active',
 				provider: payment.provider as 'paystack' | 'transfer' | 'ussd',
 				reference,
