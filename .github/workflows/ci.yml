@@ -1,0 +1,84 @@
+name: CI
+
+# Every push to main is picked up by the Cloudflare Pages Git integration
+# (build command: `npm run build`, output: `build`), which redeploys production
+# automatically. This workflow is the quality gate that must pass on the same
+# commits, plus an explicit deploy path if Git integration is ever switched off.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Check & build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: svelte-check (errors gate)
+        run: npx svelte-check --threshold error
+
+      - name: Production build
+        run: npx vite build
+
+      - name: Smoke-test Pages Functions bundle
+        run: test -f build/index.html && test -f functions/api/tutor.ts
+
+  deploy:
+    name: Deploy to Cloudflare Pages (fallback path)
+    needs: verify
+    # Skips cleanly on forks/PRs and when the fallback secrets are absent.
+    # Production normally deploys through the Pages Git integration instead.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Guard secrets
+        id: guard
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CF_TOKEN" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "CLOUDFLARE_API_TOKEN not set — Pages Git integration handles the deploy."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build
+        if: steps.guard.outputs.skip != 'true'
+        run: npx vite build
+
+      - name: Deploy
+        if: steps.guard.outputs.skip != 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy build --project-name sabify --branch main --commit-dirty=true
