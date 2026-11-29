@@ -91,6 +91,17 @@
 					{/each}
 				</div>
 			</div>
+			<!-- Pair & Play strip: real-time duels against other players -->
+			<a href="/app/arena" class="mt-4 flex items-center gap-4 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#1d1052] via-[#3b1f7a] to-[#7c3aed] p-4 text-white shadow-soft">
+				<span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-2xl">⚔️</span>
+				<div class="min-w-0 flex-1">
+					<p class="text-[0.58rem] font-extrabold uppercase tracking-wider text-[#c9f26b]">Pair &amp; Play</p>
+					<p class="display text-base font-semibold">Duel a real player — highest score wins the crown</p>
+					<p class="text-[0.64rem] text-white/55">Real-time pairing · rematch your rivals · solo scoreboard compare</p>
+				</div>
+				<span class="btn shrink-0 text-[0.62rem]" style="background:#c9f26b;color:#0b2b1f;border-radius:999px;padding-left:0.9rem;padding-right:0.9rem">Enter the Arena</span>
+			</a>
+
 			<!-- Daily puzzle strip, like the big puzzle apps -->
 			<div class="mt-4 overflow-hidden rounded-[1.75rem] border border-[#e5e0d1] bg-white p-4">
 				<div class="flex flex-wrap items-center justify-between gap-2">

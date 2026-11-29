@@ -1,8 +1,10 @@
 <script lang="ts">
-	import { Award, Check, Lock, Sparkles, Trophy, Zap } from '@lucide/svelte';
+	import { Award, Check, Gift, Lock, Sparkles, Trophy, Zap } from '@lucide/svelte';
 	import { badges } from '$lib/data/seed';
 	import { progress, nextBadge } from '$lib/stores/progress';
 	import { celebrate } from '$lib/utils';
+	import { medals, specialAwards } from '$lib/data/awards';
+	import { awardsState, earnedAwardCount } from '$lib/stores/awards';
 	import BadgeTile from '$lib/components/BadgeTile.svelte';
 	import Tabs from '$lib/components/Tabs.svelte';
 	import ProgressRing from '$lib/components/ProgressRing.svelte';
@@ -106,6 +108,31 @@
 						</div>
 					{/each}
 				</div>
+			</div>
+
+			<div class="card p-4 sm:p-5">
+				<div class="flex items-center justify-between">
+					<div class="flex items-center gap-2"><Gift size={16} class="text-[#7a4f00]" /><p class="text-sm font-extrabold">Prizes &amp; awards</p></div>
+					<span class="pill text-[0.56rem]">{$earnedAwardCount} earned</span>
+				</div>
+				<p class="mt-1 text-[0.66rem] text-slate">Medals for every game, plus special awards for duels, play time and social play — each one carries a real prize.</p>
+				<div class="mt-3 space-y-1.5">
+					{#each [...specialAwards.slice(0, 3), ...medals.filter((m) => $awardsState.earned[m.id]).slice(0, 2)] as award}
+						<div class={`flex items-center gap-2 rounded-xl px-2.5 py-2 ${$awardsState.earned[award.id] ? 'bg-[#f2fbdf]' : 'bg-[#faf8f0]'}`}>
+							<span class="text-base">{award.icon}</span>
+							<div class="min-w-0 flex-1">
+								<p class="truncate text-[0.7rem] font-extrabold">{award.name}</p>
+								<p class="truncate text-[0.58rem] text-slate">{award.description}</p>
+							</div>
+							{#if $awardsState.earned[award.id]}
+								<Check size={13} class="text-[#0b6b45]" />
+							{:else}
+								<span class="shrink-0 text-[0.56rem] font-bold text-slate">{award.prize}</span>
+							{/if}
+						</div>
+					{/each}
+				</div>
+				<a href="/app/arena" class="btn btn-ghost btn-sm mt-2 w-full"><Award size={13} /> Win duels to unlock Arena awards</a>
 			</div>
 
 			<div class="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#e9ffc0] to-[#c9f26b] p-4">

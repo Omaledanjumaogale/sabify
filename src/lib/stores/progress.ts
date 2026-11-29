@@ -1,6 +1,11 @@
 import { browser } from '$app/environment';
 import { derived, get, writable } from 'svelte/store';
 import { badges as badgeSeed, quests as questSeed, type BadgeDef, type Quest } from '$lib/data/seed';
+import { games } from '$lib/data/games';
+import { addGameScore } from '$lib/stores/social';
+import { maybeGameMedals } from '$lib/stores/awards';
+import { celebrateWin } from '$lib/stores/celebration';
+import { concludeWithScore as reportDuelScore } from '$lib/stores/multiplayer';
 
 export interface QuizRecord {
 	id: string;
@@ -246,20 +251,32 @@ export function recordQuiz(title: string, score: number, total: number, xp: numb
 	checkBadges();
 }
 
-export function recordGame(slug: string, score: number, xp: number) {
+export function recordGame(slug: string, score: number, xp: number, won = false) {
+	const prevBest = get(progress).gameBests[slug] ?? 0;
+	const isBest = score > prevBest;
 	progress.update((p) => ({
 		...p,
 		xp: p.xp + xp,
 		dailyXp: p.dailyXp + xp,
 		coins: p.coins + Math.round(score / 10),
 		gamesPlayed: p.gamesPlayed + 1,
-		gameBests: { ...p.gameBests, [slug]: Math.max(p.gameBests[slug] ?? 0, score) },
+		gameBests: { ...p.gameBests, [slug]: Math.max(prevBest, score) },
 		questProgress: {
 			...p.questProgress,
 			q3: 1,
 			q4: (p.questProgress.q4 ?? 0) + xp
 		}
 	}));
+	// Feed the social leaderboards and any live duel.
+	addGameScore(score);
+	const newAwards = maybeGameMedals(slug, score);
+	reportDuelScore(slug, score);
+	// Winners get the full-screen celebration: explicit wins, or any new
+	// personal best in score-based games.
+	if (won || isBest) {
+		const game = games.find((g) => g.slug === slug);
+		celebrateWin(score, `${won ? 'You win' : 'New personal best in'} ${game?.name ?? 'the arcade'}!`, newAwards.map((a) => a.name));
+	}
 	checkBadges();
 }
 

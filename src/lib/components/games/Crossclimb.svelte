@@ -77,7 +77,7 @@
 		started = false;
 		score = Math.max(80, 1000 - elapsed * 5);
 		xp = 110;
-		recordGame('crossclimb', score, xp);
+		recordGame('crossclimb', score, xp, true);
 		celebrate();
 	}
 

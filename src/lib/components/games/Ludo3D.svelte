@@ -317,7 +317,7 @@
 			started = false;
 			if (aiTimer) clearTimeout(aiTimer);
 			status = `${PLAYER_NAMES[player]} brought all four tokens home!`;
-			recordGame('ludo-3d', Math.max(40, score), 60);
+			recordGame('ludo-3d', Math.max(40, score), 60, false);
 			resultCard = { title: `${PLAYER_NAMES[player]} wins this round`, subtitle: 'Roll again — with a little luck and a few captures, the next round is yours.' };
 		}
 	}
@@ -377,8 +377,7 @@
 		if (aiTimer) clearTimeout(aiTimer);
 		score += 400;
 		xp = 150;
-		recordGame('ludo-3d', score, xp);
-		celebrate();
+		recordGame('ludo-3d', score, xp, true);
 		resultCard = { title: 'All four tokens home — you win!', subtitle: `You captured rivals ${captureFx >= 0 ? '' : ''}and raced the whole board. Champion of Ludo!` };
 	}
 

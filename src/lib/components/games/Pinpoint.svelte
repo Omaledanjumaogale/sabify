@@ -67,7 +67,7 @@
 			score = 30;
 			xp = 30;
 		}
-		recordGame('pinpoint', score, xp);
+		recordGame('pinpoint', score, xp, won);
 		if (won) celebrate();
 	}
 </script>

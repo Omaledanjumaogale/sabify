@@ -85,7 +85,7 @@
 		started = false;
 		score = Math.max(80, 1200 - elapsed * 6 - mistakes * 40 - hints * 25);
 		xp = 90;
-		recordGame('mini-sudoku', score, xp);
+		recordGame('mini-sudoku', score, xp, true);
 		celebrate();
 	}
 

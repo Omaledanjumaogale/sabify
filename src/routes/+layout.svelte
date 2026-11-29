@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '../app.css';
 	import ToastHost from '$lib/components/ToastHost.svelte';
+	import Confetti from '$lib/components/Confetti.svelte';
 	import { onMount, type Snippet } from 'svelte';
 	import { initBackendSync } from '$lib/backend/sync';
 
@@ -16,4 +17,5 @@
 </svelte:head>
 
 <ToastHost />
+<Confetti />
 {@render children()}

@@ -75,7 +75,7 @@
 		started = false;
 		score = Math.max(100, 1400 - elapsed * 5);
 		xp = 120;
-		recordGame('queens', score, xp);
+		recordGame('queens', score, xp, true);
 		celebrate();
 	}
 

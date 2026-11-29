@@ -127,7 +127,7 @@
 			celebrate();
 			score = 320;
 			xp = 80;
-			recordGame('juju-cards', score, xp);
+			recordGame('juju-cards', score, xp, true);
 			hint = `Gotcha! The maths: 21 cards split three ways is 7-7-7 — your card lands in the middle pile every time. Three splits: 7 → 7 → 1.`;
 		}, 1200);
 	}

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/stores';
 	import { getGame } from '$lib/data/games';
+	import { Swords } from '@lucide/svelte';
 	import EmptyState from '$lib/components/EmptyState.svelte';
 	import NumberNebula from '$lib/components/games/NumberNebula.svelte';
 	import WordForge from '$lib/components/games/WordForge.svelte';
@@ -56,4 +57,10 @@
 	<JujuCards />
 {:else}
 	<EmptyState title="Game not found" body="That game may have moved. Head back to the arcade and pick a new challenge." cta="Back to arcade" href="/app/games" emoji="🎮" />
+{/if}
+
+{#if game}
+	<div class="mt-4 flex justify-center">
+		<a href="/app/arena?game={slug}" class="btn btn-ghost btn-sm"><Swords size={14} /> Duel another player at {game.name}</a>
+	</div>
 {/if}

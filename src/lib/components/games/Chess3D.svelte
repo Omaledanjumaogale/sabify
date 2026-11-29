@@ -305,7 +305,7 @@
 			score = Math.max(50, score);
 			xp = 60;
 		}
-		recordGame('chess-3d', score, xp);
+		recordGame('chess-3d', score, xp, resultKind === 'win');
 		result = {
 			title: resultKind === 'win' ? 'Checkmate — you win!' : resultKind === 'draw' ? 'Stalemate — a fair draw.' : 'Checkmate — Sabi wins.',
 			subtitle: stalemate

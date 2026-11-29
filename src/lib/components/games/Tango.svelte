@@ -90,7 +90,7 @@
 		started = false;
 		score = Math.max(80, 1100 - elapsed * 5);
 		xp = 100;
-		recordGame('tango', score, xp);
+		recordGame('tango', score, xp, true);
 		celebrate();
 	}
 

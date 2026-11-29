@@ -32,6 +32,8 @@
 	import Avatar from './Avatar.svelte';
 	import { logout, session } from '$lib/stores/session';
 	import { level, levelProgress, progress, rankTitle } from '$lib/stores/progress';
+	import { myPresence, onlineCount } from '$lib/stores/presence';
+	import PresenceDot from './PresenceDot.svelte';
 	import { notifications } from '$lib/data/seed';
 
 	type NavItem = { label: string; href: string; icon: Component; exact?: boolean };
@@ -57,6 +59,7 @@
 			title: 'Play',
 			items: [
 				{ label: 'Arcade', href: '/app/games', icon: Gamepad2 },
+				{ label: 'Pair & Play', href: '/app/arena', icon: Users },
 				{ label: 'Leaderboard', href: '/app/leaderboard', icon: Trophy },
 				{ label: 'Achievements', href: '/app/achievements', icon: Medal },
 				{ label: 'Quests', href: '/app/quests', icon: Compass }
@@ -242,6 +245,11 @@
 		</nav>
 
 		<div class="mt-4 space-y-1">
+			<a href="/app/arena" class="flex items-center gap-2.5 rounded-xl bg-white/[0.06] px-3 py-2.5 text-[0.7rem] font-bold text-white/75">
+				<span class="relative flex h-2.5 w-2.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-60"></span><span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-lime"></span></span>
+				<span class="flex-1">{$onlineCount} players online now</span>
+				<span class="text-[0.6rem] font-semibold text-white/40">{$myPresence === 'online' ? 'you: in app' : $myPresence === 'away' ? 'you: away' : 'you: offline'}</span>
+			</a>
 			<button class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[0.8rem] font-bold text-white/55 transition hover:bg-white/[0.07] hover:text-white" onclick={signOut}>
 				<LogOut size={17} /> Sign out
 			</button>
