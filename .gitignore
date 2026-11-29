@@ -32,3 +32,11 @@ coverage
 playwright-report
 test-results
 tmp-*
+
+# Cloudflare local secrets
+.dev.vars
+.dev.vars.*
+
+# wrangler local build cache
+.wrangler/
+

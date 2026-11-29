@@ -3,6 +3,7 @@
 	import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, Lock, Mail, ShieldCheck, Sparkles, User } from '@lucide/svelte';
 	import Logo from '$lib/components/Logo.svelte';
 	import Mascot from '$lib/components/Mascot.svelte';
+	import AuthButtons from '$lib/components/AuthButtons.svelte';
 	import { signup, enterDemo } from '$lib/stores/session';
 	import { toast } from '$lib/stores/toast';
 
@@ -67,7 +68,9 @@
 				<h1 class="mt-2 display text-3xl font-semibold">Your adventure starts here.</h1>
 				<p class="mt-1 text-sm text-slate">Already have an account? <a href="/login" class="font-extrabold text-forest">Log in</a></p>
 
-				<form class="mt-6 space-y-3" onsubmit={next}>
+				<div class="mt-5"><AuthButtons /></div>
+
+				<form class="mt-5 space-y-3" onsubmit={next}>
 					<div>
 						<label class="label" for="name">Full name</label>
 						<div class="relative">

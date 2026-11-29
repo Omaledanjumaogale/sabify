@@ -23,6 +23,7 @@
 	let voiceOn = $state(false);
 	let listening = $state(false);
 	let level = $state('Standard');
+	let liveTutor = $state(false);
 	let scroller: HTMLDivElement;
 	type SpeechRec = {
 		start: () => void;
@@ -60,6 +61,14 @@
 			/* ignore */
 		}
 		if (!messages.length) messages = [welcome()];
+		fetch('/api/health')
+			.then((r) => (r.ok ? r.json() : null))
+			.then((data) => {
+				liveTutor = Boolean(data?.services?.llm);
+			})
+			.catch(() => {
+				liveTutor = false;
+			});
 	});
 
 	function persist() {
@@ -76,7 +85,43 @@
 		}, 40);
 	}
 
-	function send(text?: string) {
+	async function askSabi(content: string): Promise<{ text: string; suggestions: string[]; topic: string }> {
+		try {
+			const history = messages
+				.filter((m) => m.id !== 'welcome')
+				.slice(-8)
+				.map((m) => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text }));
+			const response = await fetch('/api/tutor', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					messages: [...history, { role: 'user', content }],
+					context: { name: user?.firstName, age: user?.age, grade: user?.grade, style: user?.learningStyle }
+				})
+			});
+			if (response.ok) {
+				const data = await response.json();
+				if (data.reply) {
+					liveTutor = true;
+					return {
+						text: String(data.reply),
+						suggestions: Array.isArray(data.suggestions) && data.suggestions.length ? data.suggestions : lastSuggestions,
+						topic: 'live'
+					};
+				}
+			}
+		} catch {
+			/* fall through to the offline tutor */
+		}
+		return tutorReply(content, {
+			name: user?.firstName ?? 'friend',
+			age: user?.age ?? 11,
+			grade: user?.grade ?? 'Primary 5',
+			style: user?.learningStyle ?? 'Playful'
+		});
+	}
+
+	async function send(text?: string) {
 		const content = (text ?? input).trim();
 		if (!content || typing) return;
 		messages = [...messages, { id: 'm' + Date.now(), role: 'user', text: content, at: new Date().toISOString() }];
@@ -84,25 +129,18 @@
 		typing = true;
 		persist();
 		scrollBottom();
-		setTimeout(() => {
-			const reply = tutorReply(content, {
-				name: user?.firstName ?? 'friend',
-				age: user?.age ?? 11,
-				grade: user?.grade ?? 'Primary 5',
-				style: user?.learningStyle ?? 'Playful'
-			});
-			lastSuggestions = reply.suggestions;
-			messages = [...messages, { id: 's' + Date.now(), role: 'sabi', text: reply.text, topic: reply.topic, at: new Date().toISOString() }];
-			typing = false;
-			persist();
-			scrollBottom();
-			if (voiceOn && typeof speechSynthesis !== 'undefined') {
-				const utterance = new SpeechSynthesisUtterance(reply.text.replace(/\*\*/g, '').replace(/[#*_]/g, ''));
-				utterance.rate = 0.95;
-				speechSynthesis.cancel();
-				speechSynthesis.speak(utterance);
-			}
-		}, 650 + Math.random() * 500);
+		const [reply] = await Promise.all([askSabi(content), new Promise((resolve) => setTimeout(resolve, 500))]);
+		lastSuggestions = reply.suggestions;
+		messages = [...messages, { id: 's' + Date.now(), role: 'sabi', text: reply.text, topic: reply.topic, at: new Date().toISOString() }];
+		typing = false;
+		persist();
+		scrollBottom();
+		if (voiceOn && typeof speechSynthesis !== 'undefined') {
+			const utterance = new SpeechSynthesisUtterance(reply.text.replace(/\*\*/g, '').replace(/[#*_]/g, ''));
+			utterance.rate = 0.95;
+			speechSynthesis.cancel();
+			speechSynthesis.speak(utterance);
+		}
 	}
 
 	function clearChat() {
@@ -170,7 +208,7 @@
 			</div>
 			<div>
 				<p class="display text-xl font-semibold">Sabi</p>
-				<p class="text-[0.68rem] font-bold text-[#0b6b45]">Online · {user?.grade} mode · age-safe</p>
+				<p class="text-[0.68rem] font-bold text-[#0b6b45]">Online · {user?.grade} mode · age-safe {#if liveTutor}<span class="ml-1 pill text-[0.5rem]">Agnes AI</span>{/if}</p>
 			</div>
 		</div>
 		<div class="flex items-center gap-1.5">

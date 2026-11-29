@@ -1,8 +1,10 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { onMount } from 'svelte';
 	import { Eye, EyeOff, Lock, Mail, ArrowRight, Sparkles, Check, ShieldCheck } from '@lucide/svelte';
 	import Logo from '$lib/components/Logo.svelte';
 	import Mascot from '$lib/components/Mascot.svelte';
+	import AuthButtons from '$lib/components/AuthButtons.svelte';
 	import { login, enterDemo } from '$lib/stores/session';
 	import { toast } from '$lib/stores/toast';
 
@@ -12,6 +14,14 @@
 	let show = $state(false);
 	let loading = $state(false);
 	let forgot = $state(false);
+
+	onMount(() => {
+		const reason = new URLSearchParams(location.search).get('oauth');
+		if (!reason) return;
+		if (reason === 'cancelled') toast('Sign-in was cancelled. You can try again.', 'info', '↩️');
+		else if (reason === 'state_error') toast('That sign-in link expired. Please try again.', 'error', '🔐');
+		else toast('Social sign-in could not complete. Please try again or use the demo.', 'error', '⚠️');
+	});
 
 	function submit(e: Event) {
 		e.preventDefault();
@@ -70,7 +80,9 @@
 			<h1 class="mt-2 display text-3xl font-semibold">Good to see you again.</h1>
 			<p class="mt-1 text-sm text-slate">Log in to continue your learning adventure.</p>
 
-			<form class="mt-6 space-y-3" onsubmit={submit}>
+			<div class="mt-5"><AuthButtons /></div>
+
+			<form class="mt-5 space-y-3" onsubmit={submit}>
 				<div>
 					<label class="label" for="email">Email address</label>
 					<div class="relative">

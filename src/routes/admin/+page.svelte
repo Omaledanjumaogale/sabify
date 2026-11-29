@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { Activity, ArrowRight, ArrowUp, BookOpen, CheckCircle2, ChevronRight, CreditCard, Globe2, GraduationCap, Server, ShieldCheck, Sparkles, TrendingUp, Users, Zap } from '@lucide/svelte';
 	import { adminMetrics } from '$lib/data/seed';
 	import { courses, subjects } from '$lib/data/curriculum';
@@ -17,9 +18,37 @@
 		{ t: 'Photosynthesis card sort', by: 'Ms. Bisi Ade', type: 'Game', flag: 'Needs review', e: '🎮' },
 		{ t: 'Market story comprehension', by: 'Mrs. Halima Sani', type: 'Lesson', flag: 'Auto-checked', e: '📖' }
 	];
-	let system = [
-		{ l: 'API', v: 'Operational', ok: true }, { l: 'Convex realtime', v: 'Operational', ok: true }, { l: 'Payments', v: 'Operational', ok: true }, { l: 'AI tutor', v: 'Degraded', ok: false }
-	];
+	type Services = { google?: boolean; github?: boolean; admin?: boolean; llm?: boolean; convex?: boolean; r2?: boolean; payments?: boolean };
+	let services = $state<Services | null>(null);
+	let session = $state<{ email: string; name: string; role: string; provider: string; expiresAt: number } | null>(null);
+	let ecosystem = $state<{ registered: boolean; url: string }>({ registered: true, url: 'https://ewinproject.org' });
+
+	let liveSystem = $derived([
+		{ l: 'Pages API', v: 'Operational', ok: true, note: 'Cloudflare edge functions' },
+		{ l: 'Convex realtime', v: services?.convex ? 'Connected' : 'Demo fallback', ok: Boolean(services?.convex), note: services?.convex ? 'Live queries enabled' : 'LocalStorage data active' },
+		{ l: 'Agnes AI tutor', v: services?.llm ? 'Operational' : 'Offline tutor', ok: Boolean(services?.llm), note: services?.llm ? 'agnes-3.0-flash' : 'Rule-based fallback' },
+		{ l: 'Google sign-in', v: services?.google ? 'Configured' : 'Not configured', ok: Boolean(services?.google), note: 'OAuth 2.0 + PKCE-free state' },
+		{ l: 'GitHub sign-in', v: services?.github ? 'Configured' : 'Not configured', ok: Boolean(services?.github), note: 'Verified email required' },
+		{ l: 'R2 media', v: services?.r2 ? 'Connected' : 'Not configured', ok: Boolean(services?.r2), note: 'Signed upload URLs' }
+	]);
+
+	onMount(async () => {
+		try {
+			const [healthResponse, sessionResponse] = await Promise.all([fetch('/api/health'), fetch('/api/auth/session')]);
+			if (healthResponse.ok) services = (await healthResponse.json()).services;
+			if (sessionResponse.ok) {
+				const data = await sessionResponse.json();
+				if (data.authenticated) session = data;
+			}
+		} catch {
+			services = null;
+		}
+	});
+
+	async function adminSignOut() {
+		await fetch('/api/auth/logout', { method: 'POST' }).catch(() => undefined);
+		location.href = '/admin/login';
+	}
 </script>
 
 <svelte:head><title>Admin overview · Sabify</title></svelte:head>
@@ -109,17 +138,39 @@
 
 		<div class="space-y-4">
 			<div class="card p-4 sm:p-5">
-				<div class="flex items-center gap-2"><Server size={16} class="text-forest" /><p class="text-sm font-extrabold">System status</p></div>
+				<div class="flex items-center gap-2"><Server size={16} class="text-forest" /><p class="text-sm font-extrabold">Live system status</p><span class={`ml-auto h-2 w-2 rounded-full ${services ? 'bg-emerald' : 'bg-gold'}`}></span></div>
 				<div class="mt-2 space-y-1.5">
-					{#each system as s}
-						<div class="flex items-center gap-2 rounded-xl bg-[#faf8f0] px-2.5 py-2">
-							<span class={`h-2 w-2 rounded-full ${s.ok ? 'bg-emerald' : 'bg-gold'}`}></span>
+					{#each liveSystem as s}
+						<div class="flex items-center gap-2 rounded-xl bg-[#faf8f0] px-2.5 py-2" title={s.note}>
+							<span class={`h-2 w-2 shrink-0 rounded-full ${s.ok ? 'bg-emerald' : 'bg-gold'}`}></span>
 							<p class="flex-1 text-[0.68rem] font-bold">{s.l}</p>
-							<span class={`text-[0.58rem] font-extrabold ${s.ok ? 'text-[#0b6b45]' : 'text-[#7a4f00]'}`}>{s.v}</span>
+							<div class="text-right"><p class={`text-[0.56rem] font-extrabold ${s.ok ? 'text-[#0b6b45]' : 'text-[#7a4f00]'}`}>{s.v}</p><p class="text-[0.48rem] text-slate">{s.note}</p></div>
 						</div>
 					{/each}
 				</div>
-				<p class="mt-2 text-[0.6rem] text-slate">AI tutor latency is elevated in EU-West. Incident #1842 open.</p>
+				<p class="mt-2 text-[0.6rem] text-slate">{services ? 'Status is read live from the deployed Pages API. Unconfigured services fall back safely.' : 'Local preview mode. Deploy to Cloudflare Pages for live service status.'}</p>
+			</div>
+
+			<div class="card p-4 sm:p-5">
+				<div class="flex items-center gap-2"><ShieldCheck size={16} class="text-forest" /><p class="text-sm font-extrabold">Super admin session</p></div>
+				{#if session}
+					<div class="mt-2 rounded-xl bg-[#f1f9ec] p-2.5">
+						<p class="text-[0.72rem] font-extrabold">{session.email}</p>
+						<p class="text-[0.58rem] font-bold text-[#0b6b45]">{session.role} · {session.provider} · expires {new Date(session.expiresAt * 1000).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' })}</p>
+					</div>
+					<div class="mt-2 grid grid-cols-2 gap-1.5">
+						<a href="/admin/users" class="btn btn-ghost btn-sm">Manage access</a>
+						<button class="btn btn-ghost btn-sm" onclick={adminSignOut}>Sign out</button>
+					</div>
+				{:else}
+					<div class="mt-2 rounded-xl bg-[#fff8e6] p-2.5 text-[0.64rem] font-semibold text-[#7a4f00]">No signed server session detected. The static app still works with demo data; sign in at <a class="underline" href="/admin/login">/admin/login</a>.</div>
+				{/if}
+			</div>
+
+			<div class="card p-4 sm:p-5">
+				<div class="flex items-center gap-2"><Globe2 size={16} class="text-forest" /><p class="text-sm font-extrabold">E-WIN ecosystem</p></div>
+				<p class="mt-1 text-[0.68rem] leading-relaxed text-slate">Sabify is a registered learning application in the E-WIN Project Ecosystem, sharing identity, repository and school data contracts.</p>
+				<div class="mt-2 flex items-center gap-1.5"><span class="pill pill-green text-[0.52rem]">● {ecosystem.registered ? 'Registered' : 'Pending registry'}</span><a href={ecosystem.url} target="_blank" rel="noreferrer" class="text-[0.62rem] font-extrabold text-forest">ewinproject.org ↗</a></div>
 			</div>
 
 			<div class="card p-4 sm:p-5">

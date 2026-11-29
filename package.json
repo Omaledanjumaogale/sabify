@@ -30,6 +30,7 @@
     "@fontsource-variable/fredoka": "^5.3.0",
     "@fontsource-variable/nunito": "^5.3.0",
     "@lucide/svelte": "^1.77.0",
+    "aws4fetch": "^1.0.20",
     "canvas-confetti": "^1.9.4",
     "convex": "^1.51.0",
     "three": "^0.187.0"

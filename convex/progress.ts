@@ -226,6 +226,43 @@ export const claimQuest = mutation({
 	}
 });
 
+
+/** Mirror the browser's aggregated progress into Convex (debounced by the client). */
+export const sync = mutation({
+	args: {
+		userId: v.id('users'),
+		xp: v.number(),
+		coins: v.number(),
+		streak: v.number(),
+		completedLessonIds: v.array(v.string()),
+		skillMastery: v.record(v.string(), v.number()),
+		gameBests: v.record(v.string(), v.number()),
+		questProgress: v.record(v.string(), v.number()),
+		badgeCodes: v.array(v.string())
+	},
+	handler: async (ctx, args) => {
+		const progress = await progressFor(ctx, args.userId);
+		await ctx.db.patch(progress._id, {
+			xp: Math.max(0, Math.round(args.xp)),
+			coins: Math.max(0, Math.round(args.coins)),
+			streak: Math.max(0, Math.round(args.streak)),
+			completedLessonIds: args.completedLessonIds,
+			skillMastery: args.skillMastery,
+			gameBests: args.gameBests,
+			questProgress: args.questProgress,
+			badgeCodes: args.badgeCodes,
+			updatedAt: Date.now()
+		});
+		await ctx.db.patch(args.userId, {
+			xp: Math.max(0, Math.round(args.xp)),
+			coins: Math.max(0, Math.round(args.coins)),
+			streak: Math.max(0, Math.round(args.streak)),
+			lastActiveAt: Date.now()
+		});
+		return { ok: true };
+	}
+});
+
 export const leaderboard = query({
 	args: { limit: v.optional(v.number()) },
 	handler: async (ctx, { limit = 20 }) => {

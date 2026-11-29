@@ -89,6 +89,7 @@
 <svelte:head>
 	<title>Sabify — Learn it. Play it. Own it.</title>
 	<meta name="description" content="Nigeria's gamified learning universe for kids, youths and students. 8 subjects, 7 learning games, AI study buddy and real progress — from ₦5,000/month." />
+	<link rel="canonical" href="https://sabify.ewinproject.org/" />
 </svelte:head>
 
 <LandingNav />

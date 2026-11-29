@@ -183,6 +183,7 @@
 	const roleLabel = { learner: 'Learner', teacher: 'Teacher', parent: 'Parent', admin: 'Admin' };
 
 	function signOut() {
+		void fetch('/api/auth/logout', { method: 'POST' }).catch(() => undefined);
 		logout();
 		goto('/');
 	}
