@@ -38,77 +38,83 @@
 	--muted: #61746a;
 }
 
-* {
-	box-sizing: border-box;
-}
+/* Base resets live in the base cascade layer so Tailwind utilities always
+   win over them. Unlayered, `a { color: inherit }` used to beat every text
+   colour utility on anchors (utilities are layered) - in dark mode that
+   turned coloured links white and put white text on lime buttons. */
+@layer base {
+	* {
+		box-sizing: border-box;
+	}
 
-html {
-	scroll-behavior: smooth;
-	-webkit-text-size-adjust: 100%;
-}
+	html {
+		scroll-behavior: smooth;
+		-webkit-text-size-adjust: 100%;
+	}
 
-body {
-	margin: 0;
-	background: var(--page);
-	color: var(--color-ink);
-	font-family: var(--font-sans);
-	font-size: 16px;
-	line-height: 1.6;
-	-webkit-font-smoothing: antialiased;
-	text-rendering: optimizeLegibility;
-	overflow-x: hidden;
-}
+	body {
+		margin: 0;
+		background: var(--page);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+		font-size: 16px;
+		line-height: 1.6;
+		-webkit-font-smoothing: antialiased;
+		text-rendering: optimizeLegibility;
+		overflow-x: hidden;
+	}
 
-h1,
-h2,
-h3,
-h4,
-h5,
-.display {
-	font-family: var(--font-display);
-	letter-spacing: -0.025em;
-	line-height: 1.04;
-	font-weight: 600;
-	margin: 0;
-}
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	.display {
+		font-family: var(--font-display);
+		letter-spacing: -0.025em;
+		line-height: 1.04;
+		font-weight: 600;
+		margin: 0;
+	}
 
-p {
-	margin: 0;
-}
+	p {
+		margin: 0;
+	}
 
-a {
-	color: inherit;
-	text-decoration: none;
-}
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
 
-button,
-input,
-select,
-textarea {
-	font: inherit;
-	color: inherit;
-}
+	button,
+	input,
+	select,
+	textarea {
+		font: inherit;
+		color: inherit;
+	}
 
-button {
-	cursor: pointer;
-}
+	button {
+		cursor: pointer;
+	}
 
-img,
-svg,
-canvas {
-	display: block;
-	max-width: 100%;
-}
+	img,
+	svg,
+	canvas {
+		display: block;
+		max-width: 100%;
+	}
 
-::selection {
-	background: var(--color-lime);
-	color: var(--color-ink);
-}
+	::selection {
+		background: var(--color-lime);
+		color: var(--color-ink);
+	}
 
-:focus-visible {
-	outline: 3px solid var(--color-emerald);
-	outline-offset: 2px;
-	border-radius: 8px;
+	:focus-visible {
+		outline: 3px solid var(--color-emerald);
+		outline-offset: 2px;
+		border-radius: 8px;
+	}
 }
 
 /* ---------- Layout ---------- */
@@ -706,6 +712,7 @@ button,
 	--color-slate: #a3b8ac;
 	--color-forest: #2ea06c;
 	--color-moss: #7fe3a8;
+	--color-ink: #e8f1ea;
 
 	--shadow-soft: 0 18px 50px -24px rgba(0, 0, 0, 0.65);
 	--shadow-lift: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
@@ -804,6 +811,126 @@ button,
 .dark .dot-bg {
 	background-image: radial-gradient(rgba(201, 242, 107, 0.18) 1.2px, transparent 1.2px);
 }
+
+/* ---- Contrast hardening: everything below guarantees light text sits on
+   dark surfaces and dark text stays on bright accents in dark mode ---- */
+
+/* Bright accents keep dark text no matter what (buttons, badges, pills) */
+.dark .btn-lime,
+.dark .btn-gold,
+.dark .bg-lime .text-ink,
+.dark .bg-gold .text-ink,
+.dark .bg-\[\#c9f26b\] .text-ink,
+.dark .bg-\[\#ffc53d\] .text-ink,
+.dark .bg-\[\#f2fbdf\] .text-ink,
+.dark .bg-lime.text-ink,
+.dark .bg-gold.text-ink,
+.dark .bg-\[\#c9f26b\].text-ink,
+.dark .bg-\[\#ffc53d\].text-ink,
+.dark .bg-\[\#dfe7e2\].text-ink,
+.dark .bg-\[\#f3d7c4\].text-ink {
+	color: #0b2b1f;
+}
+.dark .btn-primary {
+	background: #128455;
+}
+.dark .btn-lime:hover {
+	background: #d7f887;
+}
+.dark .btn-primary:hover {
+	background: #0f7448;
+	color: #fff;
+}
+.dark .btn-white {
+	background: rgba(255, 255, 255, 0.08);
+	color: #7fe3a8;
+	border-color: rgba(255, 255, 255, 0.18);
+}
+.dark .btn-white:hover {
+	background: rgba(255, 255, 255, 0.14);
+}
+
+/* White / translucent-white cards must become dark so flipped light text
+   stays readable (modals, toasts, notification panel, result cards) */
+.dark .bg-white\/95,
+.dark .bg-white\/90 {
+	background-color: rgba(16, 26, 20, 0.97);
+}
+.dark .bg-white\/85,
+.dark .bg-white\/80 {
+	background-color: rgba(16, 26, 20, 0.9);
+}
+.dark .bg-white\/70 {
+	background-color: rgba(16, 26, 20, 0.8);
+}
+.dark .bg-white\/60,
+.dark .bg-white\/55,
+.dark .bg-white\/50,
+.dark .bg-white\/45,
+.dark .bg-white\/40 {
+	background-color: rgba(16, 26, 20, 0.62);
+}
+
+/* Remaining light beige surfaces */
+.dark .bg-\[\#e7e2d3\], .dark .bg-\[\#e9e6da\], .dark .bg-\[\#eee9dc\],
+.dark .bg-\[\#eef2e4\], .dark .bg-\[\#efede4\], .dark .bg-\[\#f1f9ec\],
+.dark .bg-\[\#f4f2e8\], .dark .bg-\[\#fbf9f1\], .dark .bg-\[\#fbfdf5\],
+.dark .bg-\[\#e5e0d1\], .dark .bg-\[\#e7e3d6\], .dark .bg-\[\#f1eee3\],
+.dark .bg-\[\#ddd8c8\] {
+	background-color: #22352b;
+}
+/* White text always sits on bg-forest - keep it dark enough in dark mode */
+.dark .bg-forest {
+	background-color: #128455;
+}
+.dark .text-\[\#4285f4\] {
+	color: #8ab4f8;
+}
+.dark .bg-\[\#f1f7e6\] { background-color: rgba(201, 242, 107, 0.1); }
+.dark .bg-\[\#fff8e6\] { background-color: rgba(255, 197, 61, 0.13); }
+.dark .bg-\[\#ffe4de\] { background-color: rgba(255, 107, 94, 0.12); }
+
+/* Hover fills that would flash light */
+.dark .hover\:bg-\[\#f1eee3\]:hover, .dark .hover\:bg-\[\#f2fbdf\]:hover,
+.dark .hover\:bg-\[\#f4f0e3\]:hover, .dark .hover\:bg-\[\#f4f1e6\]:hover,
+.dark .hover\:bg-\[\#fafcf5\]:hover, .dark .hover\:bg-\[\#fbfdf7\]:hover {
+	background-color: rgba(255, 255, 255, 0.07);
+}
+
+/* Light hairlines, dividers, rings and hover borders */
+.dark .divide-\[\#f0ece0\] > :not(:last-child),
+.dark .border-\[\#f4f1e6\], .dark .border-\[\#d9d2bd\], .dark .border-\[\#d9e6da\],
+.dark .border-\[\#dfe7d4\], .dark .border-\[\#e8d3b8\], .dark .border-\[\#e8e2d2\],
+.dark .border-\[\#f0d5ce\], .dark .border-\[\#c4ecff\] {
+	border-color: rgba(255, 255, 255, 0.12);
+}
+.dark .hover\:border-\[\#c9d7b8\]:hover, .dark .hover\:border-\[\#cfc8b5\]:hover,
+.dark .hover\:border-\[\#cfdcc0\]:hover, .dark .hover\:border-\[\#e5e0d1\]:hover {
+	border-color: rgba(255, 255, 255, 0.26);
+}
+.dark .ring-\[\#e5e0d1\] {
+	--tw-ring-color: rgba(255, 255, 255, 0.16);
+}
+.dark .ring-\[\#fbf8ef\] {
+	--tw-ring-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Faint white text needs a lift in dark mode to stay readable */
+.dark .text-white\/30 { color: rgba(232, 241, 234, 0.6); }
+.dark .text-white\/35 { color: rgba(232, 241, 234, 0.62); }
+.dark .text-white\/40 { color: rgba(232, 241, 234, 0.65); }
+.dark .text-white\/45 { color: rgba(232, 241, 234, 0.68); }
+
+/* Dark text colours on surfaces that flip dark */
+.dark .text-\[\#3a3630\] { color: #d8d2c4; }
+.dark .text-\[\#3a3630\]\/70 { color: rgba(216, 210, 196, 0.7); }
+.dark .text-\[\#2a0a14\] { color: #e8f1ea; }
+.dark .text-\[\#a83227\] { color: #ffa49a; }
+.dark .text-\[\#d99a00\] { color: #ffd27a; }
+.dark .text-\[\#f5a300\] { color: #ffd27a; }
+.dark .text-\[\#2f9e63\] { color: #7ee0a8; }
+.dark .\!text-\[\#a27000\] { color: #ffd27a !important; }
+.dark .hover\:text-\[\#b42318\]:hover { color: #ffa49a; }
 
 .dark ::selection {
 	background: var(--color-lime);

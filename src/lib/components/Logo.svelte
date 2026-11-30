@@ -14,8 +14,7 @@
 	</svg>
 	{#if showWord}
 		<span
-			class="display text-[1.35rem] font-semibold tracking-tight"
-			style="color:{light ? '#fff' : '#082018'}"
+			class={`display text-[1.35rem] font-semibold tracking-tight ${light ? 'text-white' : 'text-ink'}`}
 		>
 			sabify<span style="color:#10b981">.</span>
 		</span>

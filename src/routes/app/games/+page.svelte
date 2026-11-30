@@ -26,7 +26,7 @@
 		strategy: ['chess-3d', 'ludo-3d', 'juju-cards']
 	};
 	const dailyGames = ['mini-sudoku', 'tango', 'queens', 'crossclimb', 'pinpoint'] as const;
-	const DAILY_COLORS = ['#22c55e', '#ef4444', '#3b82f6', '#f97316', '#8b5cf6'];
+	const DAILY_COLORS = ['#15803d', '#b91c1c', '#1d4ed8', '#c2410c', '#6d28d9'];
 	const today = dailyNumber();
 	const todayLabel = new Date().toLocaleDateString('en-NG', { weekday: 'long', month: 'short', day: 'numeric' });
 	let filtered = $derived(filter === 'all' ? games : games.filter((g) => (categoryMap[filter] ?? []).includes(g.slug)));
