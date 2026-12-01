@@ -24,6 +24,10 @@ export default defineSchema({
 		xp: v.number(),
 		coins: v.number(),
 		streak: v.number(),
+		/* E-WIN Project platform linkage + referral chain */
+		ewinId: v.optional(v.string()),
+		referredByEwinId: v.optional(v.string()),
+		walletBalance: v.optional(v.number()),
 		schoolId: v.optional(v.id('schools')),
 		parentId: v.optional(v.id('users')),
 		classId: v.optional(v.id('classes')),
@@ -33,7 +37,9 @@ export default defineSchema({
 		.index('by_email', ['email'])
 		.index('by_role', ['role'])
 		.index('by_school', ['schoolId'])
-		.index('by_parent', ['parentId']),
+		.index('by_parent', ['parentId'])
+		.index('by_ewin_id', ['ewinId'])
+		.index('by_referred_by', ['referredByEwinId']),
 
 	schools: defineTable({
 		name: v.string(),
@@ -272,5 +278,36 @@ export default defineSchema({
 		body: v.string(),
 		safetyFlag: v.optional(v.string()),
 		createdAt: v.number()
-	}).index('by_user', ['userId'])
+	}).index('by_user', ['userId']),
+
+	/* ---- E-WIN referral & wallet ------------------------------------ */
+
+	referrals: defineTable({
+		/** The upline whose link was used. */
+		sponsorId: v.id('users'),
+		/** The downline that joined through the link. */
+		referralId: v.id('users'),
+		sponsorEwinId: v.string(),
+		referralEwinId: v.string(),
+		createdAt: v.number()
+	})
+		.index('by_sponsor', ['sponsorId'])
+		.index('by_referral', ['referralId']),
+
+	walletTransactions: defineTable({
+		userId: v.id('users'),
+		kind: v.union(v.literal('commission'), v.literal('withdrawal'), v.literal('bonus')),
+		/** Naira. Positive credit, negative payout. */
+		amount: v.number(),
+		/** What the downline paid, e.g. 'Sabi Day Pass' or 'E-book: ...'. */
+		product: v.string(),
+		/** The downline that paid (null for withdrawals). */
+		fromUserId: v.optional(v.id('users')),
+		/** Payment reference on the platform. */
+		paymentRef: v.optional(v.string()),
+		status: v.union(v.literal('credited'), v.literal('pending'), v.literal('paid')),
+		createdAt: v.number()
+	})
+		.index('by_user', ['userId'])
+		.index('by_user_time', ['userId', 'createdAt'])
 });

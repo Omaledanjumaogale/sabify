@@ -24,6 +24,7 @@
 		Trophy,
 		User,
 		Users,
+		Wallet,
 		Wand2,
 		X
 	} from '@lucide/svelte';
@@ -36,6 +37,8 @@
 	import PresenceDot from './PresenceDot.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 	import { notifications } from '$lib/data/seed';
+import { wallet } from '$lib/stores/wallet';
+import { formatNaira } from '$lib/utils';
 
 	type NavItem = { label: string; href: string; icon: Component; exact?: boolean };
 	type Group = { title: string; items: NavItem[] };
@@ -71,6 +74,7 @@
 			items: [
 				{ label: 'Profile', href: '/app/profile', icon: User },
 				{ label: 'Subscription', href: '/app/subscription', icon: CreditCard },
+				{ label: 'My wallet', href: '/app/wallet', icon: Wallet },
 				{ label: 'Settings', href: '/app/settings', icon: Settings }
 			]
 		}
@@ -278,6 +282,9 @@
 
 				<div class="ml-auto flex items-center gap-1.5 sm:gap-2">
 					{#if role === 'learner'}
+						<a href="/app/wallet" class="hidden items-center gap-1.5 rounded-full bg-[#e9fbf1] px-3 py-1.5 text-xs font-extrabold text-[#0b6b45] sm:inline-flex">
+							<Wallet size={14} /> {formatNaira($wallet.balance)}
+						</a>
 						<span class="hidden items-center gap-1.5 rounded-full bg-[#fff4d2] px-3 py-1.5 text-xs font-extrabold text-[#7a4f00] sm:inline-flex">
 							<Coins size={14} /> {$progress.coins.toLocaleString()}
 						</span>
@@ -326,6 +333,7 @@
 								{#if role === 'learner'}
 									<a href="/app/profile" class="nav-link"><User size={16} /> My profile</a>
 									<a href="/app/subscription" class="nav-link"><CreditCard size={16} /> Subscription</a>
+								<a href="/app/wallet" class="nav-link"><Wallet size={16} /> My wallet</a>
 								{/if}
 								<a href={role === 'teacher' ? '/teacher/settings' : '/app/settings'} class="nav-link"><Settings size={16} /> Settings</a>
 								<button class="nav-link w-full text-left" onclick={signOut}><LogOut size={16} /> Sign out</button>

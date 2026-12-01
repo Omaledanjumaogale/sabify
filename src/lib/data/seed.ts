@@ -328,6 +328,10 @@ export const faqs = [
 		a: 'School (₦10,000/month) carries up to 150 students on one plan. School XL (₦20,000/month) carries between 1 and 500 students. Seat usage is tracked live and keys stop working when the seats are full or the plan expires.'
 	},
 	{
+		q: 'How does the 25% referral earning work?',
+		a: 'Every account gets a unique E-WIN ID linked to the central E-WIN Project platform. Share your link and anyone who joins becomes your downline. Each time a downline pays — a Sabify plan or an e-book generation on the wider E-WIN platform — 25% of the naira they pay is credited to your wallet automatically, continuously. Withdraw to any Nigerian bank from ₦1,000.'
+	},
+	{
 		q: 'Can my child use it on a phone?',
 		a: 'Sabify is built mobile-first and installs like an app. Lessons and the three most popular games work offline after the first visit, so learning continues even when data runs out.'
 	},

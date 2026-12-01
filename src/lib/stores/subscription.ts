@@ -2,6 +2,7 @@ import { derived, get } from 'svelte/store';
 import { writable } from 'svelte/store';
 import { browser } from '$app/environment';
 import { SEAT_LIMITS } from '$lib/data/seed';
+import { notePlatformPayment } from '$lib/stores/wallet';
 
 export type PlanId = 'free' | 'sabi-day' | 'family-plus' | 'school' | 'school-xl';
 
@@ -89,7 +90,10 @@ function ref() {
 	return `SBF-${Date.now().toString(36).toUpperCase().slice(-6)}${Math.random().toString(36).slice(2, 4).toUpperCase()}`;
 }
 
-function record(state: SubscriptionState, amount: number, method: string): BillingRecord[] {
+function record(state: SubscriptionState, amount: number, method: string, product?: string): BillingRecord[] {
+	// Platform hook: a successful payment fires the E-WIN referral engine —
+	// 25% of every naira flows to the payer's upline wallet automatically.
+	if (amount > 0) notePlatformPayment(amount, product ?? 'Sabify plan', undefined);
 	return [{ date: new Date().toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' }), ref: ref(), amount, status: 'Paid', method }, ...state.history].slice(0, 12);
 }
 
@@ -177,7 +181,7 @@ export function activateDayPass() {
 		expiresAt: Date.now() + DAY,
 		joinedVia: null,
 		joinedPlan: null,
-		history: record(s, 100, 'Paystack · card')
+		history: record(s, 100, 'Paystack · card', 'Sabi Day Pass')
 	}));
 }
 
@@ -192,7 +196,7 @@ export function activatePaidPlan(planId: 'family-plus' | 'school' | 'school-xl')
 		keyMax: planId === 'family-plus' ? info.seats - 1 : info.seats,
 		joinedVia: null,
 		joinedPlan: null,
-		history: record(s, info.price, 'Paystack · card')
+		history: record(s, info.price, 'Paystack · card', info.name)
 	}));
 }
 

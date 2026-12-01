@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowRight, BadgeCheck, Check, Clock, Copy, ExternalLink, KeyRound, Lock, LogOut, RefreshCw, ShieldCheck, Timer, Users, Zap } from '@lucide/svelte';
+	import { ArrowRight, BadgeCheck, BadgePercent, Check, Clock, Copy, ExternalLink, KeyRound, Lock, LogOut, RefreshCw, ShieldCheck, Timer, Users, Wallet as WalletIcon, Zap } from '@lucide/svelte';
 	import { session } from '$lib/stores/session';
 	import { pricingPlans } from '$lib/data/seed';
 	import { formatNaira } from '$lib/utils';
@@ -110,6 +110,18 @@
 	<div>
 		<h1 class="display text-2xl font-semibold sm:text-3xl">Subscription</h1>
 		<p class="mt-1 text-sm text-slate">Pay ₦100 for a day, or share a Sabi Key with your people. Everything locks itself when time runs out.</p>
+	</div>
+
+	<!-- E-WIN referral earn banner -->
+	<div class="card flex flex-wrap items-center justify-between gap-3 tint-lime p-4">
+		<div class="flex items-center gap-3">
+			<span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#e9fbf1] dark:bg-white/10"><BadgePercent size={18} class="text-forest" /></span>
+			<div>
+				<p class="text-sm font-extrabold text-ink">Earn 25% — forever</p>
+				<p class="text-[0.72rem] leading-snug text-slate">Share your E-WIN link. Every downline payment — plans here, e-books on the E-WIN platform — credits 25% into your wallet automatically.</p>
+			</div>
+		</div>
+		<a href="/app/wallet" class="btn btn-lime btn-sm shrink-0"><WalletIcon size={14} /> Open my wallet</a>
 	</div>
 
 	<div class="grid gap-4 xl:grid-cols-[1.4fr_1fr]">
