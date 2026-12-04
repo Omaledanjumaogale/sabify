@@ -102,6 +102,16 @@
 	let agentStatus = $state<'checking' | 'online' | 'offline'>('checking');
 
 	async function askSabi(content: string): Promise<{ text: string; suggestions: string[]; topic: string }> {
+		// 'Sabi Offline' is the built-in brain — it answers with zero network use.
+		if ($preferredAiModel === 'offline') {
+			answeredModel = 'Sabi Offline';
+			return tutorReply(content, {
+				name: user?.firstName ?? 'friend',
+				age: user?.age ?? 11,
+				grade: user?.grade ?? 'Primary 5',
+				style: user?.learningStyle ?? 'Playful'
+			});
+		}
 		try {
 			const history = messages
 				.filter((m) => m.id !== 'welcome')
