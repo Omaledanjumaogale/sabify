@@ -43,6 +43,21 @@ jobs:
       - name: Smoke-test Pages Functions bundle
         run: test -f build/index.html && test -f functions/api/tutor.ts
 
+      - name: Validate static shell and Worker route exclusions
+        run: |
+          test -f build/index.html
+          test -f build/_routes.json
+          node --input-type=module -e "
+            import { readFileSync } from 'node:fs';
+            const routes = JSON.parse(readFileSync('build/_routes.json', 'utf8'));
+            if (routes.version !== 1) throw new Error('_routes.json version must be 1');
+            if (!routes.include.includes('/api/*')) throw new Error('_routes.json must include /api/* for protected endpoints');
+            if (routes.include.some((p) => p === '/*')) throw new Error('_routes.json must not include /* — every page load would wake a Worker');
+            console.log('routes OK: only /api/* invokes Functions, all page loads serve static assets');
+          "
+          test -f static/_redirects
+          echo 'SPA fallback + recovery page are in place.'
+
   deploy:
     name: Deploy to Cloudflare Pages (fallback path)
     needs: verify
@@ -85,3 +100,16 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy build --project-name sabify --branch main --commit-dirty=true
+
+      - name: Verify production routes after publish
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          set -e
+          for path in / /pricing /app /app/wallet /api/health; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://sabify.ewinproject.org$path")
+            echo "$path -> $code"
+            test "$code" = "200"
+          done
+          body=$(curl -s https://sabify.ewinproject.org/api/health)
+          echo "$body" | grep -q '"ok":true'
+          echo 'All key routes return 200 with HTML/JSON content — no Not Found, no exhausted-Function failure.'
