@@ -17,6 +17,13 @@
 		captureReferralFromUrl(window.location.search);
 		attachPendingReferral();
 		startDownlineEngine();
+		// Offline PWA: cache the app shell + immutable assets so lessons, games
+		// and the wallet still open with no data (see static/sw.js).
+		if ('serviceWorker' in navigator && location.protocol === 'https:') {
+			navigator.serviceWorker.register('/sw.js').catch(() => {
+				/* offline support is best-effort */
+			});
+		}
 	});
 
 	// A fresh ?ref= can arrive while navigating (shared WhatsApp links etc.).

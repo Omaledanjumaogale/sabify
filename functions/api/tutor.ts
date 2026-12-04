@@ -14,6 +14,92 @@ interface ChatMessage {
 	content: string;
 }
 
+/* ------------------------------------------------------------------ */
+/* AI model registry & routing (Master v2 section 28)                  */
+/*                                                                     */
+/* Every usable model is declared here with its env requirements and   */
+/* priority. `auto` routes top-down through everything configured; a   */
+/* preferred model from the learner is tried first and the chain       */
+/* resumes below it on failure. The offline heuristic tutor in         */
+/* src/lib/engine/tutor.ts remains the final client-side fallback.     */
+/* ------------------------------------------------------------------ */
+
+interface ModelEntry {
+	id: string;
+	provider: 'agnes' | 'workers-ai';
+	label: string;
+	defaultModel: string;
+	priority: number;
+	run: (conversation: ChatMessage[]) => Promise<string | null>;
+}
+
+function availableModels(env: Record<string, unknown>): ModelEntry[] {
+	const models: ModelEntry[] = [];
+	if (env.AGNES_AI_KEY) {
+		const base = String(env.AGNES_AI_BASE_URL ?? 'https://apihub.agnes-ai.com/v1').replace(/\/+$/, '');
+		const model = String(env.AGNES_MODEL ?? 'agnes-3.0-flash');
+		models.push({
+			id: 'agnes',
+			provider: 'agnes',
+			label: 'Agnes 3.0 Flash',
+			defaultModel: model,
+			priority: 1,
+			run: async (conversation) => {
+				const controller = new AbortController();
+				const timeout = setTimeout(() => controller.abort(), 15_000);
+				try {
+					const upstream = await fetch(`${base}/chat/completions`, {
+						method: 'POST',
+						headers: { Authorization: `Bearer ${env.AGNES_AI_KEY}`, 'Content-Type': 'application/json' },
+						body: JSON.stringify({ model, messages: conversation, max_tokens: 420, temperature: 0.55 }),
+						signal: controller.signal
+					});
+					if (!upstream.ok) {
+						throw new Error(`Agnes ${upstream.status}: ${(await upstream.text().catch(() => '')).slice(0, 160)}`);
+					}
+					const data = (await upstream.json()) as any;
+					return data?.choices?.[0]?.message?.content ?? null;
+				} finally {
+					clearTimeout(timeout);
+				}
+			}
+		});
+	}
+	if (env.CLOUDFLARE_AI_TOKEN && env.CLOUDFLARE_ACCOUNT_ID) {
+		const model = String(env.CLOUDFLARE_AI_MODEL ?? '@cf/meta/llama-3.1-8b-instruct');
+		models.push({
+			id: 'llama',
+			provider: 'workers-ai',
+			label: 'Llama 3.1 8B (edge)',
+			defaultModel: model,
+			priority: 2,
+			run: async (conversation) => {
+				const upstream = await fetch(
+					`https://api.cloudflare.com/client/v4/accounts/${env.CLOUDFLARE_ACCOUNT_ID}/ai/run/${model}`,
+					{
+						method: 'POST',
+						headers: { Authorization: `Bearer ${env.CLOUDFLARE_AI_TOKEN}`, 'Content-Type': 'application/json' },
+						body: JSON.stringify({ messages: conversation, max_tokens: 420 })
+					}
+				);
+				if (!upstream.ok) {
+					throw new Error(`Workers AI ${upstream.status}: ${(await upstream.text().catch(() => '')).slice(0, 160)}`);
+				}
+				const data = (await upstream.json()) as any;
+				return data?.result?.response ?? data?.result?.choices?.[0]?.message?.content ?? null;
+			}
+		});
+	}
+	return models.sort((a, b) => a.priority - b.priority);
+}
+
+/** Catalogue the client model selector reads: only routable models are listed. */
+export const onRequestGet = async (context: any) => {
+	const env = context.env ?? {};
+	const models = availableModels(env).map((m) => ({ id: m.id, provider: m.provider, label: m.label }));
+	return Response.json({ ok: true, models, auto: models.length > 1 });
+};
+
 function systemPrompt(context: any): string {
 	const name = String(context?.name ?? 'the learner').slice(0, 40);
 	const grade = String(context?.grade ?? 'Primary school').slice(0, 30);
@@ -37,6 +123,7 @@ export const onRequestPost = async (context: any) => {
 	const messages: ChatMessage[] = raw
 		.filter((entry: any) => entry && (entry.role === 'user' || entry.role === 'assistant') && typeof entry.content === 'string')
 		.map((entry: any) => ({ role: entry.role, content: entry.content.slice(0, 2000) }));
+	const preferred = typeof body?.preferred === 'string' && body.preferred !== 'auto' ? String(body.preferred) : 'auto';
 
 	const latest = messages.filter((m) => m.role === 'user').at(-1)?.content ?? '';
 	const lower = latest.toLowerCase();
@@ -54,79 +141,45 @@ export const onRequestPost = async (context: any) => {
 	}
 
 	const conversation = [{ role: 'system', content: systemPrompt(body?.context) }, ...messages];
-	let lastError = '';
+	const models = availableModels(env);
+	if (models.length === 0) {
+		return Response.json({ reply: null, error: 'Live tutor is not configured.' }, { status: 503 });
+	}
 
-	if (env.AGNES_AI_KEY) {
-		const base = String(env.AGNES_AI_BASE_URL ?? 'https://apihub.agnes-ai.com/v1').replace(/\/+$/, '');
-		const model = String(env.AGNES_MODEL ?? 'agnes-3.0-flash');
-		const controller = new AbortController();
-		const timeout = setTimeout(() => controller.abort(), 15_000);
+	// Preferred model first (when it exists), then the rest in priority order.
+	const chain = [...models].sort((a, b) => {
+		const pa = a.id === preferred ? -1 : a.priority;
+		const pb = b.id === preferred ? -1 : b.priority;
+		return pa - pb;
+	});
+	const tried: { id: string; error: string }[] = [];
+
+	for (const model of chain) {
 		try {
-			const upstream = await fetch(`${base}/chat/completions`, {
-				method: 'POST',
-				headers: {
-					Authorization: `Bearer ${env.AGNES_AI_KEY}`,
-					'Content-Type': 'application/json'
-				},
-				body: JSON.stringify({ model, messages: conversation, max_tokens: 420, temperature: 0.55 }),
-				signal: controller.signal
-			});
-			if (upstream.ok) {
-				const data = (await upstream.json()) as any;
-				const reply = data?.choices?.[0]?.message?.content;
-				if (reply) {
-					return Response.json({
-						reply,
-						source: 'agnes',
-						model,
-						suggestions: ['Give me a practice question', 'Explain it more simply', 'What should I learn next?']
-					});
-				}
-				lastError = 'Empty Agnes response.';
-			} else {
-				lastError = `Agnes ${upstream.status}: ${(await upstream.text().catch(() => '')).slice(0, 160)}`;
+			const reply = await model.run(conversation);
+			if (reply) {
+				return Response.json({
+					reply,
+					source: model.provider,
+					modelId: model.id,
+					model: model.defaultModel,
+					tried,
+					suggestions: ['Give me a practice question', 'Explain it more simply', 'What should I learn next?']
+				});
 			}
+			tried.push({ id: model.id, error: 'Empty response.' });
 		} catch (error) {
-			lastError = error instanceof Error && error.name === 'AbortError' ? 'Agnes request timed out.' : 'Agnes unreachable.';
-		} finally {
-			clearTimeout(timeout);
+			const message = error instanceof Error ? error.message : 'unreachable';
+			tried.push({ id: model.id, error: message.slice(0, 200) });
 		}
 	}
 
-	if (env.CLOUDFLARE_AI_TOKEN && env.CLOUDFLARE_ACCOUNT_ID) {
-		const model = String(env.CLOUDFLARE_AI_MODEL ?? '@cf/meta/llama-3.1-8b-instruct');
-		try {
-			const upstream = await fetch(
-				`https://api.cloudflare.com/client/v4/accounts/${env.CLOUDFLARE_ACCOUNT_ID}/ai/run/${model}`,
-				{
-					method: 'POST',
-					headers: {
-						Authorization: `Bearer ${env.CLOUDFLARE_AI_TOKEN}`,
-						'Content-Type': 'application/json'
-					},
-					body: JSON.stringify({ messages: conversation, max_tokens: 420 })
-				}
-			);
-			if (upstream.ok) {
-				const data = (await upstream.json()) as any;
-				const reply = data?.result?.response ?? data?.result?.choices?.[0]?.message?.content;
-				if (reply) {
-					return Response.json({
-						reply,
-						source: 'workers-ai',
-						model,
-						suggestions: ['Give me a practice question', 'Explain it more simply', 'What should I learn next?']
-					});
-				}
-				lastError = 'Empty Workers AI response.';
-			} else {
-				lastError = `Workers AI ${upstream.status}: ${(await upstream.text().catch(() => '')).slice(0, 160)}`;
-			}
-		} catch {
-			lastError = 'Workers AI unreachable.';
-		}
-	}
-
-	return Response.json({ reply: null, error: 'The live tutor is busy right now.', detail: lastError.slice(0, 300) }, { status: 502 });
-
+	return Response.json(
+		{
+			reply: null,
+			error: 'The live tutor is busy right now.',
+			detail: tried.map((t) => `${t.id}: ${t.error}`).join(' | ').slice(0, 300)
+		},
+		{ status: 502 }
+	);
 };

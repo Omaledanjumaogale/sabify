@@ -1,12 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Mic, Send, Sparkles, Trash2, Volume2, VolumeX, ShieldCheck, Brain, Lightbulb, ArrowRight } from '@lucide/svelte';
+	import { Mic, Send, Sparkles, Trash2, Volume2, VolumeX, ShieldCheck, Brain, Lightbulb, ArrowRight, Bot } from '@lucide/svelte';
 	import { session } from '$lib/stores/session';
 	import { progress } from '$lib/stores/progress';
 	import { tutorReply } from '$lib/engine/tutor';
 	import { rich } from '$lib/engine/text';
 	import { toast } from '$lib/stores/toast';
 	import Mascot from '$lib/components/Mascot.svelte';
+	import { preferredAiModel, aiCatalog, refreshAiAvailability, modelLabel } from '$lib/engine/modelRegistry';
 
 	interface Msg {
 		id: string;
@@ -69,6 +70,18 @@
 			.catch(() => {
 				liveTutor = false;
 			});
+		refreshAiAvailability();
+		// GuruBot / E-WIN agent runtime status (Master v2 section 29).
+		// Read-only health probe — the agent never acts on learner data
+		// from this page; it only reports whether the workspace is live.
+		fetch('https://agent.ewinproject.org/health')
+			.then((r) => (r.ok ? r.json() : null))
+			.then((data) => {
+				agentStatus = data?.status === 'ok' ? 'online' : 'offline';
+			})
+			.catch(() => {
+				agentStatus = 'offline';
+			});
 	});
 
 	function persist() {
@@ -85,6 +98,9 @@
 		}, 40);
 	}
 
+	let answeredModel = $state<string | null>(null);
+	let agentStatus = $state<'checking' | 'online' | 'offline'>('checking');
+
 	async function askSabi(content: string): Promise<{ text: string; suggestions: string[]; topic: string }> {
 		try {
 			const history = messages
@@ -96,13 +112,15 @@
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({
 					messages: [...history, { role: 'user', content }],
-					context: { name: user?.firstName, age: user?.age, grade: user?.grade, style: user?.learningStyle }
+					context: { name: user?.firstName, age: user?.age, grade: user?.grade, style: user?.learningStyle },
+					preferred: $preferredAiModel
 				})
 			});
 			if (response.ok) {
 				const data = await response.json();
 				if (data.reply) {
 					liveTutor = true;
+					answeredModel = modelLabel(data.modelId);
 					return {
 						text: String(data.reply),
 						suggestions: Array.isArray(data.suggestions) && data.suggestions.length ? data.suggestions : lastSuggestions,
@@ -208,10 +226,20 @@
 			</div>
 			<div>
 				<p class="display text-xl font-semibold">Sabi</p>
-				<p class="text-[0.68rem] font-bold text-[#0b6b45]">Online · {user?.grade} mode · age-safe {#if liveTutor}<span class="ml-1 pill text-[0.5rem]">Agnes AI</span>{/if}</p>
+				<p class="text-[0.68rem] font-bold text-[#0b6b45]">Online · {user?.grade} mode · age-safe {#if liveTutor}{#if answeredModel}<span class="ml-1 pill text-[0.5rem]">{answeredModel}</span>{:else}<span class="ml-1 pill text-[0.5rem]">Live AI</span>{/if}{:else}<span class="ml-1 pill text-[0.5rem]">Offline brain</span>{/if}</p>
 			</div>
 		</div>
 		<div class="flex items-center gap-1.5">
+			<select
+				class="input !min-h-9 !w-auto !rounded-full !py-1.5 text-xs"
+				bind:value={$preferredAiModel}
+				aria-label="Choose Sabi's brain"
+				title="Choose which AI brain powers Sabi — automatic fallback if one is slow"
+			>
+				{#each $aiCatalog as m (m.id)}
+					<option value={m.id} disabled={m.available === false}>{m.label}{m.available === false ? ' (not configured)' : ''}</option>
+				{/each}
+			</select>
 			<select class="input !min-h-9 !w-auto !rounded-full !py-1.5 text-xs" bind:value={level} aria-label="Explanation depth">
 				<option>Simple</option>
 				<option>Standard</option>
@@ -329,6 +357,19 @@
 					</div>
 				</div>
 			{/if}
+
+			<div class="card p-4">
+				<div class="flex items-center gap-2">
+					<Bot size={16} class="text-forest" />
+					<p class="text-sm font-extrabold">GuruBot workspace</p>
+					<span class={`ml-auto pill text-[0.52rem] ${agentStatus === 'online' ? 'pill-sky' : 'pill-coral'}`}>
+						{agentStatus === 'checking' ? 'checking…' : agentStatus === 'online' ? '● agent online' : '○ agent offline'}
+					</span>
+				</div>
+				<p class="mt-1.5 text-[0.68rem] leading-snug text-slate">
+					The E-WIN agent runtime ({agentStatus === 'online' ? 'live in production' : 'not reachable now'}) can plan study schedules and build e-books for your account. It only acts with explicit permission — this page shares nothing automatically.
+				</p>
+			</div>
 
 			<div class="rounded-[1.5rem] bg-[#eef6df] p-4">
 				<div class="flex items-center gap-2">

@@ -272,6 +272,26 @@ export default defineSchema({
 		createdAt: v.number()
 	}).index('by_user', ['userId']),
 
+	/*
+	 * Convex-to-R2 guardrail (doc 5): Convex stores METADATA AND CONTROL
+	 * RECORDS ONLY. File bytes (e-book PDFs, images, audio, exports) live
+	 * exclusively in Cloudflare R2 behind functions/api/media/presign.ts.
+	 * Never store base64/binary payloads in any Convex document.
+	 */
+	mediaFiles: defineTable({
+		ownerId: v.id('users'),
+		kind: v.union(v.literal('ebook'), v.literal('image'), v.literal('audio'), v.literal('export')),
+		storage: v.literal('r2'),
+		r2Key: v.string(),
+		fileName: v.string(),
+		contentType: v.string(),
+		bytes: v.number(),
+		status: v.union(v.literal('pending-upload'), v.literal('ready')),
+		createdAt: v.number()
+	})
+		.index('by_owner', ['ownerId'])
+		.index('by_r2_key', ['r2Key']),
+
 	tutorMessages: defineTable({
 		userId: v.id('users'),
 		role: v.union(v.literal('user'), v.literal('assistant')),
