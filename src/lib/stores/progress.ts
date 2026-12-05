@@ -1,4 +1,5 @@
 import { browser } from '$app/environment';
+import { safeRemove } from '$lib/engine/safeStorage';
 import { derived, get, writable } from 'svelte/store';
 import { badges as badgeSeed, quests as questSeed, type BadgeDef, type Quest } from '$lib/data/seed';
 import { games } from '$lib/data/games';
@@ -313,5 +314,5 @@ export function toggleFreeze() {
 
 export function resetProgress() {
 	progress.set(initial);
-	if (browser) localStorage.removeItem(KEY);
+	safeRemove('local', KEY);
 }

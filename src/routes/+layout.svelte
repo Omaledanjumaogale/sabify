@@ -5,7 +5,8 @@
 	import { onMount, type Snippet } from 'svelte';
 	import { page } from '$app/stores';
 	import { initBackendSync } from '$lib/backend/sync';
-	import { captureReferralFromUrl, attachPendingReferral, startDownlineEngine, ensureEwinId } from '$lib/stores/wallet';
+import { safeGet, safeSet } from '$lib/engine/safeStorage';
+	import { captureReferralFromUrl, attachPendingReferral, startDownlineEngine, ensureEwinId, startTeacherEarningsEngine } from '$lib/stores/wallet';
 	import { session } from '$lib/stores/session';
 
 	let { children }: { children: Snippet } = $props();
@@ -24,6 +25,17 @@
 				/* offline support is best-effort */
 			});
 		}
+		// Survive a mid-session deploy: a tab opened on an older build lazy-loads
+		// route chunks whose hashes no longer exist. One automatic reload picks up
+		// the current build instead of dropping the user on a 500 error page.
+		window.addEventListener('error', (event) => {
+			const message = String((event as ErrorEvent).message ?? '');
+			const failedChunk = message.includes('error loading dynamically imported module') || message.includes('Importing a module script failed');
+			if (!failedChunk) return;
+			if (safeGet('session', 'sabify.chunk-reload')) return;
+			safeSet('session', 'sabify.chunk-reload', String(Date.now()));
+			location.reload();
+		});
 	});
 
 	// A fresh ?ref= can arrive while navigating (shared WhatsApp links etc.).
@@ -34,10 +46,13 @@
 
 	// As soon as an account exists, stamp its unique E-WIN ID and attach any
 	// remembered referrer so the 25% chain starts from the first payment.
+	// Teachers also get their class code + the teaching-earnings engine
+	// (25% of every subscription their learners pay).
 	$effect(() => {
 		if ($session.user) {
 			ensureEwinId();
 			attachPendingReferral();
+			startTeacherEarningsEngine();
 		}
 	});
 </script>

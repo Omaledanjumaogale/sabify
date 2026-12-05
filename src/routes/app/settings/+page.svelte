@@ -1,11 +1,20 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { Bell, Check, ChevronRight, Download, Eye, Globe2, Lock, LogOut, Mail, Shield, Sparkles, Trash2, Volume2, Zap } from '@lucide/svelte';
+	import { Bell, Check, ChevronRight, Download, Eye, Globe2, GraduationCap, Lock, LogOut, Mail, Shield, Sparkles, Trash2, Volume2, Zap } from '@lucide/svelte';
 	import { session, logout, updateProfile } from '$lib/stores/session';
 	import { progress, resetProgress } from '$lib/stores/progress';
 	import { soundOn } from '$lib/engine/sound';
 	import { toast } from '$lib/stores/toast';
 	import { playTone } from '$lib/engine/sound';
+	import { wallet, assignTeacher } from '$lib/stores/wallet';
+
+	let teacherCodeInput = $state('');
+
+	function linkTeacher() {
+		const result = assignTeacher(teacherCodeInput);
+		toast(result.message, result.ok ? 'success' : 'error', result.ok ? '🍎' : '⚠️');
+		if (result.ok) teacherCodeInput = '';
+	}
 
 	let sound = $state($soundOn);
 	let voice = $state(true);
@@ -178,6 +187,19 @@
 					<div class="flex justify-between gap-2"><span class="text-slate">Role</span><span class="font-bold capitalize">{$session.user?.role}</span></div>
 				</div>
 				<a href="/app/subscription" class="btn btn-ghost btn-sm mt-3 w-full">Manage subscription <ChevronRight size={14} /></a>
+			</div>
+
+			<div class="card p-4 sm:p-5">
+				<div class="flex items-center gap-2"><GraduationCap size={16} class="text-forest" /><p class="text-sm font-extrabold">My teacher</p></div>
+				{#if $wallet.myTeacher}
+					<p class="mt-1.5 text-[0.68rem] text-slate">You are assigned to <strong class="text-fg">{$wallet.myTeacher.name}</strong> <span class="text-[0.6rem]">({$wallet.myTeacher.code})</span> — they earn 25% of your subscription as their teaching commission.</p>
+				{:else}
+					<p class="mt-1.5 text-[0.68rem] leading-relaxed text-slate">Enter the class code your teacher shared with you (looks like TEACH-XXXX-XX). Your teacher then earns 25% of your subscription fee as their commission.</p>
+					<div class="mt-2 flex gap-2">
+						<input class="input flex-1" placeholder="TEACH-XXXX-XX" bind:value={teacherCodeInput} aria-label="Teacher class code" />
+						<button class="btn btn-primary btn-sm shrink-0" onclick={linkTeacher}>Link teacher</button>
+					</div>
+				{/if}
 			</div>
 
 			<div class="card p-4 sm:p-5">

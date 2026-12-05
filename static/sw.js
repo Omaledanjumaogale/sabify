@@ -12,19 +12,21 @@
  *    background so the next visit is up to date.
  */
 
-const VERSION = 'sabify-v3';
+const VERSION = 'sabify-v4';
 const SHELL_CACHE = `${VERSION}-shell`;
 const ASSET_CACHE = `${VERSION}-assets`;
 
+// Only URLs that exist on the origin. /index.html and /offline.html are
+// omitted on purpose: Cloudflare Pages answers them with a 308 redirect to
+// '/' and '/offline', and addAll() treats non-OK responses as a failed
+// install. The SPA shell lives at '/' — that is what we cache and match.
 const SHELL_ASSETS = [
 	'/',
-	'/index.html',
 	'/manifest.webmanifest',
 	'/icon.svg',
 	'/icons/icon-192.png',
 	'/icons/icon-512.png',
-	'/og-cover.png',
-	'/offline.html'
+	'/og-cover.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -72,19 +74,29 @@ self.addEventListener('fetch', (event) => {
 	if (request.mode === 'navigate') {
 		event.respondWith(
 			(async () => {
+				let fresh = null;
 				try {
-					const fresh = await fetch(request);
-					const cache = await caches.open(SHELL_CACHE);
-					cache.put('/index.html', fresh.clone());
-					return fresh;
+					fresh = await fetch(request);
 				} catch {
-					const cache = await caches.open(SHELL_CACHE);
-					return (
-						(await cache.match('/index.html')) ??
-						(await cache.match('/offline.html')) ??
-						Response.error()
-					);
+					/* offline / flaky network — fall through to the cached shell */
 				}
+				if (fresh && fresh.ok) {
+					// Refresh the cached shell in the background. This must never
+					// mask the network response: a cache failure (quota, storage
+					// blocked) used to drop the user onto the stale shell.
+					caches
+						.open(SHELL_CACHE)
+						.then((cache) => cache.put('/', fresh.clone()))
+						.catch(() => undefined);
+					return fresh;
+				}
+				const cache = await caches.open(SHELL_CACHE);
+				return (
+					(await cache.match('/')) ??
+					(await cache.match('/offline.html')) ??
+					(await cache.match('/offline')) ??
+					Response.error()
+				);
 			})()
 		);
 		return;
@@ -100,9 +112,13 @@ self.addEventListener('fetch', (event) => {
 				try {
 					const fresh = await fetch(request);
 					if (fresh.ok) cache.put(request, fresh.clone());
-					return fresh;
+					// A 404/failed asset (e.g. a chunk hash that belongs to a newer
+					// build than this tab) falls back to the cached copy so a
+					// mid-deploy tab still boots instead of erroring.
+					return fresh.ok ? fresh : ((await cache.match(request)) ?? fresh);
 				} catch {
-					return Response.error();
+					const hit = await cache.match(request);
+					return hit ?? Response.error();
 				}
 			})()
 		);

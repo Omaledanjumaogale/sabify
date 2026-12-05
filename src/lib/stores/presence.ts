@@ -1,5 +1,6 @@
 import { browser } from '$app/environment';
 import { derived, writable } from 'svelte/store';
+import { safeGet } from '$lib/engine/safeStorage';
 
 /**
  * Real-time style presence for the whole app.
@@ -54,7 +55,10 @@ const myStatus = writable<PresenceState>('online');
 
 if (browser) {
 	const update = () => {
-		const signedIn = Boolean(localStorage.getItem('sabify.session.v1') || document.body.dataset.sabifySession !== 'out');
+		// safeGet: browsers that block site data throw on bare localStorage —
+		// this module evaluates while the Shell first renders, so an unguarded
+		// call here crashed the whole route as a 500 right after sign-in.
+		const signedIn = Boolean(safeGet('local', 'sabify.session.v1') || document.body.dataset.sabifySession !== 'out');
 		if (!signedIn) {
 			myStatus.set('offline');
 			return;

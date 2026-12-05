@@ -1,7 +1,9 @@
 <script lang="ts">
-	import { Check, CreditCard, GraduationCap, Link2, Mail, Save, Shield, Users, Zap } from '@lucide/svelte';
+	import { Check, CreditCard, GraduationCap, Link2, Mail, Save, Shield, Users, Wallet, Zap } from '@lucide/svelte';
 	import { session, updateProfile } from '$lib/stores/session';
 	import { toast } from '$lib/stores/toast';
+	import { wallet, ensureTeacherCode, COMMISSION_PERCENT } from '$lib/stores/wallet';
+	import { formatNaira } from '$lib/utils';
 
 	let name = $state($session.user?.name ?? 'Emeka Obi');
 	let email = $state($session.user?.email ?? 'emeka@greenfield.edu.ng');
@@ -94,6 +96,38 @@
 		</div>
 
 		<div class="space-y-4">
+			<div class="card p-4 sm:p-5">
+				<div class="flex items-center justify-between">
+					<div class="flex items-center gap-2"><Wallet size={17} class="text-forest" /><p class="text-sm font-extrabold">Teaching earnings</p></div>
+					<span class="pill text-[0.56rem] pill-gold">{COMMISSION_PERCENT}% of learner fees</span>
+				</div>
+				<p class="mt-1.5 text-[0.68rem] leading-relaxed text-slate">Every time a learner you teach pays for a plan, {COMMISSION_PERCENT}% of the subscription fee lands in your E-WIN wallet — for as long as they keep learning.</p>
+				<div class="mt-3 grid grid-cols-3 gap-2 text-center">
+					<div class="rounded-xl bg-[#f7f5ec] p-2.5"><p class="text-[0.55rem] font-bold uppercase tracking-wider text-slate">Balance</p><p class="display text-sm font-semibold">{formatNaira($wallet.balance)}</p></div>
+					<div class="rounded-xl bg-[#f7f5ec] p-2.5"><p class="text-[0.55rem] font-bold uppercase tracking-wider text-slate">Total earned</p><p class="display text-sm font-semibold">{formatNaira($wallet.totalEarned)}</p></div>
+					<div class="rounded-xl bg-[#f7f5ec] p-2.5"><p class="text-[0.55rem] font-bold uppercase tracking-wider text-slate">Learners</p><p class="display text-sm font-semibold">{$wallet.teacherLearners.length}</p></div>
+				</div>
+				<div class="mt-3 rounded-xl border border-[#eee9dc] p-3">
+					<p class="text-[0.58rem] font-bold uppercase tracking-wider text-slate">Your class code — share it with your learners</p>
+					<div class="mt-1 flex items-center gap-2">
+						<code class="display text-base font-semibold tracking-widest">{$wallet.teacherCode ?? ensureTeacherCode() ?? 'TEACH-—'}</code>
+						<button class="btn btn-ghost btn-sm ml-auto" onclick={() => { const code = $wallet.teacherCode ?? ensureTeacherCode(); if (code) { void navigator.clipboard?.writeText(`Join my Sabify class with code ${code} — https://sabify.ewinproject.org/signup`).then(() => toast('Class code copied', 'success', '📋')); } }}>Copy invite</button>
+					</div>
+				</div>
+				<div class="mt-3 divide-y divide-[#f0ece0]">
+					{#each $wallet.teacherLearners.slice(0, 5) as l}
+						<div class="flex items-center gap-2.5 py-2">
+							<span class="grid h-8 w-8 place-items-center rounded-full bg-[#f4f8ec] text-base">{l.avatar}</span>
+							<div class="min-w-0 flex-1"><p class="truncate text-[0.72rem] font-extrabold">{l.name}</p><p class="text-[0.58rem] text-slate">{l.grade} · paid {formatNaira(l.paidTotal)} · {l.payments} payment{l.payments === 1 ? '' : 's'}</p></div>
+							<p class="text-[0.7rem] font-extrabold text-[#0b6b45]">+{formatNaira(l.earned)}</p>
+						</div>
+					{:else}
+						<p class="py-2 text-[0.66rem] text-slate">Your learners appear here once they pay for a plan.</p>
+					{/each}
+				</div>
+				<p class="mt-2 text-[0.6rem] text-slate">Withdrawals run every Friday from your E-WIN wallet (minimum ₦1,000). Open the wallet from the top bar.</p>
+			</div>
+
 			<div class="card p-4 sm:p-5">
 				<div class="flex items-center gap-2"><CreditCard size={17} class="text-forest" /><p class="text-sm font-extrabold">School plan</p></div>
 				<p class="mt-1 text-[0.68rem] text-slate">Greenfield Academy · 120 learner seats</p>

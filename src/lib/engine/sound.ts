@@ -1,21 +1,18 @@
 import { browser } from '$app/environment';
 import { writable } from 'svelte/store';
+import { safeGet, safeSet } from '$lib/engine/safeStorage';
 
 const KEY = 'sabify.sound';
 
 function initial() {
 	if (!browser) return true;
-	return localStorage.getItem(KEY) !== 'off';
+	return safeGet('local', KEY) !== 'off';
 }
 
 export const soundOn = writable(initial());
 if (browser) {
 	soundOn.subscribe((v) => {
-		try {
-			localStorage.setItem(KEY, v ? 'on' : 'off');
-		} catch {
-			/* ignore */
-		}
+		safeSet('local', KEY, v ? 'on' : 'off');
 	});
 }
 
