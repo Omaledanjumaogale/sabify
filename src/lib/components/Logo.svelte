@@ -16,7 +16,7 @@
 		<span
 			class={`display text-[1.35rem] font-semibold tracking-tight ${light ? 'text-white' : 'text-ink'}`}
 		>
-			sabify<span style="color:#10b981">.</span>
+			sabify<span style="color:var(--color-emerald)">.</span>
 		</span>
 	{/if}
 </a>
