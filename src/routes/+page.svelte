@@ -656,7 +656,7 @@
 						<p class="mt-4 max-w-lg text-sm leading-relaxed text-white/60">Start free, no card needed. Pay ₦100 for a full 24-hour Day Pass whenever you’re ready. Their future self will thank you.</p>
 						<div class="mt-6 flex flex-col gap-2.5 sm:flex-row">
 							<a href="/signup" class="btn btn-lime btn-lg">Create a free account <ArrowRight size={18} /></a>
-							<a href="/app" class="btn btn-white btn-lg">Explore the demo</a>
+							<a href="/login" class="btn btn-white btn-lg">Explore the demo</a>
 						</div>
 						<div class="mt-5 flex flex-wrap gap-4 text-[0.68rem] font-bold text-white/45">
 							<span class="flex items-center gap-1"><BadgeCheck size={13} /> No card required</span>

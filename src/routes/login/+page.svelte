@@ -7,6 +7,7 @@
 	import AuthButtons from '$lib/components/AuthButtons.svelte';
 	import { login, enterDemo } from '$lib/stores/session';
 	import { toast } from '$lib/stores/toast';
+	import { readNext, popNext } from '$lib/access';
 
 	let email = $state('ada@sabify.ng');
 	let password = $state('sabify123');
@@ -34,14 +35,17 @@
 			login(email.trim(), password, role);
 			loading = false;
 			toast(`Welcome back! Signed in as ${role}.`, 'success', '👋');
-			goto(role === 'teacher' ? '/teacher' : role === 'parent' ? '/parent' : role === 'admin' ? '/admin' : '/app');
+			// Deep link: send the user back to the feature they clicked first.
+			const next = readNext() ?? popNext();
+			const dest = next && next.startsWith('/') ? next : role === 'teacher' ? '/teacher' : role === 'parent' ? '/parent' : role === 'admin' ? '/admin' : '/app';
+			goto(dest);
 		}, 600);
 	}
 
 	function demo() {
 		enterDemo();
 		toast('Demo learner loaded', 'info', '🦊');
-		goto('/app');
+		goto(popNext() ?? '/app');
 	}
 </script>
 

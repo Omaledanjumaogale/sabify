@@ -25,13 +25,10 @@ function loadSession(): SessionState {
 	} catch {
 		/* ignore corrupt storage */
 	}
-	// First visit: open the demo so every screen is explorable immediately.
-	return {
-		user: { ...demoUser },
-		isDemo: true,
-		onboardingComplete: true,
-		joinedAt: new Date().toISOString()
-	};
+	// Full RBAC: nothing is explorable before a proper sign-up or login.
+	// (The demo persona is only available via the explicit "Explore the demo
+	// learner" action on the login screen.)
+	return { user: null, isDemo: false, onboardingComplete: false, joinedAt: '' };
 }
 
 export const session = writable<SessionState>(loadSession());

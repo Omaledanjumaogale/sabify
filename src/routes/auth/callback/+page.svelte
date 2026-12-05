@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { loginWithIdentity } from '$lib/stores/session';
+	import { popNext } from '$lib/access';
 	import Logo from '$lib/components/Logo.svelte';
 	import Mascot from '$lib/components/Mascot.svelte';
 
@@ -21,7 +22,9 @@
 			loginWithIdentity({ email: data.email, name: data.name, role });
 			status = `Welcome, ${data.name}. Opening your workspace…`;
 			setTimeout(() => {
-				goto(role === 'admin' ? '/admin' : role === 'teacher' ? '/teacher' : role === 'parent' ? '/parent' : '/app', { replaceState: true });
+				const next = popNext();
+				const dest = next && next.startsWith('/') ? next : role === 'admin' ? '/admin' : role === 'teacher' ? '/teacher' : role === 'parent' ? '/parent' : '/app';
+				goto(dest, { replaceState: true });
 			}, 500);
 		} catch {
 			failed = true;

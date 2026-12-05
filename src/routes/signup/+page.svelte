@@ -6,6 +6,7 @@
 	import AuthButtons from '$lib/components/AuthButtons.svelte';
 	import { signup, enterDemo } from '$lib/stores/session';
 	import { toast } from '$lib/stores/toast';
+	import { readNext, stashNext, popNext } from '$lib/access';
 
 	let name = $state('');
 	let email = $state('');
@@ -28,12 +29,15 @@
 	function create() {
 		signup({ name: name.trim(), email: email.trim(), role, grade, age: 11, plan: 'free' });
 		toast('Account created — let’s personalise your learning', 'success', '🎉');
-		goto(role === 'learner' ? '/onboarding' : role === 'teacher' ? '/teacher' : '/parent');
+		// Deep link: keep the feature the learner clicked so onboarding returns there.
+		const next = readNext();
+		if (next && role === 'learner') stashNext(next);
+		goto(role === 'learner' ? '/onboarding' : role === 'teacher' ? '/teacher' : next ?? '/parent');
 	}
 
 	function demo() {
 		enterDemo();
-		goto('/app');
+		goto(popNext() ?? '/app');
 	}
 </script>
 

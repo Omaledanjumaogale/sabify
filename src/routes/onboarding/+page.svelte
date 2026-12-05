@@ -6,9 +6,15 @@
 	import { untrack } from 'svelte';
 	import { session, completeOnboarding } from '$lib/stores/session';
 	import { toast } from '$lib/stores/toast';
+	import { popNext } from '$lib/access';
 
 	let step = $state(1);
 	let user = $derived($session.user);
+
+	// Personalisation is part of sign-up: guests are sent to create an account.
+	$effect(() => {
+		if (!user) goto('/signup');
+	});
 	let name = $state(untrack(() => user?.name ?? 'Ada Okafor'));
 	let age = $state(untrack(() => user?.age ?? 11));
 	let grade = $state(untrack(() => user?.grade ?? 'Primary 5'));
@@ -41,12 +47,12 @@
 		}
 		completeOnboarding({ name: name.trim(), firstName: name.trim().split(' ')[0], age: Number(age), grade, city, learningStyle: style, interests, curriculum, avatar });
 		toast('Your learning path is ready!', 'success', '🎉');
-		goto('/app');
+		goto(popNext() ?? '/app');
 	}
 
 	function skip() {
 		completeOnboarding({ name: name.trim(), firstName: name.trim().split(' ')[0], age: Number(age), grade, curriculum, avatar });
-		goto('/app');
+		goto(popNext() ?? '/app');
 	}
 </script>
 
