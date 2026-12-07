@@ -6,6 +6,7 @@ import {
 	sessionCookie,
 	signToken
 } from '../../../lib/session';
+import { accountsConfigured, createSession, upsertOAuthAccount } from '../../../lib/accounts';
 
 interface Identity {
 	email: string;
@@ -104,17 +105,30 @@ export const onRequestGet = async (context: any) => {
 
 		const email = normalizeEmail(identity.email);
 		const role = roleForEmail(email, env.SUPER_ADMIN_EMAIL);
+		if (!env.ADMIN_SESSION_SECRET) throw new Error('Sign-in is not configured on this deployment.');
+		if (!accountsConfigured(env)) throw new Error('Account storage is not configured on this deployment.');
+
+		// Social identities get a durable account so plans, progress and the
+		// wallet survive across devices — never a throwaway browser session.
 		const name = role === 'superadmin' ? 'Sabify Operations' : identity.name;
+		const account =
+			role === 'superadmin'
+				? null
+				: await upsertOAuthAccount(env, { name, email, role: 'learner', provider: provider as 'google' | 'github', avatar: identity.avatar });
+		if (role !== 'superadmin' && !account) throw new Error('Could not create the account.');
+
 		const now = Math.floor(Date.now() / 1000);
+		const sid = account ? await createSession(env, account) : undefined;
 		const token = await signToken(
 			{
-				sub: 'oauth:' + provider,
+				sub: account?.id ?? 'superadmin',
 				email,
 				name,
 				role,
 				provider,
 				iat: now,
-				exp: now + 60 * 60 * 24 * 7
+				exp: now + 60 * 60 * 24 * 7,
+				sid
 			},
 			env.ADMIN_SESSION_SECRET
 		);

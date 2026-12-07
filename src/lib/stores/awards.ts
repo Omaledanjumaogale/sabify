@@ -4,6 +4,7 @@ import { getAward, medalTiersForScore, type AwardDef } from '$lib/data/awards';
 import { toast } from '$lib/stores/toast';
 import { addCoins } from '$lib/stores/progress';
 import { addAwardToSocial } from '$lib/stores/social';
+import { pushNotification } from '$lib/stores/notifications';
 
 export interface EarnedAward {
 	at: string;
@@ -20,7 +21,7 @@ interface AwardsState {
 const KEY = 'sabify.awards.v1';
 
 const initial: AwardsState = {
-	earned: { 'mini-sudoku-silver': { at: '2026-11-27' }, 'quiz-arena-bronze': { at: '2026-11-24' } },
+	earned: {},
 	duelWins: 0,
 	duelWinStreak: 0,
 	opponents: []
@@ -59,6 +60,7 @@ function grant(def: AwardDef): AwardDef[] {
 	});
 	if (granted.length) {
 		toast(`${def.name} — ${def.prize}`, 'success', def.icon);
+		pushNotification({ emoji: def.icon, title: `${def.name} unlocked`, body: def.prize, href: '/app/achievements' });
 		addCoins(20);
 		addAwardToSocial();
 	}

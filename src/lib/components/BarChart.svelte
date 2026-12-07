@@ -25,7 +25,7 @@
 		{#each data as d, i}
 			<div class="group flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5">
 				{#if showValues}
-					<span class="text-[0.62rem] font-bold text-slate opacity-70 transition group-hover:opacity-100">{d.value}</span>
+					<span class="text-[0.8rem] font-bold text-slate opacity-70 transition group-hover:opacity-100">{d.value}</span>
 				{/if}
 				<div
 					class="w-full max-w-[42px] rounded-t-[0.65rem] transition-all duration-500 hover:opacity-85"
@@ -33,7 +33,7 @@
 					title={`${d.label}: ${d.value}`}
 				></div>
 				{#if labels}
-					<span class="text-[0.62rem] font-bold text-slate">{d.label}</span>
+					<span class="text-[0.8rem] font-bold text-slate">{d.label}</span>
 				{/if}
 			</div>
 		{/each}

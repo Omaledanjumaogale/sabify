@@ -236,7 +236,7 @@
 			</div>
 			<div>
 				<p class="display text-xl font-semibold">Sabi</p>
-				<p class="text-[0.68rem] font-bold text-[#0b6b45]">Online · {user?.grade} mode · age-safe {#if liveTutor}{#if answeredModel}<span class="ml-1 pill text-[0.5rem]">{answeredModel}</span>{:else}<span class="ml-1 pill text-[0.5rem]">Live AI</span>{/if}{:else}<span class="ml-1 pill text-[0.5rem]">Offline brain</span>{/if}</p>
+				<p class="text-[0.8rem] font-bold text-[#0b6b45]">Online · {user?.grade} mode · age-safe {#if liveTutor}{#if answeredModel}<span class="ml-1 pill text-[0.75rem]">{answeredModel}</span>{:else}<span class="ml-1 pill text-[0.75rem]">Live AI</span>{/if}{:else}<span class="ml-1 pill text-[0.75rem]">Offline brain</span>{/if}</p>
 			</div>
 		</div>
 		<div class="flex items-center gap-1.5">
@@ -266,8 +266,8 @@
 		<div class="card flex h-[calc(100dvh-230px)] min-h-[520px] flex-col overflow-hidden">
 			<div class="flex items-center gap-2 border-b border-[#eee9dc] px-4 py-2.5">
 				<span class="h-2 w-2 rounded-full bg-emerald"></span>
-				<p class="text-[0.64rem] font-bold text-slate">Private learning conversation · filtered for ages {user?.age ?? 11}</p>
-				<span class="ml-auto pill text-[0.56rem]">{level} mode</span>
+				<p class="text-[0.8rem] font-bold text-slate">Private learning conversation · filtered for ages {user?.age ?? 11}</p>
+				<span class="ml-auto pill text-[0.75rem]">{level} mode</span>
 			</div>
 
 			<div class="flex-1 space-y-3 overflow-y-auto bg-[#fbf8ef] p-3 sm:p-4" bind:this={scroller}>
@@ -298,7 +298,7 @@
 			<div class="border-t border-[#eee9dc] bg-white p-3">
 				<div class="no-scrollbar mb-2 flex gap-1.5 overflow-x-auto">
 					{#each suggestions as s}
-						<button class="chip shrink-0 text-[0.64rem] hover:border-[#c9d7b8]" onclick={() => useSuggestion(s)}>{s}</button>
+						<button class="chip shrink-0 text-[0.8rem] hover:border-[#c9d7b8]" onclick={() => useSuggestion(s)}>{s}</button>
 					{/each}
 				</div>
 				<form class="flex items-end gap-2" onsubmit={(e) => { e.preventDefault(); send(); }}>
@@ -323,7 +323,7 @@
 						<Send size={17} />
 					</button>
 				</form>
-				<p class="mt-1.5 text-center text-[0.58rem] font-semibold text-slate">Sabi can make mistakes. Check important facts with your teacher or textbook.</p>
+				<p class="mt-1.5 text-center text-[0.75rem] font-semibold text-slate">Sabi can make mistakes. Check important facts with your teacher or textbook.</p>
 			</div>
 		</div>
 
@@ -337,7 +337,7 @@
 					{#each starters as s}
 						<button class="rounded-xl border border-[#eee9dc] bg-white p-2.5 text-left transition hover:border-[#c9d7b8]" onclick={() => useSuggestion(s.prompt)}>
 							<span class="text-lg">{s.emoji}</span>
-							<p class="mt-1 text-[0.68rem] font-extrabold">{s.label}</p>
+							<p class="mt-1 text-[0.8rem] font-extrabold">{s.label}</p>
 						</button>
 					{/each}
 				</div>
@@ -351,19 +351,19 @@
 				<div class="mt-2 space-y-2">
 					{#each Object.entries($progress.skillMastery).sort((a, b) => a[1] - b[1]).slice(0, 3) as [skill, value]}
 						<div>
-							<div class="flex items-center justify-between text-[0.66rem] font-bold"><span>{skill}</span><span class="text-slate">{value}%</span></div>
+							<div class="flex items-center justify-between text-[0.8rem] font-bold"><span>{skill}</span><span class="text-slate">{value}%</span></div>
 							<div class="progress-track mt-1 h-1.5"><div class="progress-fill" style={`width:${value}%`}></div></div>
 						</div>
 					{/each}
 				</div>
-				<button class="mt-3 inline-flex items-center gap-1 text-[0.64rem] font-extrabold text-forest" onclick={() => useSuggestion('Help me improve my weakest skill with a short plan.')}>Ask for a plan <ArrowRight size={12} /></button>
+				<button class="mt-3 inline-flex items-center gap-1 text-[0.8rem] font-extrabold text-forest" onclick={() => useSuggestion('Help me improve my weakest skill with a short plan.')}>Ask for a plan <ArrowRight size={12} /></button>
 			</div>
 
 			{#if topics.length}
 				<div class="card p-4">
 					<p class="text-sm font-extrabold">Topics in this chat</p>
 					<div class="mt-2 flex flex-wrap gap-1.5">
-						{#each topics as t}<span class="pill text-[0.56rem]">{t}</span>{/each}
+						{#each topics as t}<span class="pill text-[0.75rem]">{t}</span>{/each}
 					</div>
 				</div>
 			{/if}
@@ -372,11 +372,11 @@
 				<div class="flex items-center gap-2">
 					<Bot size={16} class="text-forest" />
 					<p class="text-sm font-extrabold">GuruBot workspace</p>
-					<span class={`ml-auto pill text-[0.52rem] ${agentStatus === 'online' ? 'pill-sky' : 'pill-coral'}`}>
+					<span class={`ml-auto pill text-[0.75rem] ${agentStatus === 'online' ? 'pill-sky' : 'pill-coral'}`}>
 						{agentStatus === 'checking' ? 'checking…' : agentStatus === 'online' ? '● agent online' : '○ agent offline'}
 					</span>
 				</div>
-				<p class="mt-1.5 text-[0.68rem] leading-snug text-slate">
+				<p class="mt-1.5 text-[0.8rem] leading-snug text-slate">
 					The E-WIN agent runtime ({agentStatus === 'online' ? 'live in production' : 'not reachable now'}) can plan study schedules and build e-books for your account. It only acts with explicit permission — this page shares nothing automatically.
 				</p>
 			</div>
@@ -386,7 +386,7 @@
 					<ShieldCheck size={16} class="text-[#0b6b45]" />
 					<p class="text-sm font-extrabold">Safe by design</p>
 				</div>
-				<ul class="mt-2 space-y-1.5 text-[0.68rem] leading-snug text-[#3f564b]">
+				<ul class="mt-2 space-y-1.5 text-[0.8rem] leading-snug text-[#3f564b]">
 					<li>• Age-filtered language and topics</li>
 					<li>• No open chat with strangers</li>
 					<li>• Hints before answers, always</li>
@@ -396,7 +396,7 @@
 
 			<div class="flex items-center gap-2 rounded-2xl border border-[#e5e0d1] bg-white px-3 py-2.5">
 				<Sparkles size={15} class="text-[#7a4f00]" />
-				<p class="text-[0.64rem] font-semibold text-slate">Sabi works best with specific questions. Try “explain step by step” or “give me an example”.</p>
+				<p class="text-[0.8rem] font-semibold text-slate">Sabi works best with specific questions. Try “explain step by step” or “give me an example”.</p>
 			</div>
 		</div>
 	</div>

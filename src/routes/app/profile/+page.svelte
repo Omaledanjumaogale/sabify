@@ -21,7 +21,7 @@
 		if (!user) return;
 		form = {
 			name: user.name,
-			age: user.age,
+			age: user.age ?? 11,
 			grade: user.grade,
 			city: user.city,
 			curriculum: user.curriculum,
@@ -67,18 +67,18 @@
 			<div class="flex flex-col gap-4 sm:flex-row sm:items-center">
 				<div class="relative">
 					<Avatar emoji={user?.avatar ?? '🦊'} size={96} ring ringClass="ring-gold" />
-					<span class="absolute -bottom-1 -right-1 grid h-7 w-7 place-items-center rounded-full bg-gold text-[0.62rem] font-extrabold text-ink">{$level}</span>
+					<span class="absolute -bottom-1 -right-1 grid h-7 w-7 place-items-center rounded-full bg-gold text-[0.8rem] font-extrabold text-ink">{$level}</span>
 				</div>
 				<div>
 					<div class="flex flex-wrap items-center gap-2">
 						<h1 class="display text-3xl font-semibold">{user?.name}</h1>
-						<span class="pill pill-dark text-[0.58rem]">{user?.plan === 'free' ? 'Free plan' : 'Family plan'}</span>
+						<span class="pill pill-dark text-[0.75rem]">{user?.plan === 'free' ? 'Free plan' : 'Family plan'}</span>
 					</div>
 					<p class="mt-1 text-sm text-white/55">{user?.grade} · {user?.curriculum} · {user?.city}</p>
 					<div class="mt-2 flex flex-wrap gap-2">
-						<span class="pill pill-dark text-[0.6rem]"><Flame size={11} /> {$progress.streak}-day streak</span>
-						<span class="pill pill-dark text-[0.6rem]"><Trophy size={11} /> {$rankTitle}</span>
-						<span class="pill pill-dark text-[0.6rem]"><CalendarDays size={11} /> Joined Sep 2026</span>
+						<span class="pill pill-dark text-[0.8rem]"><Flame size={11} /> {$progress.streak}-day streak</span>
+						<span class="pill pill-dark text-[0.8rem]"><Trophy size={11} /> {$rankTitle}</span>
+						<span class="pill pill-dark text-[0.8rem]"><CalendarDays size={11} /> Joined Sep 2026</span>
 					</div>
 					<div class="mt-3 flex flex-wrap gap-2">
 						<button class="btn btn-lime btn-sm" onclick={openEdit}><Edit3 size={14} /> Edit profile</button>
@@ -89,9 +89,9 @@
 			<div class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur">
 				<ProgressRing value={$levelProgress * 100} size={94} stroke={8} color="#c9f26b" track="rgba(255,255,255,0.12)" sublabel="to next" />
 				<div>
-					<p class="text-[0.6rem] font-extrabold uppercase tracking-wider text-white/40">Level {$level}</p>
+					<p class="text-[0.8rem] font-extrabold uppercase tracking-wider text-white/40">Level {$level}</p>
 					<p class="display text-2xl font-semibold text-lime">{$progress.xp.toLocaleString()} XP</p>
-					<p class="text-[0.64rem] text-white/50">{$rankTitle} · keep climbing</p>
+					<p class="text-[0.8rem] text-white/50">{$rankTitle} · keep climbing</p>
 				</div>
 			</div>
 		</div>
@@ -107,7 +107,7 @@
 			<div class="card p-4">
 				<span class="text-xl">{s.e}</span>
 				<p class="mt-2 display text-2xl font-semibold">{s.v}</p>
-				<p class="text-[0.6rem] font-extrabold uppercase tracking-wider text-slate">{s.l}</p>
+				<p class="text-[0.8rem] font-extrabold uppercase tracking-wider text-slate">{s.l}</p>
 			</div>
 		{/each}
 	</div>
@@ -118,9 +118,9 @@
 				<div class="flex items-center justify-between">
 					<div>
 						<h2 class="display text-lg font-semibold">Skill mastery</h2>
-						<p class="text-[0.68rem] text-slate">Based on lessons, quizzes and games.</p>
+						<p class="text-[0.8rem] text-slate">Based on lessons, quizzes and games.</p>
 					</div>
-					<span class="pill text-[0.56rem]">{Object.keys($progress.skillMastery).length} skills tracked</span>
+					<span class="pill text-[0.75rem]">{Object.keys($progress.skillMastery).length} skills tracked</span>
 				</div>
 				<div class="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">
 					{#each Object.entries($progress.skillMastery).sort((a, b) => b[1] - a[1]) as [skill, value]}
@@ -133,22 +133,22 @@
 				<div class="flex items-center justify-between">
 					<div>
 						<h2 class="display text-lg font-semibold">Learning activity</h2>
-						<p class="text-[0.68rem] text-slate">Your last 12 weeks, one square per day.</p>
+						<p class="text-[0.8rem] text-slate">Your last 12 weeks, one square per day.</p>
 					</div>
-					<span class="pill pill-gold text-[0.56rem]"><Zap size={11} /> {$progress.minutesLearned} min</span>
+					<span class="pill pill-gold text-[0.75rem]"><Zap size={11} /> {$progress.minutesLearned} min</span>
 				</div>
 				<div class="mt-4"><Heatmap days={activityDays} /></div>
 				<div class="mt-3 grid grid-cols-3 gap-2">
-					<div class="rounded-xl bg-[#f7f5ec] p-2.5"><p class="text-[0.56rem] font-bold uppercase text-slate">Best streak</p><p class="display text-base font-semibold">{$progress.bestStreak} days</p></div>
-					<div class="rounded-xl bg-[#f7f5ec] p-2.5"><p class="text-[0.56rem] font-bold uppercase text-slate">Quizzes</p><p class="display text-base font-semibold">{$progress.quizzesPlayed}</p></div>
-					<div class="rounded-xl bg-[#f7f5ec] p-2.5"><p class="text-[0.56rem] font-bold uppercase text-slate">Coins</p><p class="display text-base font-semibold">{$progress.coins}</p></div>
+					<div class="rounded-xl bg-[#f7f5ec] p-2.5"><p class="text-[0.75rem] font-bold uppercase text-slate">Best streak</p><p class="display text-base font-semibold">{$progress.bestStreak} days</p></div>
+					<div class="rounded-xl bg-[#f7f5ec] p-2.5"><p class="text-[0.75rem] font-bold uppercase text-slate">Quizzes</p><p class="display text-base font-semibold">{$progress.quizzesPlayed}</p></div>
+					<div class="rounded-xl bg-[#f7f5ec] p-2.5"><p class="text-[0.75rem] font-bold uppercase text-slate">Coins</p><p class="display text-base font-semibold">{$progress.coins}</p></div>
 				</div>
 			</div>
 
 			<div class="card p-4 sm:p-5">
 				<div class="flex items-center justify-between">
 					<h2 class="display text-lg font-semibold">Badge cabinet</h2>
-					<a href="/app/achievements" class="text-[0.64rem] font-extrabold text-forest">View all</a>
+					<a href="/app/achievements" class="text-[0.8rem] font-extrabold text-forest">View all</a>
 				</div>
 				<div class="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
 					{#each $earnedBadgeList.filter((b) => b.earned) as badge}
@@ -172,14 +172,14 @@
 						{@const Icon = row.icon}
 						<div class="flex items-center gap-2.5">
 							<span class="grid h-7 w-7 place-items-center rounded-lg bg-[#f4f8ec] text-[#0b6b45]"><Icon size={13} /></span>
-							<div class="flex-1"><p class="text-[0.58rem] font-bold uppercase tracking-wider text-slate">{row.l}</p><p class="text-[0.78rem] font-extrabold">{row.v}</p></div>
+							<div class="flex-1"><p class="text-[0.75rem] font-bold uppercase tracking-wider text-slate">{row.l}</p><p class="text-[0.78rem] font-extrabold">{row.v}</p></div>
 						</div>
 					{/each}
 				</div>
 				<div class="mt-3">
-					<p class="text-[0.58rem] font-bold uppercase tracking-wider text-slate">Interests</p>
+					<p class="text-[0.75rem] font-bold uppercase tracking-wider text-slate">Interests</p>
 					<div class="mt-1 flex flex-wrap gap-1.5">
-						{#each user?.interests ?? [] as interest}<span class="chip text-[0.62rem]">{interest}</span>{/each}
+						{#each user?.interests ?? [] as interest}<span class="chip text-[0.8rem]">{interest}</span>{/each}
 					</div>
 				</div>
 			</div>
@@ -191,7 +191,7 @@
 						<ProgressBar label={s.name} value={[88, 84, 91, 76, 68, 72][i]} />
 					{/each}
 				</div>
-				<a href="/app/subjects" class="mt-3 inline-flex items-center gap-1 text-[0.64rem] font-extrabold text-forest">Explore subjects →</a>
+				<a href="/app/subjects" class="mt-3 inline-flex items-center gap-1 text-[0.8rem] font-extrabold text-forest">Explore subjects →</a>
 			</div>
 
 			<div class="card p-4 sm:p-5">

@@ -151,13 +151,13 @@
 		<div class="space-y-4">
 			<div class="card p-4 sm:p-5">
 				<div class="flex items-center gap-2"><Sparkles size={16} class="text-[#7a4f00]" /><p class="text-sm font-extrabold">Build with Sabi</p></div>
-				<p class="mt-1 text-[0.68rem] text-slate">Describe what you want to teach. The draft is a starting point — your judgement stays in charge.</p>
+				<p class="mt-1 text-[0.8rem] text-slate">Describe what you want to teach. The draft is a starting point — your judgement stays in charge.</p>
 				<div class="mt-3 space-y-2.5">
 					<div>
 						<span class="label">Content type</span>
 						<div class="grid grid-cols-3 gap-1.5">
 							{#each types as t}
-								<button class={`rounded-xl border-2 p-2 text-center text-[0.62rem] font-extrabold transition ${type === t.id ? 'border-forest bg-[#f2fbdf]' : 'border-[#e9e4d6] bg-white'}`} onclick={() => (type = t.id)}>
+								<button class={`rounded-xl border-2 p-2 text-center text-[0.8rem] font-extrabold transition ${type === t.id ? 'border-forest bg-[#f2fbdf]' : 'border-[#e9e4d6] bg-white'}`} onclick={() => (type = t.id)}>
 									<span class="block text-lg">{t.emoji}</span>{t.label}
 								</button>
 							{/each}
@@ -192,7 +192,7 @@
 						</div>
 					</div>
 					<button class="btn btn-primary w-full" onclick={generate} disabled={generating}>{#if generating}Generating draft…{:else}<Wand2 size={15} /> Generate draft{/if}</button>
-					<p class="text-center text-[0.58rem] text-slate">AI drafts must be reviewed by a teacher before publishing.</p>
+					<p class="text-center text-[0.75rem] text-slate">AI drafts must be reviewed by a teacher before publishing.</p>
 				</div>
 			</div>
 
@@ -202,8 +202,8 @@
 					{#each templates as t}
 						<button class="rounded-xl border border-[#eee9dc] bg-white p-2.5 text-left transition hover:border-[#c9d7b8]" onclick={() => { topic = t.t; type = t.t.includes('game') ? 'game' : 'quiz'; toast(`${t.t} template loaded`, 'info', '📋'); }}>
 							<span class="text-lg">{t.e}</span>
-							<p class="mt-1 text-[0.66rem] font-extrabold">{t.t}</p>
-							<p class="text-[0.58rem] text-slate">{t.d}</p>
+							<p class="mt-1 text-[0.8rem] font-extrabold">{t.t}</p>
+							<p class="text-[0.75rem] text-slate">{t.d}</p>
 						</button>
 					{/each}
 				</div>
@@ -215,8 +215,8 @@
 					{#each saved.slice(0, 5) as c}
 						<div class="flex items-center gap-2 rounded-xl bg-[#faf8f0] px-2.5 py-2">
 							<span class="text-base">{c.emoji}</span>
-							<div class="min-w-0 flex-1"><p class="truncate text-[0.68rem] font-bold">{c.title}</p><p class="text-[0.58rem] text-slate">{c.type} · {c.items} items</p></div>
-							<span class={`pill text-[0.5rem] ${c.status === 'Published' ? '' : 'pill-gold'}`}>{c.status}</span>
+							<div class="min-w-0 flex-1"><p class="truncate text-[0.8rem] font-bold">{c.title}</p><p class="text-[0.75rem] text-slate">{c.type} · {c.items} items</p></div>
+							<span class={`pill text-[0.75rem] ${c.status === 'Published' ? '' : 'pill-gold'}`}>{c.status}</span>
 						</div>
 					{/each}
 				</div>
@@ -228,7 +228,7 @@
 				<div class="card overflow-hidden">
 					<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#eee9dc] px-4 py-3">
 						<div>
-							<p class="text-[0.58rem] font-extrabold uppercase tracking-wider text-slate">Draft preview</p>
+							<p class="text-[0.75rem] font-extrabold uppercase tracking-wider text-slate">Draft preview</p>
 							<input class="mt-0.5 w-full bg-transparent display text-lg font-semibold outline-none" bind:value={draft.title} />
 						</div>
 						<div class="flex gap-1.5">
@@ -240,20 +240,20 @@
 						{#each draft.questions as q, i}
 							<div class="rounded-2xl border border-[#eee9dc] p-3">
 								<div class="flex items-center gap-2">
-									<span class="grid h-6 w-6 place-items-center rounded-full bg-[#f2fbdf] text-[0.6rem] font-extrabold text-[#256b16]">{i + 1}</span>
+									<span class="grid h-6 w-6 place-items-center rounded-full bg-[#f2fbdf] text-[0.8rem] font-extrabold text-[#256b16]">{i + 1}</span>
 									<input class="flex-1 bg-transparent text-[0.78rem] font-extrabold outline-none" bind:value={q.prompt} />
 									<button class="text-slate hover:text-[#b42318]" onclick={() => removeQuestion(q.id)} aria-label="Delete question"><Trash2 size={13} /></button>
 								</div>
 								<div class="mt-2 grid gap-1.5 sm:grid-cols-2">
 									{#each q.options as option, oi}
 										<div class="flex items-center gap-1.5 rounded-lg bg-[#faf8f0] px-2 py-1">
-											<span class="text-[0.56rem] font-extrabold text-slate">{String.fromCharCode(65 + oi)}</span>
-											<input class="w-full bg-transparent text-[0.66rem] outline-none" bind:value={q.options[oi]} />
+											<span class="text-[0.75rem] font-extrabold text-slate">{String.fromCharCode(65 + oi)}</span>
+											<input class="w-full bg-transparent text-[0.8rem] outline-none" bind:value={q.options[oi]} />
 											<button class={`grid h-4 w-4 shrink-0 place-items-center rounded-full border ${q.answer === option ? 'border-forest bg-forest text-white' : 'border-[#d8d3c2]'}`} onclick={() => (q.answer = option)} aria-label="Mark correct">{#if q.answer === option}<Check size={9} />{/if}</button>
 										</div>
 									{/each}
 								</div>
-								<p class="mt-1.5 text-[0.6rem] text-slate"><span class="font-extrabold text-[#0b6b45]">Answer:</span> {q.answer}</p>
+								<p class="mt-1.5 text-[0.8rem] text-slate"><span class="font-extrabold text-[#0b6b45]">Answer:</span> {q.answer}</p>
 							</div>
 						{/each}
 						<button class="btn btn-ghost btn-sm w-full" onclick={addQuestion}><Plus size={14} /> Add question</button>
@@ -274,7 +274,7 @@
 					{ e: '🛡️', t: 'Teacher-controlled', d: 'Nothing publishes without your review.' },
 					{ e: '🎮', t: 'Game-ready', d: 'Turn any quiz into a classroom challenge.' }
 				] as f}
-					<div class="card p-3.5"><span class="text-xl">{f.e}</span><p class="mt-1 text-[0.74rem] font-extrabold">{f.t}</p><p class="text-[0.62rem] leading-snug text-slate">{f.d}</p></div>
+					<div class="card p-3.5"><span class="text-xl">{f.e}</span><p class="mt-1 text-[0.74rem] font-extrabold">{f.t}</p><p class="text-[0.8rem] leading-snug text-slate">{f.d}</p></div>
 				{/each}
 			</div>
 		</div>

@@ -22,7 +22,7 @@
 		>
 			{tab.label}
 			{#if tab.count !== undefined}
-				<span class={`rounded-full px-1.5 py-0.5 text-[0.6rem] ${active === tab.id ? 'bg-[#e9fbf1] text-[#0b6b45]' : 'bg-[#e7e3d6] text-slate'}`}>{tab.count}</span>
+				<span class={`rounded-full px-1.5 py-0.5 text-[0.8rem] ${active === tab.id ? 'bg-[#e9fbf1] text-[#0b6b45]' : 'bg-[#e7e3d6] text-slate'}`}>{tab.count}</span>
 			{/if}
 		</button>
 	{/each}

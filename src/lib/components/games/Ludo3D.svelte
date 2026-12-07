@@ -483,7 +483,7 @@
 						<h1 class="mt-2 display text-2xl font-semibold">Ludo 3D</h1>
 						<p class="mt-1 text-xs text-slate">You are <strong class="text-[#2f9e63]">Green</strong>. Red, Yellow and Blue are Sabi's bots. Race all four tokens home!</p>
 						<button class="btn btn-primary mt-4 w-full" onclick={start}><Play size={16} fill="currentColor" /> Start the race</button>
-						<p class="mt-2 text-[0.6rem] text-slate">Drag to orbit · scroll to zoom · land on a rival to send it home.</p>
+						<p class="mt-2 text-[0.8rem] text-slate">Drag to orbit · scroll to zoom · land on a rival to send it home.</p>
 					</div>
 				</div>
 			{:else if over && resultCard}
@@ -497,16 +497,16 @@
 				<button class="btn btn-primary btn-sm" onclick={roll} disabled={rolled || turn !== 0}>
 					<Dices size={14} /> {rolled ? `Rolled ${dice}` : 'Roll the dice'}
 				</button>
-				<span class="pill text-[0.6rem]">🎲 {dice}</span>
+				<span class="pill text-[0.8rem]">🎲 {dice}</span>
 				{#each PLAYER_NAMES as name, i}
-					<span class={`pill text-[0.56rem] ${turn === i ? 'bg-lime text-ink' : ''}`}>{name.split(' ')[0]}: {tokens.filter((t) => t.player === i && t.step >= TOTAL_STEPS).length}/4 home</span>
+					<span class={`pill text-[0.75rem] ${turn === i ? 'bg-lime text-ink' : ''}`}>{name.split(' ')[0]}: {tokens.filter((t) => t.player === i && t.step >= TOTAL_STEPS).length}/4 home</span>
 				{/each}
 			</div>
-			<p class="mt-1.5 text-center text-[0.62rem] font-bold text-slate">{status}</p>
+			<p class="mt-1.5 text-center text-[0.8rem] font-bold text-slate">{status}</p>
 		{/if}
 	</div>
 
-	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.64rem] font-bold text-slate">
+	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.8rem] font-bold text-slate">
 		<span class="flex items-center gap-1"><Trophy size={12} /> Every capture earns +80 and every homecoming +120.</span>
 		<span>Need a 6 to release a token from your yard.</span>
 	</div>

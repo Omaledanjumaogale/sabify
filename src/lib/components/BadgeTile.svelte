@@ -15,14 +15,14 @@
 	{/if}
 	<h4 class={`mt-2.5 display ${size === 'sm' ? 'text-xs' : 'text-sm'} font-semibold leading-tight`}>{badge.name}</h4>
 	{#if size === 'md'}
-		<p class="mt-1 line-clamp-2 text-[0.68rem] leading-snug text-slate">{badge.description}</p>
+		<p class="mt-1 line-clamp-2 text-[0.8rem] leading-snug text-slate">{badge.description}</p>
 	{/if}
 	{#if !badge.earned}
 		<div class="mt-2.5">
 			<div class="progress-track h-1.5"><div class="progress-fill" style={`width:${pct}%`}></div></div>
-			<p class="mt-1 text-[0.6rem] font-bold text-slate">{badge.progress.toLocaleString()} / {badge.target.toLocaleString()}</p>
+			<p class="mt-1 text-[0.8rem] font-bold text-slate">{badge.progress.toLocaleString()} / {badge.target.toLocaleString()}</p>
 		</div>
 	{:else}
-		<p class="mt-2 text-[0.6rem] font-extrabold uppercase tracking-wider text-[#0b6b45]">Earned · +{badge.xp} XP</p>
+		<p class="mt-2 text-[0.8rem] font-extrabold uppercase tracking-wider text-[#0b6b45]">Earned · +{badge.xp} XP</p>
 	{/if}
 </div>

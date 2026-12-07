@@ -3,7 +3,7 @@
 	import { X } from '@lucide/svelte';
 
 	let {
-		open = false,
+		open = $bindable(false),
 		title = '',
 		subtitle = '',
 		size = 'md',

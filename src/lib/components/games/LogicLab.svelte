@@ -99,8 +99,8 @@
 			{:else if current}
 				<div class="rounded-[1.75rem] border border-white/60 bg-white/90 p-4 backdrop-blur sm:p-6">
 					<div class="flex items-center justify-between gap-2">
-						<span class="pill text-[0.6rem]">{current.difficulty}</span>
-						<span class="text-[0.62rem] font-bold text-slate">Puzzle {idx + 1} / {puzzles.length}</span>
+						<span class="pill text-[0.8rem]">{current.difficulty}</span>
+						<span class="text-[0.8rem] font-bold text-slate">Puzzle {idx + 1} / {puzzles.length}</span>
 					</div>
 					<div class="mt-4 flex items-center justify-center gap-2">
 						{#each current.sequence as term}
@@ -133,7 +133,7 @@
 					{:else}
 						<div class="mt-3 flex items-center justify-between gap-2">
 							<button class="btn btn-ghost btn-sm" onclick={() => (hint = true)} disabled={hint}><Lightbulb size={13} /> {hint ? 'Hint shown' : 'Hint (-50 pts)'}</button>
-							{#if hint}<p class="text-[0.64rem] font-bold text-[#7a4f00]">Look at how much the sequence changes each step.</p>{/if}
+							{#if hint}<p class="text-[0.8rem] font-bold text-[#7a4f00]">Look at how much the sequence changes each step.</p>{/if}
 						</div>
 					{/if}
 				</div>
@@ -141,7 +141,7 @@
 		</div>
 	</div>
 
-	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.64rem] font-bold text-slate">
+	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.8rem] font-bold text-slate">
 		<span class="flex items-center gap-1"><Brain size={12} /> Look for add, subtract, multiply, square or alternating patterns.</span>
 		<span class="flex items-center gap-1"><Sparkles size={12} /> Explain the rule out loud to make it stick.</span>
 	</div>

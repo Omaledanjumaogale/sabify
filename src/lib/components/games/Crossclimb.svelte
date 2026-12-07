@@ -107,9 +107,9 @@
 			{:else}
 				<div class="rounded-[1.75rem] border border-white/50 bg-white/90 p-4 backdrop-blur">
 					<div class="flex items-center justify-between">
-						<span class="pill bg-white/80 text-[0.6rem]">#{number} · today</span>
+						<span class="pill bg-white/80 text-[0.8rem]">#{number} · today</span>
 						<div class="flex items-center gap-1.5">
-							<span class="pill text-[0.6rem]"><Timer size={11} /> {elapsed}s</span>
+							<span class="pill text-[0.8rem]"><Timer size={11} /> {elapsed}s</span>
 							<button class="btn btn-ghost btn-icon h-7 w-7" onclick={start} aria-label="Restart"><RotateCcw size={14} /></button>
 						</div>
 					</div>
@@ -118,7 +118,7 @@
 							{@const filled = entries[i]}
 							{@const isActive = i === current}
 							<div class={`flex items-center gap-2 rounded-xl border-2 px-3 py-2 ${isActive ? 'border-forest bg-[#f2fbdf]' : filled ? 'border-[#0b6b45]/30 bg-[#e9fbf1]' : 'border-[#eee9dc] bg-white'}`}>
-								<span class="grid h-6 w-6 place-items-center rounded-lg bg-[#f7f5ec] text-[0.6rem] font-extrabold text-slate">{i + 1}</span>
+								<span class="grid h-6 w-6 place-items-center rounded-lg bg-[#f7f5ec] text-[0.8rem] font-extrabold text-slate">{i + 1}</span>
 								{#if i === 0 || i === rungs.length - 1}
 									<span class="flex flex-1 items-center gap-1.5 font-mono text-lg font-extrabold tracking-widest text-[#3a3630]">
 										<KeyRound size={12} class="text-[#0b6b45]" />
@@ -144,7 +144,7 @@
 							</div>
 						{/each}
 					</div>
-					<p class="mt-3 text-center text-[0.62rem] font-bold text-slate">Each rung changes exactly ONE letter from the word before it.</p>
+					<p class="mt-3 text-center text-[0.8rem] font-bold text-slate">Each rung changes exactly ONE letter from the word before it.</p>
 				</div>
 			{/if}
 		</div>

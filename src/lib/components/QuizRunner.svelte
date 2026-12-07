@@ -108,10 +108,10 @@
 
 <div>
 	<div class="flex items-center justify-between gap-3">
-		<p class="text-[0.66rem] font-extrabold uppercase tracking-[0.12em] text-slate">Question {index + 1} of {questions.length}</p>
+		<p class="text-[0.8rem] font-extrabold uppercase tracking-[0.12em] text-slate">Question {index + 1} of {questions.length}</p>
 		<div class="flex items-center gap-2">
-			<span class="pill text-[0.58rem]">{current?.skill}</span>
-			<span class="pill pill-gold text-[0.58rem]">+{current?.xp} XP</span>
+			<span class="pill text-[0.75rem]">{current?.skill}</span>
+			<span class="pill pill-gold text-[0.75rem]">+{current?.xp} XP</span>
 		</div>
 	</div>
 	<div class="progress-track mt-2 h-1.5"><div class="progress-fill" style={`width:${progress}%`}></div></div>
@@ -133,7 +133,7 @@
 								if (feedback === 'none') selected = option;
 							}}
 						>
-							<span class={`grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[0.68rem] font-extrabold ${selected === option ? 'bg-forest text-white' : 'bg-[#f1eee3] text-slate'}`}>
+							<span class={`grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[0.8rem] font-extrabold ${selected === option ? 'bg-forest text-white' : 'bg-[#f1eee3] text-slate'}`}>
 								{String.fromCharCode(65 + i)}
 							</span>
 							<span>{option}</span>
@@ -181,7 +181,7 @@
 								onclick={() => (matches[pair.left] ? resetMatch(pair.left) : chooseLeft(pair.left))}
 							>
 								{pair.left}
-								{#if matches[pair.left]}<span class="mt-0.5 block text-[0.62rem] font-semibold text-[#0b6b45]">→ {matches[pair.left]}</span>{/if}
+								{#if matches[pair.left]}<span class="mt-0.5 block text-[0.8rem] font-semibold text-[#0b6b45]">→ {matches[pair.left]}</span>{/if}
 							</button>
 						{/each}
 					</div>
@@ -202,7 +202,7 @@
 					{#if hintOpen}
 						<div class="flex gap-2 rounded-xl bg-[#fff8e8] p-2.5 text-xs text-[#7a4f00]"><Lightbulb size={15} class="mt-0.5 shrink-0" /> {current.hint}</div>
 					{:else}
-						<button class="inline-flex items-center gap-1 text-[0.68rem] font-extrabold text-[#7a4f00]" onclick={() => (hintOpen = true)}><Lightbulb size={13} /> Need a hint?</button>
+						<button class="inline-flex items-center gap-1 text-[0.8rem] font-extrabold text-[#7a4f00]" onclick={() => (hintOpen = true)}><Lightbulb size={13} /> Need a hint?</button>
 					{/if}
 				</div>
 			{/if}
@@ -231,7 +231,7 @@
 						{index + 1 >= questions.length ? 'See my results' : 'Next question'} <ChevronRight size={16} />
 					</button>
 				{/if}
-				<p class="hidden items-center gap-1 text-[0.64rem] font-bold text-slate sm:flex"><Sparkles size={12} /> Every answer updates your mastery map</p>
+				<p class="hidden items-center gap-1 text-[0.8rem] font-bold text-slate sm:flex"><Sparkles size={12} /> Every answer updates your mastery map</p>
 			</div>
 		</div>
 	{/if}

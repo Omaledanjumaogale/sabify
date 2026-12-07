@@ -39,6 +39,6 @@
 	</svg>
 	<div class="absolute text-center">
 		<div class="display text-2xl font-semibold">{centerLabel}</div>
-		<div class="text-[0.6rem] font-bold uppercase tracking-wider text-slate">{centerSub}</div>
+		<div class="text-[0.8rem] font-bold uppercase tracking-wider text-slate">{centerSub}</div>
 	</div>
 </div>

@@ -15,12 +15,12 @@
 	$effect(() => {
 		if (!user) goto('/signup');
 	});
-	let name = $state(untrack(() => user?.name ?? 'Ada Okafor'));
-	let age = $state(untrack(() => user?.age ?? 11));
+	let name = $state(untrack(() => user?.name ?? ''));
+	let age = $state(untrack(() => user?.age ?? 10));
 	let grade = $state(untrack(() => user?.grade ?? 'Primary 5'));
-	let city = $state(untrack(() => user?.city ?? 'Enugu'));
+	let city = $state(untrack(() => user?.city ?? ''));
 	let style = $state(untrack(() => user?.learningStyle ?? 'Playful'));
-	let interests = $state<string[]>(untrack(() => user?.interests ?? ['Space', 'Games']));
+	let interests = $state<string[]>(untrack(() => user?.interests ?? []));
 	let curriculum = $state(untrack(() => user?.curriculum ?? 'NERDC'));
 	let avatar = $state(untrack(() => user?.avatar ?? '🦊'));
 	let goal = $state('150');
@@ -83,7 +83,7 @@
 
 		<div class="card p-5 sm:p-7">
 			<div class="flex items-center justify-between">
-				<p class="text-[0.62rem] font-extrabold uppercase tracking-wider text-slate">Step {step} of 3</p>
+				<p class="text-[0.8rem] font-extrabold uppercase tracking-wider text-slate">Step {step} of 3</p>
 				<div class="h-1.5 w-28 overflow-hidden rounded-full bg-[#e9e6da]"><div class="h-full rounded-full bg-emerald transition-all" style={`width:${(step / 3) * 100}%`}></div></div>
 			</div>
 
@@ -118,7 +118,7 @@
 					{#each styles as s}
 						<button class={`flex items-center gap-3 rounded-2xl border-2 p-3 text-left transition ${style === s.id ? 'border-forest bg-[#f2fbdf]' : 'border-[#e9e4d6] bg-white hover:border-[#c9d7b8]'}`} onclick={() => (style = s.id)}>
 							<span class="text-2xl">{s.emoji}</span>
-							<div class="flex-1"><p class="text-sm font-extrabold">{s.id}</p><p class="text-[0.68rem] text-slate">{s.desc}</p></div>
+							<div class="flex-1"><p class="text-sm font-extrabold">{s.id}</p><p class="text-[0.8rem] text-slate">{s.desc}</p></div>
 							<span class={`grid h-5 w-5 place-items-center rounded-full border-2 ${style === s.id ? 'border-forest bg-forest text-white' : 'border-[#d8d3c2]'}`}>{#if style === s.id}<Check size={11} />{/if}</span>
 						</button>
 					{/each}
@@ -127,7 +127,7 @@
 					<span class="label">What are you into? (pick at least two)</span>
 					<div class="flex flex-wrap gap-1.5">
 						{#each interestOptions as i}
-							<button class={`chip text-[0.68rem] ${interests.includes(i) ? 'border-forest bg-forest text-white' : ''}`} onclick={() => toggleInterest(i)}>{i}</button>
+							<button class={`chip text-[0.8rem] ${interests.includes(i) ? 'border-forest bg-forest text-white' : ''}`} onclick={() => toggleInterest(i)}>{i}</button>
 						{/each}
 					</div>
 				</div>
@@ -151,21 +151,21 @@
 						</select>
 					</div>
 					<div class="rounded-2xl bg-[#f7f5ec] p-4">
-						<p class="text-[0.6rem] font-extrabold uppercase tracking-wider text-slate">Your snapshot</p>
+						<p class="text-[0.8rem] font-extrabold uppercase tracking-wider text-slate">Your snapshot</p>
 						<div class="mt-2 flex items-center gap-3">
 							<span class="grid h-12 w-12 place-items-center rounded-2xl bg-white text-2xl">{avatar}</span>
 							<div>
 								<p class="display text-lg font-semibold">{name}, {age}</p>
-								<p class="text-[0.68rem] text-slate">{grade} · {curriculum} · {style} learner</p>
+								<p class="text-[0.8rem] text-slate">{grade} · {curriculum} · {style} learner</p>
 							</div>
 						</div>
 						<div class="mt-2 flex flex-wrap gap-1.5">
-							{#each interests as i}<span class="pill text-[0.56rem]">{i}</span>{/each}
+							{#each interests as i}<span class="pill text-[0.75rem]">{i}</span>{/each}
 						</div>
 					</div>
 					<div class="flex items-start gap-2 rounded-xl bg-[#e9fbf1] p-3">
 						<Target size={16} class="mt-0.5 shrink-0 text-[#0b6b45]" />
-						<p class="text-[0.68rem] leading-snug text-[#0b6b45]">Sabify will start with <strong>Number Ninjas</strong> and <strong>Word Wizards</strong>, then adapt based on your first quiz.</p>
+						<p class="text-[0.8rem] leading-snug text-[#0b6b45]">Sabify will start with <strong>Number Ninjas</strong> and <strong>Word Wizards</strong>, then adapt based on your first quiz.</p>
 					</div>
 				</div>
 			{/if}
@@ -177,7 +177,7 @@
 				</button>
 			</div>
 			{#if step === 3}
-				<p class="mt-2 flex items-center justify-center gap-1 text-[0.62rem] font-semibold text-slate"><Sparkles size={11} /> Free plan starts now. Pay ₦100 any day for a full 24-hour Day Pass.</p>
+				<p class="mt-2 flex items-center justify-center gap-1 text-[0.8rem] font-semibold text-slate"><Sparkles size={11} /> Free plan starts now. Pay ₦100 any day for a full 24-hour Day Pass.</p>
 			{/if}
 		</div>
 	</div>

@@ -31,11 +31,11 @@
 	{#if subtitle}<p class="mt-1 text-sm text-slate">{subtitle}</p>{/if}
 	<div class="mt-5 flex items-center justify-center gap-3">
 		<div class="rounded-2xl bg-[#f7f5ec] px-5 py-3">
-			<p class="text-[0.6rem] font-extrabold uppercase tracking-wider text-slate">Score</p>
+			<p class="text-[0.8rem] font-extrabold uppercase tracking-wider text-slate">Score</p>
 			<p class="display text-3xl font-semibold">{score.toLocaleString()}</p>
 		</div>
 		<div class="rounded-2xl bg-[#fff4d2] px-5 py-3">
-			<p class="text-[0.6rem] font-extrabold uppercase tracking-wider text-[#7a4f00]">XP earned</p>
+			<p class="text-[0.8rem] font-extrabold uppercase tracking-wider text-[#7a4f00]">XP earned</p>
 			<p class="display text-3xl font-semibold text-[#7a4f00]">+{xp}</p>
 		</div>
 	</div>
@@ -43,13 +43,13 @@
 		<div class="mx-auto mt-4 grid max-w-sm grid-cols-2 gap-2">
 			{#each stats as s}
 				<div class="rounded-xl border border-[#eee9dc] px-3 py-2">
-					<p class="text-[0.58rem] font-bold uppercase tracking-wider text-slate">{s.label}</p>
+					<p class="text-[0.75rem] font-bold uppercase tracking-wider text-slate">{s.label}</p>
 					<p class="display text-base font-semibold">{s.value}</p>
 				</div>
 			{/each}
 		</div>
 	{/if}
-	<div class="mt-3 flex items-center justify-center gap-1.5 text-[0.66rem] font-bold text-slate">
+	<div class="mt-3 flex items-center justify-center gap-1.5 text-[0.8rem] font-bold text-slate">
 		<Trophy size={13} /> Personal best: {best.toLocaleString()}
 	</div>
 	<div class="mt-5 grid gap-2 sm:grid-cols-3">
@@ -57,5 +57,5 @@
 		<a href="/app/games" class="btn btn-ghost btn-sm">Arcade</a>
 		<a href={nextHref} class="btn btn-primary btn-sm">Next game <ArrowRight size={14} /></a>
 	</div>
-	<p class="mt-3 flex items-center justify-center gap-1 text-[0.62rem] font-bold text-[#0b6b45]"><Zap size={11} /> Progress saved to your profile</p>
+	<p class="mt-3 flex items-center justify-center gap-1 text-[0.8rem] font-bold text-[#0b6b45]"><Zap size={11} /> Progress saved to your profile</p>
 </div>

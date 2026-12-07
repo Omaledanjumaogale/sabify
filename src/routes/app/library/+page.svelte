@@ -47,8 +47,8 @@
 				<p class="mt-2 text-sm leading-relaxed text-white/60">Worksheets, short videos, practice packs and projects — curated by teachers and mapped to your curriculum. Save anything for offline use.</p>
 			</div>
 			<div class="flex gap-2">
-				<span class="pill pill-dark text-[0.62rem]"><BookOpen size={12} /> {library.length} resources</span>
-				<span class="pill pill-dark text-[0.62rem]"><WifiOff size={12} /> {offline.length} offline</span>
+				<span class="pill pill-dark text-[0.8rem]"><BookOpen size={12} /> {library.length} resources</span>
+				<span class="pill pill-dark text-[0.8rem]"><WifiOff size={12} /> {offline.length} offline</span>
 			</div>
 		</div>
 	</div>
@@ -85,15 +85,15 @@
 						<div class="card card-hover flex flex-col p-4">
 							<div class="flex items-start justify-between">
 								<span class="grid h-11 w-11 place-items-center rounded-2xl bg-[#f4f8ec] text-xl">{r.emoji}</span>
-								<span class="pill text-[0.56rem]">{r.type}</span>
+								<span class="pill text-[0.75rem]">{r.type}</span>
 							</div>
 							<h3 class="mt-3 display text-base font-semibold leading-tight">{r.title}</h3>
 							<p class="mt-1 text-[0.7rem] leading-snug text-slate">{r.description}</p>
-							<div class="mt-2 flex flex-wrap items-center gap-2 text-[0.62rem] font-bold text-slate">
+							<div class="mt-2 flex flex-wrap items-center gap-2 text-[0.8rem] font-bold text-slate">
 								<span>{r.subject}</span><span>·</span><span>{r.duration}</span><span>·</span><span>{r.level}</span>
 							</div>
 							<div class="mt-auto flex items-center justify-between border-t border-[#eee9dc] pt-3">
-								<span class="flex items-center gap-1 text-[0.64rem] font-extrabold text-[#a27000]"><Star size={11} fill="currentColor" /> {r.rating}</span>
+								<span class="flex items-center gap-1 text-[0.8rem] font-extrabold text-[#a27000]"><Star size={11} fill="currentColor" /> {r.rating}</span>
 								<div class="flex gap-1.5">
 									<button class={`btn btn-icon btn-sm ${offline.includes(r.id) ? 'btn-primary' : 'btn-ghost'}`} onclick={() => toggleOffline(r.id, r.title)} aria-label="Save offline">
 										{#if offline.includes(r.id)}<Check size={13} />{:else}<Download size={13} />{/if}
@@ -116,8 +116,8 @@
 					{#each featured as r}
 						<button class="flex w-full items-center gap-2.5 rounded-xl bg-[#faf8f0] p-2.5 text-left transition hover:bg-[#f4f0e3]" onclick={() => (selected = r)}>
 							<span class="text-lg">{r.emoji}</span>
-							<div class="min-w-0 flex-1"><p class="truncate text-[0.72rem] font-extrabold">{r.title}</p><p class="text-[0.6rem] text-slate">{r.subject} · {r.duration}</p></div>
-							<span class="text-[0.6rem] font-extrabold text-[#a27000]">★ {r.rating}</span>
+							<div class="min-w-0 flex-1"><p class="truncate text-[0.72rem] font-extrabold">{r.title}</p><p class="text-[0.8rem] text-slate">{r.subject} · {r.duration}</p></div>
+							<span class="text-[0.8rem] font-extrabold text-[#a27000]">★ {r.rating}</span>
 						</button>
 					{/each}
 				</div>
@@ -125,13 +125,13 @@
 
 			<div class="card p-4 sm:p-5">
 				<p class="text-sm font-extrabold">Offline shelf</p>
-				<p class="text-[0.66rem] text-slate">Resources save to this device for low-data learning.</p>
+				<p class="text-[0.8rem] text-slate">Resources save to this device for low-data learning.</p>
 				{#if offline.length}
 					<div class="mt-2 space-y-1.5">
 						{#each library.filter((r) => offline.includes(r.id)) as r}
 							<div class="flex items-center gap-2 rounded-xl border border-[#eee9dc] px-2.5 py-2">
 								<span class="text-base">{r.emoji}</span>
-								<p class="min-w-0 flex-1 truncate text-[0.68rem] font-bold">{r.title}</p>
+								<p class="min-w-0 flex-1 truncate text-[0.8rem] font-bold">{r.title}</p>
 								<button class="text-slate" onclick={() => toggleOffline(r.id, r.title)} aria-label="Remove"><X size={13} /></button>
 							</div>
 						{/each}
@@ -139,7 +139,7 @@
 				{:else}
 					<div class="mt-2 rounded-xl border border-dashed border-[#d8d3c2] p-3 text-center">
 						<WifiOff size={18} class="mx-auto text-slate" />
-						<p class="mt-1 text-[0.64rem] text-slate">Nothing saved yet. Tap the download icon on any resource.</p>
+						<p class="mt-1 text-[0.8rem] text-slate">Nothing saved yet. Tap the download icon on any resource.</p>
 					</div>
 				{/if}
 			</div>
@@ -148,19 +148,19 @@
 				<p class="text-sm font-extrabold">Curriculum packs</p>
 				<div class="mt-2 grid grid-cols-2 gap-1.5">
 					{#each subjects.slice(0, 6) as s}
-						<button class="flex items-center gap-1.5 rounded-xl bg-white/70 px-2 py-2 text-left text-[0.66rem] font-bold" onclick={() => (subject = s.id)}>
+						<button class="flex items-center gap-1.5 rounded-xl bg-white/70 px-2 py-2 text-left text-[0.8rem] font-bold" onclick={() => (subject = s.id)}>
 							<span>{s.emoji}</span><span class="truncate">{s.short}</span>
 						</button>
 					{/each}
 				</div>
-				<p class="mt-2 text-[0.62rem] text-slate">Mapped to NERDC, Common Core, Cambridge and IB.</p>
+				<p class="mt-2 text-[0.8rem] text-slate">Mapped to NERDC, Common Core, Cambridge and IB.</p>
 			</div>
 
 			<div class="card p-4">
 				<p class="text-sm font-extrabold">Your learning stats</p>
 				<div class="mt-2 grid grid-cols-2 gap-2">
-					<div class="rounded-xl bg-[#f7f5ec] p-2.5"><p class="text-[0.56rem] font-bold uppercase text-slate">Lessons</p><p class="display text-lg font-semibold">{$progress.completedLessons.length}</p></div>
-					<div class="rounded-xl bg-[#f7f5ec] p-2.5"><p class="text-[0.56rem] font-bold uppercase text-slate">Minutes</p><p class="display text-lg font-semibold">{$progress.minutesLearned}</p></div>
+					<div class="rounded-xl bg-[#f7f5ec] p-2.5"><p class="text-[0.75rem] font-bold uppercase text-slate">Lessons</p><p class="display text-lg font-semibold">{$progress.completedLessons.length}</p></div>
+					<div class="rounded-xl bg-[#f7f5ec] p-2.5"><p class="text-[0.75rem] font-bold uppercase text-slate">Minutes</p><p class="display text-lg font-semibold">{$progress.minutesLearned}</p></div>
 				</div>
 			</div>
 		</div>
@@ -173,9 +173,9 @@
 			<div class="grid place-items-center rounded-2xl bg-gradient-to-br from-[#f4f8ec] to-[#e9fbf1] p-8 text-6xl">{selected.emoji}</div>
 			<p class="text-sm leading-relaxed text-[#3f564b]">{selected.description}</p>
 			<div class="flex flex-wrap gap-2">
-				<span class="pill text-[0.6rem]">{selected.level}</span>
-				<span class="pill pill-gold text-[0.6rem]">★ {selected.rating}</span>
-				<span class="pill pill-sky text-[0.6rem]">{selected.duration}</span>
+				<span class="pill text-[0.8rem]">{selected.level}</span>
+				<span class="pill pill-gold text-[0.8rem]">★ {selected.rating}</span>
+				<span class="pill pill-sky text-[0.8rem]">{selected.duration}</span>
 			</div>
 			<div class="grid gap-2 sm:grid-cols-2">
 				<button class="btn btn-primary" onclick={() => { toast('Resource opened in the lesson player.', 'success', '📖'); selected = null; }}>Open resource</button>

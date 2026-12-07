@@ -36,7 +36,7 @@
 	import { myPresence, onlineCount } from '$lib/stores/presence';
 	import PresenceDot from './PresenceDot.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
-	import { notifications } from '$lib/data/seed';
+	import { notifications, unreadCount, relativeTime, markAllRead, clearNotifications } from '$lib/stores/notifications';
 import { wallet } from '$lib/stores/wallet';
 import { formatNaira } from '$lib/utils';
 
@@ -137,12 +137,12 @@ import { formatNaira } from '$lib/utils';
 	let user = $derived($session.user);
 	let identity = $derived(
 		role === 'teacher'
-			? { name: 'Emeka Obi', meta: 'JSS 2A · Mathematics teacher', avatar: '👨🏾‍🏫', email: 'emeka@greenfield.edu.ng' }
+			? { name: user?.name ?? 'Teacher', meta: user?.grade ? `${user.grade} · Teacher` : 'Teacher account', avatar: user?.avatar ?? '👩🏾‍🏫', email: user?.email ?? '' }
 			: role === 'parent'
-				? { name: 'Ngozi Okafor', meta: 'Parent · Family plan', avatar: '👩🏾', email: 'ngozi@example.com' }
+				? { name: user?.name ?? 'Parent', meta: 'Parent account', avatar: user?.avatar ?? '👨🏾', email: user?.email ?? '' }
 				: role === 'admin'
-					? { name: 'Sabify Operations', meta: 'Platform administrator', avatar: '🛡️', email: 'ops@sabify.ng' }
-					: { name: user?.name ?? 'Guest learner', meta: `${user?.grade ?? 'Learner'} · Learner`, avatar: user?.avatar ?? '🦊', email: user?.email ?? '' }
+					? { name: user?.name ?? 'Operations', meta: 'Platform administrator', avatar: user?.avatar ?? '🛡️', email: user?.email ?? '' }
+					: { name: user?.name ?? 'Learner', meta: `${user?.grade || 'Learner'}`, avatar: user?.avatar ?? '🦊', email: user?.email ?? '' }
 	);
 	let mobileOpen = $state(false);
 	let menuOpen = $state(false);
@@ -190,10 +190,11 @@ import { formatNaira } from '$lib/utils';
 
 	const roleLabel = { learner: 'Learner', teacher: 'Teacher', parent: 'Parent', admin: 'Admin' };
 
-	function signOut() {
-		void fetch('/api/auth/logout', { method: 'POST' }).catch(() => undefined);
-		logout();
-		goto('/');
+	async function signOut() {
+		menuOpen = false;
+		mobileOpen = false;
+		await logout();
+		await goto('/');
 	}
 </script>
 
@@ -208,10 +209,10 @@ import { formatNaira } from '$lib/utils';
 				<Avatar emoji={identity.avatar} size={35} ring={false} />
 				<div class="min-w-0 flex-1">
 					<p class="truncate text-[0.8rem] font-extrabold leading-tight">{identity.name}</p>
-					<p class="truncate text-[0.64rem] font-semibold text-white/55">{identity.meta}</p>
+					<p class="truncate text-[0.8rem] font-semibold text-white/55">{identity.meta}</p>
 				</div>
 				{#if role === 'learner'}
-					<span class="pill pill-dark text-[0.56rem]">Lvl {$level}</span>
+					<span class="pill pill-dark text-[0.75rem]">Lvl {$level}</span>
 				{/if}
 			</div>
 			{#if role === 'learner'}
@@ -219,7 +220,7 @@ import { formatNaira } from '$lib/utils';
 					<div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white/15">
 						<div class="h-full rounded-full bg-lime" style={`width:${Math.round($levelProgress * 100)}%`}></div>
 					</div>
-					<span class="text-[0.58rem] font-bold text-white/60">{$rankTitle}</span>
+					<span class="text-[0.75rem] font-bold text-white/60">{$rankTitle}</span>
 				</div>
 			{/if}
 		</div>
@@ -227,7 +228,7 @@ import { formatNaira } from '$lib/utils';
 		<nav class="mt-5 flex-1 space-y-5">
 			{#each nav as group}
 				<div>
-					<p class="px-3 text-[0.58rem] font-extrabold uppercase tracking-[0.18em] text-white/35">{group.title}</p>
+					<p class="px-3 text-[0.75rem] font-extrabold uppercase tracking-[0.18em] text-white/35">{group.title}</p>
 					<div class="mt-1.5 space-y-0.5">
 						{#each group.items as item}
 							{@const Icon = item.icon}
@@ -241,7 +242,6 @@ import { formatNaira } from '$lib/utils';
 							>
 								<Icon size={17} strokeWidth={2.2} />
 								{item.label}
-								{#if item.label === 'Quests'}<span class="ml-auto rounded-full bg-[#ffc53d] px-1.5 py-0.5 text-[0.55rem] font-extrabold text-[#3b2a00]">3</span>{/if}
 							</a>
 						{/each}
 					</div>
@@ -252,17 +252,17 @@ import { formatNaira } from '$lib/utils';
 		<div class="mt-4 space-y-1">
 			<a href="/app/arena" class="flex items-center gap-2.5 rounded-xl bg-white/[0.06] px-3 py-2.5 text-[0.7rem] font-bold text-white/75">
 				<span class="relative flex h-2.5 w-2.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-60"></span><span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-lime"></span></span>
-				<span class="flex-1">{$onlineCount} players online now</span>
-				<span class="text-[0.6rem] font-semibold text-white/40">{$myPresence === 'online' ? 'you: in app' : $myPresence === 'away' ? 'you: away' : 'you: offline'}</span>
+				<span class="flex-1">{$onlineCount === 1 ? 'You are online' : `${$onlineCount} learners online`}</span>
+				<span class="text-[0.7rem] font-semibold text-white/40">{$myPresence === 'online' ? 'in app' : $myPresence === 'away' ? 'away' : 'offline'}</span>
 			</a>
 			<div class="flex items-center justify-between rounded-xl bg-white/[0.06] px-3 py-2">
-				<span class="text-[0.66rem] font-bold text-white/60">Appearance</span>
+				<span class="text-[0.8rem] font-bold text-white/60">Appearance</span>
 				<ThemeToggle variant="dark" />
 			</div>
 			<button class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[0.8rem] font-bold text-white/55 transition hover:bg-white/[0.07] hover:text-white" onclick={signOut}>
 				<LogOut size={17} /> Sign out
 			</button>
-			<p class="px-3 pt-2 text-[0.56rem] font-semibold text-white/30">Sabify v1.0 · Made in Nigeria 🇳🇬</p>
+			<p class="px-3 pt-2 text-[0.75rem] font-semibold text-white/30">Sabify v1.0 · Made in Nigeria 🇳🇬</p>
 		</div>
 	</aside>
 
@@ -277,7 +277,7 @@ import { formatNaira } from '$lib/utils';
 				<form class="hidden max-w-md flex-1 items-center gap-2 rounded-full border border-[#e1dccd] bg-white px-3.5 py-2 sm:flex" onsubmit={submitSearch}>
 					<Search size={16} class="text-slate" />
 					<input class="w-full bg-transparent text-sm outline-none placeholder:text-slate/70" placeholder="Search subjects, lessons or skills…" bind:value={query} />
-					<kbd class="rounded bg-[#f1eee3] px-1.5 py-0.5 text-[0.6rem] font-bold text-slate">↵</kbd>
+					<kbd class="rounded bg-[#f1eee3] px-1.5 py-0.5 text-[0.8rem] font-bold text-slate">↵</kbd>
 				</form>
 
 				<div class="ml-auto flex items-center gap-1.5 sm:gap-2">
@@ -294,28 +294,35 @@ import { formatNaira } from '$lib/utils';
 					{/if}
 						<ThemeToggle />
 						<div class="relative">
-						<button class="btn btn-ghost btn-icon relative" onclick={() => (bellOpen = !bellOpen)} aria-label="Notifications">
+						<button class="btn btn-ghost btn-icon relative" onclick={() => { bellOpen = !bellOpen; if (bellOpen) markAllRead(); }} aria-label={`Notifications${$unreadCount ? ` (${$unreadCount} unread)` : ''}`}>
 							<Bell size={18} />
-							<span class="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-coral ring-2 ring-cream"></span>
+							{#if $unreadCount > 0}<span class="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-coral ring-2 ring-cream"></span>{/if}
 						</button>
 						{#if bellOpen}
-							<div class="absolute right-0 top-12 z-50 w-[min(92vw,340px)] rounded-3xl border border-[#e5e0d1] bg-white p-2 shadow-lift">
-								<div class="flex items-center justify-between px-2 py-1.5">
-									<p class="display text-sm font-semibold">Notifications</p>
-									<button class="text-slate" onclick={() => (bellOpen = false)} aria-label="Close notifications"><X size={15} /></button>
-								</div>
-								{#each notifications as n}
-									<div class="flex gap-2.5 rounded-2xl p-2.5 transition hover:bg-[#f7f5ed]">
-										<span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f2f7e8] text-base">{n.emoji}</span>
-										<div class="min-w-0">
-											<p class="text-xs font-extrabold leading-tight">{n.title}</p>
-											<p class="mt-0.5 text-[0.68rem] leading-snug text-slate">{n.body}</p>
-											<p class="mt-1 text-[0.6rem] font-bold text-slate/70">{n.time}</p>
-										</div>
+								<div class="absolute right-0 top-12 z-50 w-[min(92vw,340px)] rounded-3xl border border-[#e5e0d1] bg-white p-2 shadow-lift">
+									<div class="flex items-center justify-between px-2 py-1.5">
+										<p class="display text-sm font-semibold">Notifications</p>
+										<button class="text-slate" onclick={() => (bellOpen = false)} aria-label="Close notifications"><X size={15} /></button>
 									</div>
-								{/each}
-							</div>
-						{/if}
+									{#if $notifications.length === 0}
+										<p class="px-3 py-6 text-center text-sm text-slate">You're all caught up. Achievements, plan reminders and payments will appear here.</p>
+									{:else}
+										<div class="max-h-[60vh] overflow-y-auto">
+											{#each $notifications as n (n.id)}
+												<a href={n.href ?? '/app/achievements'} class="flex gap-2.5 rounded-2xl p-2.5 transition hover:bg-[#f7f5ed]" onclick={() => (bellOpen = false)}>
+													<span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f2f7e8] text-base">{n.emoji}</span>
+													<div class="min-w-0">
+														<p class="text-sm font-extrabold leading-tight">{n.title}</p>
+														<p class="mt-0.5 text-[0.78rem] leading-snug text-slate">{n.body}</p>
+														<p class="mt-1 text-[0.72rem] font-bold text-slate/70">{relativeTime(n.createdAt)}</p>
+													</div>
+												</a>
+											{/each}
+											<button class="mt-1 w-full rounded-xl px-3 py-2 text-xs font-bold text-slate hover:bg-[#f7f5ed]" onclick={clearNotifications}>Clear all</button>
+										</div>
+									{/if}
+								</div>
+							{/if}
 					</div>
 
 					<div class="relative">
@@ -327,7 +334,8 @@ import { formatNaira } from '$lib/utils';
 							<div class="absolute right-0 top-12 z-50 w-56 rounded-3xl border border-[#e5e0d1] bg-white p-2 shadow-lift">
 								<div class="px-3 py-2">
 									<p class="truncate text-sm font-extrabold">{identity.name}</p>
-									<p class="truncate text-[0.68rem] text-slate">{identity.email}</p>
+									<p class="truncate text-[0.75rem] text-slate">{identity.email}</p>
+									{#if $wallet.ewinId}<p class="mt-1 text-[0.7rem] font-bold tracking-wide text-forest">{$wallet.ewinId}</p>{/if}
 								</div>
 								<div class="my-1 h-px bg-[#eee9dc]"></div>
 								{#if role === 'learner'}
@@ -361,13 +369,13 @@ import { formatNaira } from '$lib/utils';
 					<Avatar emoji={identity.avatar} size={38} ring={false} />
 					<div>
 						<p class="text-sm font-extrabold">{user?.name}</p>
-						<p class="text-[0.66rem] text-white/55">{user?.grade} · {roleLabel[role]}</p>
+						<p class="text-[0.75rem] text-white/55">{user?.grade || roleLabel[role]}</p>
 					</div>
 				</div>
 				<nav class="mt-4 space-y-5">
 					{#each nav as group}
 						<div>
-							<p class="px-2 text-[0.58rem] font-extrabold uppercase tracking-[0.18em] text-white/35">{group.title}</p>
+							<p class="px-2 text-[0.75rem] font-extrabold uppercase tracking-[0.18em] text-white/35">{group.title}</p>
 							<div class="mt-1 space-y-1">
 								{#each group.items as item}
 									{@const Icon = item.icon}
@@ -388,7 +396,7 @@ import { formatNaira } from '$lib/utils';
 		<div class={`mx-auto grid max-w-md ${mobileItems[role].length === 5 ? 'grid-cols-5' : 'grid-cols-4'} px-2 py-1.5`}>
 			{#each mobileItems[role] as item}
 				{@const Icon = item.icon}
-				<a href={item.href} class={`flex flex-col items-center gap-1 rounded-2xl py-2 text-[0.6rem] font-extrabold transition ${active(item.href, item.exact) ? 'text-forest' : 'text-slate'}`}>
+				<a href={item.href} class={`flex flex-col items-center gap-1 rounded-2xl py-2 text-[0.8rem] font-extrabold transition ${active(item.href, item.exact) ? 'text-forest' : 'text-slate'}`}>
 					<span class={`grid h-8 w-8 place-items-center rounded-xl ${active(item.href, item.exact) ? 'bg-[#e9f7d6]' : ''}`}>
 						<Icon size={19} strokeWidth={2.3} />
 					</span>

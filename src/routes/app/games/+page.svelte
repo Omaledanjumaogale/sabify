@@ -47,9 +47,9 @@
 				<h1 class="mt-2 display text-3xl font-semibold sm:text-4xl">Play with a purpose.</h1>
 				<p class="mt-2 max-w-xl text-sm leading-relaxed text-white/60">Fifteen games — from 3D chess and ludo to daily logic puzzles — each tied to a real skill. Ten minutes of play feeds your mastery map and earns XP you can actually use.</p>
 				<div class="mt-4 flex flex-wrap gap-2">
-					<span class="pill pill-dark text-[0.62rem]"><Gamepad2 size={12} /> {games.length} games</span>
-					<span class="pill pill-dark text-[0.62rem]"><Zap size={12} /> {totalPlays} rounds played</span>
-					<span class="pill pill-dark text-[0.62rem]"><Trophy size={12} /> {bestTotal.toLocaleString()} total best score</span>
+					<span class="pill pill-dark text-[0.8rem]"><Gamepad2 size={12} /> {games.length} games</span>
+					<span class="pill pill-dark text-[0.8rem]"><Zap size={12} /> {totalPlays} rounds played</span>
+					<span class="pill pill-dark text-[0.8rem]"><Trophy size={12} /> {bestTotal.toLocaleString()} total best score</span>
 				</div>
 				<div class="mt-5 flex flex-wrap gap-2">
 					<a href="/app/games/number-nebula" class="btn btn-lime"><Play size={16} fill="currentColor" /> Play Number Nebula</a>
@@ -59,19 +59,19 @@
 			<div class="relative rounded-[1.5rem] border border-white/10 bg-white/[0.06] p-4 backdrop-blur">
 				<div class="flex items-center justify-between">
 					<div>
-						<p class="text-[0.6rem] font-extrabold uppercase tracking-wider text-white/40">Featured mission</p>
+						<p class="text-[0.8rem] font-extrabold uppercase tracking-wider text-white/40">Featured mission</p>
 						<p class="display mt-1 text-xl font-semibold">{featured.name}</p>
 					</div>
 					<span class="text-4xl">🚀</span>
 				</div>
 				<p class="mt-1 text-xs text-white/55">{featured.tagline}</p>
 				<div class="mt-3 flex items-center justify-between rounded-xl bg-black/20 px-3 py-2">
-					<span class="text-[0.62rem] font-bold text-white/50">Your best</span>
+					<span class="text-[0.8rem] font-bold text-white/50">Your best</span>
 					<span class="display text-base font-semibold text-lime">{($progress.gameBests['number-nebula'] ?? 0).toLocaleString()}</span>
 				</div>
 				<div class="mt-3 grid grid-cols-2 gap-1.5">
 					{#each games.slice(0, 4) as g}
-						<a href={`/app/games/${g.slug}`} class="rounded-xl bg-white/[0.06] px-2.5 py-2 text-[0.66rem] font-bold text-white/70 transition hover:bg-white/10">{g.emoji} {g.name}</a>
+						<a href={`/app/games/${g.slug}`} class="rounded-xl bg-white/[0.06] px-2.5 py-2 text-[0.8rem] font-bold text-white/70 transition hover:bg-white/10">{g.emoji} {g.name}</a>
 					{/each}
 				</div>
 			</div>
@@ -87,7 +87,7 @@
 				</div>
 				<div class="no-scrollbar flex gap-1.5 overflow-x-auto">
 					{#each categories as c}
-						<button class={`chip shrink-0 text-[0.66rem] ${filter === c.id ? 'border-forest bg-forest text-white' : ''}`} onclick={() => (filter = c.id)}>{c.label}</button>
+						<button class={`chip shrink-0 text-[0.8rem] ${filter === c.id ? 'border-forest bg-forest text-white' : ''}`} onclick={() => (filter = c.id)}>{c.label}</button>
 					{/each}
 				</div>
 			</div>
@@ -95,18 +95,18 @@
 			<a href="/app/arena" class="mt-4 flex items-center gap-4 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#1d1052] via-[#3b1f7a] to-[#7c3aed] p-4 text-white shadow-soft">
 				<span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-2xl">⚔️</span>
 				<div class="min-w-0 flex-1">
-					<p class="text-[0.58rem] font-extrabold uppercase tracking-wider text-[#c9f26b]">Pair &amp; Play</p>
+					<p class="text-[0.75rem] font-extrabold uppercase tracking-wider text-[#c9f26b]">Pair &amp; Play</p>
 					<p class="display text-base font-semibold">Duel a real player — highest score wins the crown</p>
-					<p class="text-[0.64rem] text-white/55">Real-time pairing · rematch your rivals · solo scoreboard compare</p>
+					<p class="text-[0.8rem] text-white/55">Real-time pairing · rematch your rivals · solo scoreboard compare</p>
 				</div>
-				<span class="btn shrink-0 text-[0.62rem]" style="background:#c9f26b;color:#0b2b1f;border-radius:999px;padding-left:0.9rem;padding-right:0.9rem">Enter the Arena</span>
+				<span class="btn shrink-0 text-[0.8rem]" style="background:#c9f26b;color:#0b2b1f;border-radius:999px;padding-left:0.9rem;padding-right:0.9rem">Enter the Arena</span>
 			</a>
 
 			<!-- Daily puzzle strip, like the big puzzle apps -->
 			<div class="mt-4 overflow-hidden rounded-[1.75rem] border border-[#e5e0d1] bg-white p-4">
 				<div class="flex flex-wrap items-center justify-between gap-2">
 					<h3 class="display text-lg font-semibold">Dive into more games</h3>
-					<span class="pill text-[0.56rem]">{todayLabel}</span>
+					<span class="pill text-[0.75rem]">{todayLabel}</span>
 				</div>
 				<div class="mt-3 divide-y divide-[#f4f1e6]">
 					{#each dailyGames as slug, i}
@@ -115,9 +115,9 @@
 							<span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-lg" style={`background:${DAILY_COLORS[i]}1a`}>{g.emoji}</span>
 							<div class="min-w-0 flex-1">
 								<p class="truncate text-[0.78rem] font-extrabold">{g.name} <span class="text-slate/50">#{today}</span></p>
-								<p class="text-[0.6rem] font-bold text-slate">{todayLabel}</p>
+								<p class="text-[0.8rem] font-bold text-slate">{todayLabel}</p>
 							</div>
-							<a href={`/app/games/${slug}`} class="btn btn-sm shrink-0 text-[0.62rem]" style={`background:${DAILY_COLORS[i]};color:#fff;border-radius:999px;padding-left:0.9rem;padding-right:0.9rem`}>Solve</a>
+							<a href={`/app/games/${slug}`} class="btn btn-sm shrink-0 text-[0.8rem]" style={`background:${DAILY_COLORS[i]};color:#fff;border-radius:999px;padding-left:0.9rem;padding-right:0.9rem`}>Solve</a>
 						</div>
 					{/each}
 				</div>
@@ -135,14 +135,14 @@
 				<div class="flex items-center justify-between">
 					<div>
 						<h3 class="display text-base font-semibold">Daily game challenge</h3>
-						<p class="text-[0.68rem] text-slate">Bonus XP once per day</p>
+						<p class="text-[0.8rem] text-slate">Bonus XP once per day</p>
 					</div>
 					<Flame size={18} class="text-coral" />
 				</div>
 				<div class="mt-3 rounded-2xl bg-gradient-to-br from-[#e9ffc0] to-[#bef264] p-4">
-					<p class="text-[0.6rem] font-extrabold uppercase tracking-wider text-[#3f564b]">Today’s challenge</p>
+					<p class="text-[0.8rem] font-extrabold uppercase tracking-wider text-[#3f564b]">Today’s challenge</p>
 					<p class="display mt-1 text-lg font-semibold leading-tight">Score 500+ in Word Forge</p>
-					<p class="mt-1 text-[0.68rem] text-[#3f564b]/80">Forge at least six words without skipping. Reward: +100 bonus XP.</p>
+					<p class="mt-1 text-[0.8rem] text-[#3f564b]/80">Forge at least six words without skipping. Reward: +100 bonus XP.</p>
 					<a href="/app/games/word-forge" class="btn btn-primary btn-sm mt-3">Accept challenge <ArrowRight size={14} /></a>
 				</div>
 			</div>
@@ -150,15 +150,15 @@
 			<div class="card p-4 sm:p-5">
 				<div class="flex items-center justify-between">
 					<h3 class="display text-base font-semibold">Arcade leaderboard</h3>
-					<a href="/app/leaderboard" class="text-[0.64rem] font-extrabold text-forest">View all</a>
+					<a href="/app/leaderboard" class="text-[0.8rem] font-extrabold text-forest">View all</a>
 				</div>
 				<div class="mt-2 space-y-1">
 					{#each leaderboard.slice(0, 5) as row, i}
 						<div class={`flex items-center gap-2 rounded-xl px-2 py-2 ${row.isMe ? 'bg-[#f2fbdf]' : ''}`}>
-							<span class="w-5 text-center text-[0.64rem] font-extrabold text-slate">{i === 0 ? '🥇' : i + 1}</span>
+							<span class="w-5 text-center text-[0.8rem] font-extrabold text-slate">{i === 0 ? '🥇' : i + 1}</span>
 							<Avatar emoji={row.avatar} size={26} ring={false} />
 							<p class="min-w-0 flex-1 truncate text-[0.72rem] font-extrabold">{row.name}</p>
-							<span class="text-[0.64rem] font-extrabold">{row.xp.toLocaleString()}</span>
+							<span class="text-[0.8rem] font-extrabold">{row.xp.toLocaleString()}</span>
 						</div>
 					{/each}
 				</div>
@@ -170,7 +170,7 @@
 					<p class="text-sm font-extrabold">Why games work</p>
 				</div>
 				<p class="mt-1.5 text-[0.72rem] leading-relaxed text-slate">Retrieval practice and immediate feedback are two of the most evidence-backed learning strategies. Games make both feel like play — and the XP keeps the habit going.</p>
-				<a href="/#why" class="mt-2 inline-flex items-center gap-1 text-[0.66rem] font-extrabold text-forest">Read the science <ArrowRight size={12} /></a>
+				<a href="/#why" class="mt-2 inline-flex items-center gap-1 text-[0.8rem] font-extrabold text-forest">Read the science <ArrowRight size={12} /></a>
 			</div>
 		</div>
 	</div>
@@ -179,7 +179,7 @@
 	<div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
 		{#each [{ l: 'Rounds played', v: $progress.gamesPlayed.toString() }, { l: 'Favourite', v: '🚀 Number Nebula' }, { l: 'Best score', v: Math.max(...Object.values($progress.gameBests), 0).toLocaleString() }, { l: 'Coins earned', v: $progress.coins.toLocaleString() }] as s}
 			<div class="card p-4">
-				<p class="text-[0.6rem] font-extrabold uppercase tracking-wider text-slate">{s.l}</p>
+				<p class="text-[0.8rem] font-extrabold uppercase tracking-wider text-slate">{s.l}</p>
 				<p class="mt-1 display text-xl font-semibold">{s.v}</p>
 			</div>
 		{/each}

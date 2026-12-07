@@ -83,9 +83,9 @@
 					<h1 class="mt-2 display text-2xl font-semibold">Grow ₦5,000 for a month</h1>
 					<p class="mx-auto mt-1 max-w-md text-xs leading-relaxed text-[#4a3500]">Five real-life money choices. Save, spend and handle surprises. There is no perfect run — but your future self is watching.</p>
 					<div class="mx-auto mt-4 grid max-w-sm grid-cols-3 gap-2">
-						<div class="rounded-xl bg-white/70 p-2"><p class="text-[0.56rem] font-bold uppercase text-slate">Start cash</p><p class="display text-sm font-semibold">₦5,000</p></div>
-						<div class="rounded-xl bg-white/70 p-2"><p class="text-[0.56rem] font-bold uppercase text-slate">Goal</p><p class="display text-sm font-semibold">Save ₦1k</p></div>
-						<div class="rounded-xl bg-white/70 p-2"><p class="text-[0.56rem] font-bold uppercase text-slate">Scenes</p><p class="display text-sm font-semibold">5</p></div>
+						<div class="rounded-xl bg-white/70 p-2"><p class="text-[0.75rem] font-bold uppercase text-slate">Start cash</p><p class="display text-sm font-semibold">₦5,000</p></div>
+						<div class="rounded-xl bg-white/70 p-2"><p class="text-[0.75rem] font-bold uppercase text-slate">Goal</p><p class="display text-sm font-semibold">Save ₦1k</p></div>
+						<div class="rounded-xl bg-white/70 p-2"><p class="text-[0.75rem] font-bold uppercase text-slate">Scenes</p><p class="display text-sm font-semibold">5</p></div>
 					</div>
 					<button class="btn btn-primary mt-5 w-full sm:w-auto" onclick={start}><Play size={16} fill="currentColor" /> Start the month</button>
 				</div>
@@ -108,10 +108,10 @@
 			{:else if scene}
 				<div class="rounded-[1.75rem] border border-white/60 bg-white/90 p-4 backdrop-blur sm:p-6">
 					<div class="flex flex-wrap items-center justify-between gap-2">
-						<span class="pill text-[0.6rem]">{scene.month}</span>
+						<span class="pill text-[0.8rem]">{scene.month}</span>
 						<div class="flex items-center gap-1.5">
-							<span class="pill bg-white text-[0.6rem]"><Wallet size={11} /> {formatNaira(cash)}</span>
-							<span class="pill text-[0.6rem]"><PiggyBank size={11} /> {formatNaira(savings)}</span>
+							<span class="pill bg-white text-[0.8rem]"><Wallet size={11} /> {formatNaira(cash)}</span>
+							<span class="pill text-[0.8rem]"><PiggyBank size={11} /> {formatNaira(savings)}</span>
 						</div>
 					</div>
 					<h2 class="mt-3 display text-xl font-semibold leading-tight">{scene.title}</h2>
@@ -132,20 +132,20 @@
 								onclick={() => pick(i)}
 							>
 								<div class="flex items-center gap-2">
-									<span class={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-[0.6rem] font-extrabold ${chosen === i ? 'bg-forest text-white' : 'bg-[#f1eee3] text-slate'}`}>
+									<span class={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-[0.8rem] font-extrabold ${chosen === i ? 'bg-forest text-white' : 'bg-[#f1eee3] text-slate'}`}>
 										{#if chosen === i}<Check size={12} />{:else}{i + 1}{/if}
 									</span>
 									<p class="flex-1 text-xs font-extrabold">{option.label}</p>
-									<span class={`pill text-[0.54rem] ${option.score > 0 ? 'pill-gold' : 'pill-coral'}`}>{option.score > 0 ? '+' : ''}{option.score}</span>
+									<span class={`pill text-[0.75rem] ${option.score > 0 ? 'pill-gold' : 'pill-coral'}`}>{option.score > 0 ? '+' : ''}{option.score}</span>
 								</div>
 								{#if chosen === i}
-									<p class="mt-2 pl-8 text-[0.68rem] leading-snug text-[#3f564b]">{option.feedback}</p>
+									<p class="mt-2 pl-8 text-[0.8rem] leading-snug text-[#3f564b]">{option.feedback}</p>
 								{/if}
 							</button>
 						{/each}
 					</div>
 					{#if chosen !== null}
-						<div class="mt-3 flex items-center justify-between gap-2 text-[0.64rem] font-bold text-slate">
+						<div class="mt-3 flex items-center justify-between gap-2 text-[0.8rem] font-bold text-slate">
 							<span>Balance: {formatNaira(cash + savings)}</span>
 							<span class="flex items-center gap-1">Next scene <ArrowRight size={12} /></span>
 						</div>
@@ -155,7 +155,7 @@
 		</div>
 	</div>
 
-	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.64rem] font-bold text-slate">
+	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.8rem] font-bold text-slate">
 		<span class="flex items-center gap-1"><Banknote size={12} /> Needs first, then savings, then wants.</span>
 		<span class="flex items-center gap-1"><Target size={12} /> Save at least ₦1,000 to earn the Money Mover badge.</span>
 	</div>

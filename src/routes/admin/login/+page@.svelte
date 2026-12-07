@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { Eye, EyeOff, LockKeyhole, ShieldCheck, Sparkles } from '@lucide/svelte';
-	import { loginWithIdentity } from '$lib/stores/session';
+	import { refreshSession } from '$lib/stores/session';
 	import { toast } from '$lib/stores/toast';
 	import Logo from '$lib/components/Logo.svelte';
 	import Mascot from '$lib/components/Mascot.svelte';
@@ -24,7 +24,7 @@
 			});
 			const data = await response.json().catch(() => ({}));
 			if (!response.ok || !data.ok) throw new Error(data.error ?? 'Unable to sign in.');
-			loginWithIdentity({ email: data.email, name: 'Sabify Operations', role: 'admin' });
+			await refreshSession();
 			toast('Super admin session verified', 'success', '🛡️');
 			const next = new URLSearchParams(location.search).get('next');
 			goto(next?.startsWith('/admin') ? next : '/admin', { replaceState: true });
@@ -43,15 +43,15 @@
 		<div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-lime/15 blur-3xl"></div>
 		<div class="relative"><Logo light size={42} /></div>
 		<div class="relative max-w-lg">
-			<span class="pill pill-dark text-[0.6rem]"><ShieldCheck size={12} /> Restricted operations console</span>
+			<span class="pill pill-dark text-[0.8rem]"><ShieldCheck size={12} /> Restricted operations console</span>
 			<h1 class="mt-4 display text-4xl font-semibold leading-tight">Run the learning universe.</h1>
 			<p class="mt-3 text-sm leading-relaxed text-white/55">Revenue, schools, content moderation and learner safety. Every action is scoped to a verified super administrator session.</p>
 			<div class="mt-6 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-3">
 				<Mascot size={58} expression="wink" />
-				<p class="text-[0.7rem] leading-snug text-white/60">Only <strong class="text-lime">Omaledanjumaogale@gmail.com</strong> is provisioned as a password super admin. Google and GitHub sign-in are available on the main login page.</p>
+				<p class="text-[0.75rem] leading-snug text-white/60">Only the address configured in <strong class="text-lime">SUPER_ADMIN_EMAIL</strong> can use the password console. Google and GitHub sign-in are available on the main login page.</p>
 			</div>
 		</div>
-		<p class="relative text-[0.62rem] text-white/35">Sabify · E-WIN ecosystem · Made in Nigeria 🇳🇬</p>
+		<p class="relative text-[0.8rem] text-white/35">Sabify · E-WIN ecosystem · Made in Nigeria 🇳🇬</p>
 	</div>
 
 	<div class="flex items-center justify-center px-5 py-10">
@@ -83,11 +83,11 @@
 				</button>
 			</form>
 
-			<div class="mt-4 rounded-2xl border border-[#eee9dc] bg-white p-3 text-[0.66rem] leading-relaxed text-slate">
+			<div class="mt-4 rounded-2xl border border-[#eee9dc] bg-white p-3 text-[0.8rem] leading-relaxed text-slate">
 				<p class="font-extrabold text-ink">Security notes</p>
 				<p class="mt-1">Sessions last 8 hours. Failed attempts are rejected server-side. This page is never indexed and is excluded from the public sitemap.</p>
 			</div>
-			<a href="/" class="mt-4 inline-flex items-center gap-1 text-[0.68rem] font-extrabold text-forest">← Back to Sabify</a>
+			<a href="/" class="mt-4 inline-flex items-center gap-1 text-[0.8rem] font-extrabold text-forest">← Back to Sabify</a>
 		</div>
 	</div>
 </div>

@@ -80,19 +80,19 @@
 					<h1 class="mt-2 display text-3xl font-semibold sm:text-4xl">Six questions. One sharp mind.</h1>
 					<p class="mt-2 max-w-xl text-sm leading-relaxed text-white/60">A quick daily retrieval practice built from your recent lessons. Keep the streak alive and see exactly which skills are sticking.</p>
 					<div class="mt-4 flex flex-wrap gap-2">
-						<span class="pill pill-dark text-[0.62rem]"><Target size={12} /> 6 questions</span>
-						<span class="pill pill-dark text-[0.62rem]"><Clock size={12} /> 5 minutes</span>
-						<span class="pill pill-dark text-[0.62rem]"><Zap size={12} /> +80 XP</span>
-						<span class="pill pill-dark text-[0.62rem]"><Flame size={12} /> {$progress.streak}-day streak</span>
+						<span class="pill pill-dark text-[0.8rem]"><Target size={12} /> 6 questions</span>
+						<span class="pill pill-dark text-[0.8rem]"><Clock size={12} /> 5 minutes</span>
+						<span class="pill pill-dark text-[0.8rem]"><Zap size={12} /> +80 XP</span>
+						<span class="pill pill-dark text-[0.8rem]"><Flame size={12} /> {$progress.streak}-day streak</span>
 					</div>
 					<button class="btn btn-lime mt-5" onclick={startDaily}><Play size={16} fill="currentColor" /> Start today’s quiz</button>
 				</div>
 				<div class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur">
 					<ProgressRing value={accuracyPct} size={94} stroke={8} color="#c9f26b" track="rgba(255,255,255,0.12)" sublabel="accuracy" />
 					<div>
-						<p class="text-[0.6rem] font-extrabold uppercase tracking-wider text-white/40">All-time accuracy</p>
+						<p class="text-[0.8rem] font-extrabold uppercase tracking-wider text-white/40">All-time accuracy</p>
 						<p class="display text-2xl font-semibold text-lime">{accuracyPct}%</p>
-						<p class="text-[0.64rem] text-white/50">{$progress.questionsAnswered} questions answered</p>
+						<p class="text-[0.8rem] text-white/50">{$progress.questionsAnswered} questions answered</p>
 					</div>
 				</div>
 			</div>
@@ -111,11 +111,11 @@
 						<button class="card card-hover p-4 text-left" onclick={() => startPack(pack.id)}>
 							<div class="flex items-start justify-between">
 								<span class={`grid h-10 w-10 place-items-center rounded-2xl text-lg ${pack.tone}`}>{pack.emoji}</span>
-								<span class="pill pill-gold text-[0.58rem]">+{pack.xp} XP</span>
+								<span class="pill pill-gold text-[0.75rem]">+{pack.xp} XP</span>
 							</div>
 							<h3 class="mt-3 display text-base font-semibold">{pack.title}</h3>
 							<p class="mt-1 text-[0.7rem] leading-snug text-slate">{pack.desc}</p>
-							<span class="mt-3 inline-flex items-center gap-1 text-[0.66rem] font-extrabold text-forest">Start quiz <ArrowRight size={12} /></span>
+							<span class="mt-3 inline-flex items-center gap-1 text-[0.8rem] font-extrabold text-forest">Start quiz <ArrowRight size={12} /></span>
 						</button>
 					{/each}
 				</div>
@@ -125,19 +125,19 @@
 				<div class="card p-4 sm:p-5">
 					<div class="flex items-center justify-between">
 						<h3 class="display text-base font-semibold">Recent results</h3>
-						<span class="pill text-[0.56rem]">{$progress.quizzesPlayed} total</span>
+						<span class="pill text-[0.75rem]">{$progress.quizzesPlayed} total</span>
 					</div>
 					<div class="mt-2 divide-y divide-[#f0ece0]">
 						{#each $progress.quizHistory.slice(0, 5) as q}
 							<div class="flex items-center gap-2 py-2.5">
-								<span class={`grid h-6 w-6 place-items-center rounded-full text-[0.58rem] font-extrabold ${q.score / q.total >= 0.8 ? 'bg-[#e9fbf1] text-[#0b6b45]' : 'bg-[#fff4d2] text-[#7a4f00]'}`}>
+								<span class={`grid h-6 w-6 place-items-center rounded-full text-[0.75rem] font-extrabold ${q.score / q.total >= 0.8 ? 'bg-[#e9fbf1] text-[#0b6b45]' : 'bg-[#fff4d2] text-[#7a4f00]'}`}>
 									{q.score}/{q.total}
 								</span>
 								<div class="min-w-0 flex-1">
 									<p class="truncate text-[0.72rem] font-bold">{q.title}</p>
-									<p class="text-[0.6rem] text-slate">{new Date(q.at).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' })}</p>
+									<p class="text-[0.8rem] text-slate">{new Date(q.at).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' })}</p>
 								</div>
-								<span class="text-[0.62rem] font-extrabold text-slate">+{q.xp}</span>
+								<span class="text-[0.8rem] font-extrabold text-slate">+{q.xp}</span>
 							</div>
 						{/each}
 					</div>
@@ -155,14 +155,14 @@
 	{:else if mode === 'quiz'}
 		<div class="flex items-center justify-between gap-2">
 			<button class="btn btn-ghost btn-sm" onclick={() => (mode = 'intro')}>← Back to quiz packs</button>
-			<span class="pill text-[0.6rem]">{title}</span>
+			<span class="pill text-[0.8rem]">{title}</span>
 		</div>
 		<div class="card mx-auto max-w-3xl p-5 sm:p-7">
 			<div class="mb-5 flex items-center gap-3 rounded-2xl bg-[#f7f5ec] p-3">
 				<Mascot size={52} expression="think" />
 				<div>
 					<p class="text-sm font-extrabold">{title}</p>
-					<p class="text-[0.68rem] text-slate">Read carefully, then choose. Explanations appear after every answer.</p>
+					<p class="text-[0.8rem] text-slate">Read carefully, then choose. Explanations appear after every answer.</p>
 				</div>
 			</div>
 			<QuizRunner {questions} onfinish={finish} />
@@ -177,7 +177,7 @@
 				<ProgressRing value={resultPct} size={100} stroke={10} color={resultPct >= 80 ? '#10b981' : '#ffc53d'} sublabel="score" />
 				<div class="text-left">
 					<p class="display text-2xl font-semibold text-[#0b6b45]">+{result.xp} XP</p>
-					<p class="text-[0.68rem] font-bold text-slate">+{result.score * 5} coins · results saved</p>
+					<p class="text-[0.8rem] font-bold text-slate">+{result.score * 5} coins · results saved</p>
 				</div>
 			</div>
 			<div class="mt-6 grid gap-2 sm:grid-cols-3">
@@ -185,7 +185,7 @@
 				<a href="/app/quiz" class="btn btn-ghost">All quizzes</a>
 				<button class="btn btn-primary" onclick={() => (selectedPack === 'daily' ? startDaily() : startPack(selectedPack))}><RotateCcw size={15} /> Try again</button>
 			</div>
-			<div class="mt-6 flex items-center justify-center gap-4 text-[0.68rem] font-bold text-slate">
+			<div class="mt-6 flex items-center justify-center gap-4 text-[0.8rem] font-bold text-slate">
 				<span class="flex items-center gap-1"><Trophy size={12} /> {$progress.quizzesPlayed} quizzes taken</span>
 				<span class="flex items-center gap-1"><Check size={12} /> Accuracy {accuracyPct}%</span>
 			</div>

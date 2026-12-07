@@ -66,12 +66,12 @@
 				{#if data.awards.length}
 					<div class="mt-2 flex flex-wrap items-center justify-center gap-1.5">
 						{#each data.awards as award}
-							<span class="pill bg-[#fff4d2] text-[0.62rem] text-[#7a4f00]">🏆 {award}</span>
+							<span class="pill bg-[#fff4d2] text-[0.8rem] text-[#7a4f00]">🏆 {award}</span>
 						{/each}
 					</div>
 				{/if}
 				{#if data.prize}
-					<p class="mt-1.5 text-[0.68rem] font-extrabold text-[#a23c17]">🎁 {data.prize}</p>
+					<p class="mt-1.5 text-[0.8rem] font-extrabold text-[#a23c17]">🎁 {data.prize}</p>
 				{/if}
 			</div>
 		</div>

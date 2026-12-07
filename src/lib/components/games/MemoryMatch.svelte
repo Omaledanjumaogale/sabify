@@ -114,7 +114,7 @@
 							>
 								<span class="text-2xl">{d.emoji}</span>
 								<p class="mt-1 text-[0.74rem] font-extrabold">{d.name}</p>
-								<p class="text-[0.6rem] text-slate">{d.pairs.length} pairs</p>
+								<p class="text-[0.8rem] text-slate">{d.pairs.length} pairs</p>
 							</button>
 						{/each}
 					</div>
@@ -138,16 +138,16 @@
 			{:else}
 				<div class="rounded-[1.75rem] border border-white/50 bg-white/85 p-4 backdrop-blur sm:p-5">
 					<div class="flex flex-wrap items-center justify-between gap-2">
-						<span class="pill bg-white/80 text-[0.6rem]">{deck.emoji} {deck.name} deck</span>
+						<span class="pill bg-white/80 text-[0.8rem]">{deck.emoji} {deck.name} deck</span>
 						<div class="flex items-center gap-1.5">
-							<span class="pill text-[0.6rem]"><Timer size={11} /> {elapsed}s</span>
-							<span class="pill text-[0.6rem]">{moves} moves</span>
+							<span class="pill text-[0.8rem]"><Timer size={11} /> {elapsed}s</span>
+							<span class="pill text-[0.8rem]">{moves} moves</span>
 						</div>
 					</div>
 					<div class="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
 						{#each cards as card, i}
 							<button
-								class="relative aspect-[4/3] w-full rounded-2xl p-2 text-center text-[0.62rem] font-extrabold leading-tight transition-all duration-300 sm:text-[0.7rem]"
+								class="relative aspect-[4/3] w-full rounded-2xl p-2 text-center text-[0.8rem] font-extrabold leading-tight transition-all duration-300 sm:text-[0.7rem]"
 								class:bg-white={!card.flipped && !card.matched}
 								class:bg-[#0b2b1f]={!card.flipped && !card.matched}
 								onclick={() => flip(i)}
@@ -163,13 +163,13 @@
 							</button>
 						{/each}
 					</div>
-					<p class="mt-3 text-center text-[0.64rem] font-bold text-slate">Fewer moves + faster time = higher score.</p>
+					<p class="mt-3 text-center text-[0.8rem] font-bold text-slate">Fewer moves + faster time = higher score.</p>
 				</div>
 			{/if}
 		</div>
 	</div>
 
-	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.64rem] font-bold text-slate">
+	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.8rem] font-bold text-slate">
 		<span class="flex items-center gap-1"><Brain size={12} /> Matching builds retrieval strength — one of the best ways to remember.</span>
 		<span class="flex items-center gap-1"><RotateCcw size={12} /> Try each deck at least once.</span>
 	</div>

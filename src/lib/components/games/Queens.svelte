@@ -105,9 +105,9 @@
 			{:else}
 				<div class="rounded-[1.75rem] border border-white/50 bg-white/90 p-4 backdrop-blur">
 					<div class="flex items-center justify-between">
-						<span class="pill bg-white/80 text-[0.6rem]">#{number} · today</span>
+						<span class="pill bg-white/80 text-[0.8rem]">#{number} · today</span>
 						<div class="flex items-center gap-1.5">
-							<span class="pill text-[0.6rem]"><Timer size={11} /> {elapsed}s</span>
+							<span class="pill text-[0.8rem]"><Timer size={11} /> {elapsed}s</span>
 							<button class="btn btn-ghost btn-icon h-7 w-7" onclick={start} aria-label="Restart"><RotateCcw size={14} /></button>
 						</div>
 					</div>
@@ -129,10 +129,10 @@
 					</div>
 					<div class="mt-3 flex flex-wrap items-center justify-center gap-2">
 						{#each REGION_COLORS as color, id}
-							<span class="flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[0.58rem] font-bold text-slate"><span class="h-2.5 w-2.5 rounded-sm" style={`background:${color}`}></span> region {id + 1}</span>
+							<span class="flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[0.75rem] font-bold text-slate"><span class="h-2.5 w-2.5 rounded-sm" style={`background:${color}`}></span> region {id + 1}</span>
 						{/each}
 					</div>
-					<p class="mt-2 text-center text-[0.6rem] text-slate">Tap once = 👑 queen · twice = ✕ blocked · third tap clears.</p>
+					<p class="mt-2 text-center text-[0.8rem] text-slate">Tap once = 👑 queen · twice = ✕ blocked · third tap clears.</p>
 				</div>
 			{/if}
 		</div>

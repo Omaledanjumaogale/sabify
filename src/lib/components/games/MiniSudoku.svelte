@@ -109,7 +109,7 @@
 					<h1 class="mt-2 display text-2xl font-semibold">Mini Sudoku #{number}</h1>
 					<p class="mt-1 text-xs text-slate">Every row, column and 2×2 box needs 1–4 exactly once.</p>
 					<button class="btn btn-primary mt-4 w-full" onclick={start}><Play size={16} fill="currentColor" /> Start puzzle</button>
-					<p class="mt-2 text-[0.6rem] text-slate">A fresh grid is served every day.</p>
+					<p class="mt-2 text-[0.8rem] text-slate">A fresh grid is served every day.</p>
 				</div>
 			{:else if over}
 				<GameResult
@@ -129,9 +129,9 @@
 			{:else}
 				<div class="rounded-[1.75rem] border border-white/50 bg-white/90 p-4 backdrop-blur">
 					<div class="flex items-center justify-between">
-						<span class="pill bg-white/80 text-[0.6rem]">#{number} · today</span>
+						<span class="pill bg-white/80 text-[0.8rem]">#{number} · today</span>
 						<div class="flex items-center gap-1.5">
-							<span class="pill text-[0.6rem]"><Timer size={11} /> {elapsed}s</span>
+							<span class="pill text-[0.8rem]"><Timer size={11} /> {elapsed}s</span>
 							<button class="btn btn-ghost btn-icon h-7 w-7" onclick={hint} aria-label="Hint"><Lightbulb size={14} /></button>
 							<button class="btn btn-ghost btn-icon h-7 w-7" onclick={() => place(0)} aria-label="Erase cell"><Eraser size={14} /></button>
 							<button class="btn btn-ghost btn-icon h-7 w-7" onclick={start} aria-label="Restart"><RotateCcw size={14} /></button>

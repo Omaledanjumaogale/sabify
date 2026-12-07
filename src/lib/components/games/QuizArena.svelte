@@ -110,9 +110,9 @@
 					<h1 class="mt-2 display text-2xl font-semibold">Face Sabi Bot</h1>
 					<p class="mx-auto mt-1 max-w-md text-xs leading-relaxed text-white/65">Five questions. Twelve seconds each. Answer fast and accurately to beat Sabi Bot — it knows a lot, but it is not unbeatable.</p>
 					<div class="mx-auto mt-4 flex max-w-xs items-center justify-center gap-4">
-						<div class="text-center"><span class="text-3xl">🦊</span><p class="text-[0.62rem] font-extrabold">You</p></div>
+						<div class="text-center"><span class="text-3xl">🦊</span><p class="text-[0.8rem] font-extrabold">You</p></div>
 						<span class="display text-xl text-white/40">VS</span>
-						<div class="text-center"><span class="text-3xl">🤖</span><p class="text-[0.62rem] font-extrabold">Sabi Bot</p></div>
+						<div class="text-center"><span class="text-3xl">🤖</span><p class="text-[0.8rem] font-extrabold">Sabi Bot</p></div>
 					</div>
 					<button class="btn btn-lime mt-5 w-full sm:w-auto" onclick={start}><Play size={16} fill="currentColor" /> Enter the arena</button>
 				</div>
@@ -137,7 +137,7 @@
 						<div class="flex items-center gap-2">
 							<span class="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-base">🦊</span>
 							<div>
-								<p class="text-[0.6rem] font-extrabold uppercase tracking-wider text-white/40">You</p>
+								<p class="text-[0.8rem] font-extrabold uppercase tracking-wider text-white/40">You</p>
 								<p class="display text-lg font-semibold text-lime">{player}</p>
 							</div>
 						</div>
@@ -146,7 +146,7 @@
 						</div>
 						<div class="flex items-center gap-2 text-right">
 							<div>
-								<p class="text-[0.6rem] font-extrabold uppercase tracking-wider text-white/40">Sabi Bot</p>
+								<p class="text-[0.8rem] font-extrabold uppercase tracking-wider text-white/40">Sabi Bot</p>
 								<p class="display text-lg font-semibold text-[#ffc53d]">{bot}</p>
 							</div>
 							<span class="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-base">🤖</span>
@@ -157,8 +157,8 @@
 					</div>
 					<div class="mt-4 rounded-2xl bg-white p-4 text-ink">
 						<div class="flex items-center justify-between gap-2">
-							<span class="pill text-[0.56rem]">{current.skill}</span>
-							<span class="text-[0.6rem] font-bold text-slate">Round {round + 1}/{questions.length}</span>
+							<span class="pill text-[0.75rem]">{current.skill}</span>
+							<span class="text-[0.8rem] font-bold text-slate">Round {round + 1}/{questions.length}</span>
 						</div>
 						<h2 class="mt-2 display text-lg font-semibold leading-snug sm:text-xl">{current.prompt}</h2>
 						<div class="mt-3 grid gap-2 sm:grid-cols-2">
@@ -181,7 +181,7 @@
 						{#if message}
 							<p class="mt-2 text-center text-[0.7rem] font-extrabold text-[#3f564b]">{message}</p>
 						{:else if !locked}
-							<p class="mt-2 text-center text-[0.62rem] font-bold text-slate">Sabi Bot is thinking… answer before the timer!</p>
+							<p class="mt-2 text-center text-[0.8rem] font-bold text-slate">Sabi Bot is thinking… answer before the timer!</p>
 						{/if}
 					</div>
 				</div>
@@ -189,7 +189,7 @@
 		</div>
 	</div>
 
-	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.64rem] font-bold text-slate">
+	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.8rem] font-bold text-slate">
 		<span class="flex items-center gap-1"><Swords size={12} /> Faster correct answers earn bigger time bonuses.</span>
 		<span class="flex items-center gap-1"><Crown size={12} /> Beat the bot to unlock the Arena Crown badge.</span>
 	</div>

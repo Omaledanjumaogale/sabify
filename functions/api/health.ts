@@ -15,6 +15,9 @@ export const onRequestGet = async (context: any) => {
 			llmPrimary: has('AGNES_AI_KEY'),
 			llmFallback: has('CLOUDFLARE_AI_TOKEN'),
 			convex: has('PUBLIC_CONVEX_URL'),
+			accounts: has('SABIFY_AUTH') || has('AUTH_KV'),
+			payments: has('PAYSTACK_SECRET_KEY'),
+			email: has('RESEND_API_KEY'),
 			r2: has('R2_ACCESS_KEY_ID') && has('R2_SECRET_ACCESS_KEY')
 		}
 	});

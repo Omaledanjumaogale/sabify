@@ -104,13 +104,13 @@
 			{:else}
 				<div class="rounded-[1.75rem] border border-white/50 bg-white/90 p-4 backdrop-blur">
 					<div class="flex items-center justify-between">
-						<span class="pill bg-white/80 text-[0.6rem]">#{number} · today</span>
+						<span class="pill bg-white/80 text-[0.8rem]">#{number} · today</span>
 						<button class="btn btn-ghost btn-icon h-7 w-7" onclick={start} aria-label="Restart"><RotateCcw size={14} /></button>
 					</div>
 					<div class="mt-3 space-y-1.5">
 						{#each entry.clues.slice(0, revealed) as clue, i}
 							<div class={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-[0.74rem] font-bold ${i === revealed - 1 ? 'border-forest bg-[#eaf8ff] text-[#062a3a]' : 'border-[#eee9dc] bg-[#f7f5ec] text-slate'}`}>
-								<span class="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-white text-[0.55rem] font-extrabold text-slate">{i + 1}</span>
+								<span class="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-white text-[0.75rem] font-extrabold text-slate">{i + 1}</span>
 								{clue}
 							</div>
 						{/each}
@@ -125,11 +125,11 @@
 					{#if guesses.length}
 						<div class="mt-2 flex flex-wrap gap-1.5">
 							{#each guesses as g}
-								<span class="chip text-[0.6rem] line-through opacity-70">{g}</span>
+								<span class="chip text-[0.8rem] line-through opacity-70">{g}</span>
 							{/each}
 						</div>
 					{/if}
-					<p class="mt-2 flex items-center justify-center gap-1 text-center text-[0.6rem] font-bold text-slate"><Trophy size={11} /> 960 points for a first-clue solve — 60 for a last-clue guess.</p>
+					<p class="mt-2 flex items-center justify-center gap-1 text-center text-[0.8rem] font-bold text-slate"><Trophy size={11} /> 960 points for a first-clue solve — 60 for a last-clue guess.</p>
 				</div>
 			{/if}
 		</div>

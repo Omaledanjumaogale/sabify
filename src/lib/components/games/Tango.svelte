@@ -120,9 +120,9 @@
 			{:else}
 				<div class="rounded-[1.75rem] border border-white/50 bg-white/90 p-4 backdrop-blur">
 					<div class="flex items-center justify-between">
-						<span class="pill bg-white/80 text-[0.6rem]">#{number} · today</span>
+						<span class="pill bg-white/80 text-[0.8rem]">#{number} · today</span>
 						<div class="flex items-center gap-1.5">
-							<span class="pill text-[0.6rem]"><Timer size={11} /> {elapsed}s</span>
+							<span class="pill text-[0.8rem]"><Timer size={11} /> {elapsed}s</span>
 							<button class="btn btn-ghost btn-icon h-7 w-7" onclick={start} aria-label="Restart"><RotateCcw size={14} /></button>
 						</div>
 					</div>
@@ -142,14 +142,14 @@
 								aria-label={`Cell ${i + 1}`}
 							>
 								{#if cell.value === 1}<span>🌞</span>{:else if cell.value === 2}<span>🌙</span>{:else}<span class="text-slate/30">·</span>{/if}
-								{#if hasEqRight}<span class="absolute -right-1.5 top-1/2 z-10 -translate-y-1/2 rounded-full bg-[#3a3630] px-1 text-[0.55rem] font-extrabold text-white">=</span>{/if}
-								{#if hasNeRight}<span class="absolute -right-1.5 top-1/2 z-10 -translate-y-1/2 rounded-full bg-[#3a3630] px-1 text-[0.55rem] font-extrabold text-white">×</span>{/if}
-								{#if hasEqDown}<span class="absolute -bottom-1.5 left-1/2 z-10 -translate-x-1/2 rounded-full bg-[#3a3630] px-1 text-[0.55rem] font-extrabold text-white">=</span>{/if}
-								{#if hasNeDown}<span class="absolute -bottom-1.5 left-1/2 z-10 -translate-x-1/2 rounded-full bg-[#3a3630] px-1 text-[0.55rem] font-extrabold text-white">×</span>{/if}
+								{#if hasEqRight}<span class="absolute -right-1.5 top-1/2 z-10 -translate-y-1/2 rounded-full bg-[#3a3630] px-1 text-[0.75rem] font-extrabold text-white">=</span>{/if}
+								{#if hasNeRight}<span class="absolute -right-1.5 top-1/2 z-10 -translate-y-1/2 rounded-full bg-[#3a3630] px-1 text-[0.75rem] font-extrabold text-white">×</span>{/if}
+								{#if hasEqDown}<span class="absolute -bottom-1.5 left-1/2 z-10 -translate-x-1/2 rounded-full bg-[#3a3630] px-1 text-[0.75rem] font-extrabold text-white">=</span>{/if}
+								{#if hasNeDown}<span class="absolute -bottom-1.5 left-1/2 z-10 -translate-x-1/2 rounded-full bg-[#3a3630] px-1 text-[0.75rem] font-extrabold text-white">×</span>{/if}
 							</button>
 						{/each}
 					</div>
-					<div class="mt-3 flex items-center justify-center gap-3 text-[0.62rem] font-bold text-slate">
+					<div class="mt-3 flex items-center justify-center gap-3 text-[0.8rem] font-bold text-slate">
 						<span><span class="mr-1 rounded-full bg-[#3a3630] px-1 text-white">=</span> neighbours match</span>
 						<span><span class="mr-1 rounded-full bg-[#3a3630] px-1 text-white">×</span> neighbours differ</span>
 						<span><Lightbulb size={11} /> no three alike</span>

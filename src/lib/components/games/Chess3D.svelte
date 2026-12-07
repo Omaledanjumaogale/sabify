@@ -423,7 +423,7 @@
 						<h1 class="mt-2 display text-2xl font-semibold">3D Chess</h1>
 						<p class="mt-1 text-xs text-slate">Full legal chess on a board you can orbit with your finger or mouse. Sabi plays black.</p>
 						<button class="btn btn-primary mt-4 w-full" onclick={start}><Play size={16} fill="currentColor" /> Start the game</button>
-						<p class="mt-2 text-[0.6rem] text-slate">Drag to orbit · scroll to zoom · tap a piece to see its moves.</p>
+						<p class="mt-2 text-[0.8rem] text-slate">Drag to orbit · scroll to zoom · tap a piece to see its moves.</p>
 					</div>
 				</div>
 			{:else if over && result}
@@ -434,18 +434,18 @@
 		</div>
 		{#if started && !over}
 			<div class="mt-3 flex flex-wrap items-center justify-center gap-2">
-				{#if thinking}<span class="pill bg-white/15 text-[0.6rem] text-white">🤔 Sabi is thinking…</span>{/if}
-				{#if turn === 'w' && !thinking}<span class="pill bg-lime text-[0.6rem] text-ink">● Your move</span>{/if}
-				<span class="pill bg-white/15 text-[0.6rem] text-white">White captured: {captured.b}</span>
-				<span class="pill bg-white/15 text-[0.6rem] text-white">Black captured: {captured.w}</span>
-				{#if history.length}<span class="pill bg-white/15 text-[0.6rem] text-white">{history.length} moves</span>{/if}
+				{#if thinking}<span class="pill bg-white/15 text-[0.8rem] text-white">🤔 Sabi is thinking…</span>{/if}
+				{#if turn === 'w' && !thinking}<span class="pill bg-lime text-[0.8rem] text-ink">● Your move</span>{/if}
+				<span class="pill bg-white/15 text-[0.8rem] text-white">White captured: {captured.b}</span>
+				<span class="pill bg-white/15 text-[0.8rem] text-white">Black captured: {captured.w}</span>
+				{#if history.length}<span class="pill bg-white/15 text-[0.8rem] text-white">{history.length} moves</span>{/if}
 				<button class="btn btn-white btn-sm" onclick={start}><RotateCcw size={13} /> Restart</button>
 				<button class="btn btn-white btn-sm" onclick={() => { if (turn === 'b') return; finish('lose'); }}><Flag size={13} /> Resign</button>
 			</div>
 		{/if}
 	</div>
 
-	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.64rem] font-bold text-slate">
+	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.8rem] font-bold text-slate">
 		<span class="flex items-center gap-1"><Trophy size={12} /> Beat Sabi to win the crown — captures and checkmates score points.</span>
 		<span>Drag the board to orbit. Scroll to zoom.</span>
 	</div>

@@ -5,3 +5,10 @@ pages_build_output_dir = "./build"
 # Static SPA on Cloudflare Pages.
 # Build command: npm run build
 # Output directory: build
+
+# Durable account + session storage for Pages Functions (functions/api/auth/*).
+# Production binding must also exist on the Pages project:
+#   Settings → Functions → KV namespace bindings → SABIFY_AUTH
+[[kv_namespaces]]
+binding = "SABIFY_AUTH"
+id = "8725327b34b345719ae4d888f7cf5a14"

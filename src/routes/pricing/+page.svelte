@@ -46,17 +46,17 @@
 				{#each pricingPlans as plan}
 					<div class={`relative flex flex-col rounded-[1.9rem] border p-5 ${plan.highlight ? 'border-forest bg-[#0b2b1f] text-white shadow-lift xl:-translate-y-2' : 'border-[#e3ddca] bg-white'}`}>
 						{#if plan.highlight}
-							<span class="absolute -top-3 left-5 rounded-full bg-lime px-3 py-1 text-[0.58rem] font-extrabold uppercase tracking-wider text-ink">Most popular</span>
+							<span class="absolute -top-3 left-5 rounded-full bg-lime px-3 py-1 text-[0.75rem] font-extrabold uppercase tracking-wider text-ink">Most popular</span>
 						{/if}
 						<div class="flex items-center justify-between">
-							<p class="text-[0.62rem] font-extrabold uppercase tracking-wider opacity-60">{plan.name}</p>
+							<p class="text-[0.8rem] font-extrabold uppercase tracking-wider opacity-60">{plan.name}</p>
 							{#if plan.id === 'sabi-day'}<Star size={15} class="text-[#ffc53d]" fill="currentColor" />{/if}
 							{#if plan.id === 'family-plus'}<KeyRound size={15} class="text-[#0b6b45]" />{/if}
 							{#if plan.id === 'school' || plan.id === 'school-xl'}<School size={15} class={plan.highlight ? 'text-lime' : 'text-[#0b6b45]'} />{/if}
 						</div>
 						<div class="mt-2 flex items-end gap-1">
 							<span class="display text-3xl font-semibold">{formatNaira(plan.price)}</span>
-							{#if plan.price > 0}<span class={`pb-1 text-[0.64rem] font-bold ${plan.highlight ? 'text-white/45' : 'text-slate'}`}>{plan.cadence}</span>{/if}
+							{#if plan.price > 0}<span class={`pb-1 text-[0.8rem] font-bold ${plan.highlight ? 'text-white/45' : 'text-slate'}`}>{plan.cadence}</span>{/if}
 						</div>
 						<p class={`mt-1 text-[0.72rem] leading-snug ${plan.highlight ? 'text-white/55' : 'text-slate'}`}>{plan.description}</p>
 						<ul class="mt-4 flex-1 space-y-2">
@@ -68,7 +68,7 @@
 					</div>
 				{/each}
 			</div>
-			<div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-[0.66rem] font-bold text-slate">
+			<div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-[0.8rem] font-bold text-slate">
 				<span class="flex items-center gap-1"><Clock size={13} /> Day Pass locks itself after 24 hours</span>
 				<span class="flex items-center gap-1"><ShieldCheck size={13} /> Secure Paystack & Flutterwave checkout</span>
 				<span class="flex items-center gap-1"><Zap size={13} /> No hidden fees</span>
@@ -87,9 +87,9 @@
 				<table class="w-full min-w-[780px] border-separate border-spacing-0 text-left">
 					<thead>
 						<tr>
-							<th class="rounded-tl-2xl bg-white px-4 py-3 text-[0.66rem] font-extrabold uppercase tracking-wider text-slate">Feature</th>
+							<th class="rounded-tl-2xl bg-white px-4 py-3 text-[0.8rem] font-extrabold uppercase tracking-wider text-slate">Feature</th>
 							{#each ['Day Pass', 'Family Plus', 'School', 'School XL'] as h, hi}
-								<th class={`bg-white px-4 py-3 text-center text-[0.66rem] font-extrabold uppercase tracking-wider ${h === 'Day Pass' ? 'text-forest' : 'text-slate'} ${hi === 3 ? 'rounded-tr-2xl' : ''}`}>{h}</th>
+								<th class={`bg-white px-4 py-3 text-center text-[0.8rem] font-extrabold uppercase tracking-wider ${h === 'Day Pass' ? 'text-forest' : 'text-slate'} ${hi === 3 ? 'rounded-tr-2xl' : ''}`}>{h}</th>
 							{/each}
 						</tr>
 					</thead>
@@ -130,11 +130,11 @@
 					] as k}
 						<div class="flex items-start gap-3 rounded-2xl border border-[#e5e0d1] bg-white p-3.5">
 							<span class="text-xl">{k.e}</span>
-							<div><p class="text-[0.76rem] font-extrabold">{k.t}</p><p class="text-[0.66rem] text-slate">{k.d}</p></div>
+							<div><p class="text-[0.76rem] font-extrabold">{k.t}</p><p class="text-[0.8rem] text-slate">{k.d}</p></div>
 						</div>
 					{/each}
 				</div>
-				<a href="mailto:schools@sabify.ng" class="btn btn-primary mt-5">Book a school tour <ArrowRight size={16} /></a>
+				<a href="mailto:schools@sabify.ewinproject.org" class="btn btn-primary mt-5">Book a school tour <ArrowRight size={16} /></a>
 			</div>
 			<div class="card p-5">
 				<div class="flex items-center gap-2"><Sparkles size={17} class="text-[#7a4f00]" /><p class="text-sm font-extrabold">What school leaders ask us</p></div>
@@ -147,7 +147,7 @@
 					] as item}
 						<div class="rounded-2xl bg-[#f7f5ec] p-3">
 							<p class="text-[0.74rem] font-extrabold">{item.q}</p>
-							<p class="mt-1 text-[0.68rem] leading-relaxed text-slate">{item.a}</p>
+							<p class="mt-1 text-[0.8rem] leading-relaxed text-slate">{item.a}</p>
 						</div>
 					{/each}
 				</div>

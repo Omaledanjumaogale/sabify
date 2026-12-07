@@ -90,7 +90,7 @@
 								onclick={() => (selected = i)}
 							>
 								<p class="text-[0.7rem] font-extrabold">{p.title}</p>
-								<p class="mt-1 line-clamp-2 text-[0.64rem] leading-snug text-slate">{p.text}</p>
+								<p class="mt-1 line-clamp-2 text-[0.8rem] leading-snug text-slate">{p.text}</p>
 							</button>
 						{/each}
 					</div>
@@ -114,11 +114,11 @@
 			{:else}
 				<div class="rounded-[1.75rem] border border-white/40 bg-white/90 p-4 backdrop-blur sm:p-6">
 					<div class="flex flex-wrap items-center justify-between gap-2">
-						<span class="pill text-[0.6rem]">{passage.title}</span>
+						<span class="pill text-[0.8rem]">{passage.title}</span>
 						<div class="flex items-center gap-1.5">
-							<span class="pill pill-sky text-[0.6rem]"><Timer size={11} /> {timeLeft}s</span>
-							<span class="pill text-[0.6rem]"><Keyboard size={11} /> {wpm} WPM</span>
-							<span class="pill pill-gold text-[0.6rem]"><Target size={11} /> {accuracy}%</span>
+							<span class="pill pill-sky text-[0.8rem]"><Timer size={11} /> {timeLeft}s</span>
+							<span class="pill text-[0.8rem]"><Keyboard size={11} /> {wpm} WPM</span>
+							<span class="pill pill-gold text-[0.8rem]"><Target size={11} /> {accuracy}%</span>
 						</div>
 					</div>
 					<div class="progress-track mt-3 h-1.5"><div class="progress-fill" style={`width:${progressPct}%`}></div></div>
@@ -138,7 +138,7 @@
 						spellcheck="false"
 					></textarea>
 					<div class="mt-2 flex items-center justify-between">
-						<p class="text-[0.62rem] font-bold text-slate">{typed.length} / {target.length} characters</p>
+						<p class="text-[0.8rem] font-bold text-slate">{typed.length} / {target.length} characters</p>
 						<button class="btn btn-primary btn-sm" onclick={finish}>Finish now</button>
 					</div>
 				</div>
@@ -146,7 +146,7 @@
 		</div>
 	</div>
 
-	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.64rem] font-bold text-slate">
+	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.8rem] font-bold text-slate">
 		<span class="flex items-center gap-1"><Clock size={12} /> Sixty seconds. Accuracy contributes more than raw speed.</span>
 		<span class="flex items-center gap-1"><Zap size={12} /> 95%+ accuracy earns bonus XP.</span>
 	</div>

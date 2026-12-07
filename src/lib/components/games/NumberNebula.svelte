@@ -315,8 +315,8 @@
 			<!-- HUD -->
 			<div class="relative z-10 flex items-start justify-between p-4">
 				<div class="rounded-2xl border border-white/10 bg-black/25 px-3 py-2 backdrop-blur">
-					<p class="text-[0.56rem] font-extrabold uppercase tracking-[0.16em] text-lime">Number Nebula</p>
-					<p class="text-[0.64rem] font-bold text-white/50">Sector {round} / 10</p>
+					<p class="text-[0.75rem] font-extrabold uppercase tracking-[0.16em] text-lime">Number Nebula</p>
+					<p class="text-[0.8rem] font-bold text-white/50">Sector {round} / 10</p>
 				</div>
 				<div class="flex items-center gap-2">
 					<div class="flex items-center gap-1 rounded-2xl border border-white/10 bg-black/25 px-3 py-2 backdrop-blur">
@@ -335,8 +335,8 @@
 
 			{#if started}
 				<div class="absolute right-4 top-20 z-10 flex flex-col items-end gap-1">
-					<span class="pill pill-dark text-[0.6rem]">Combo ×{combo}</span>
-					<span class="pill pill-dark text-[0.6rem]"><Zap size={11} /> {score} pts</span>
+					<span class="pill pill-dark text-[0.8rem]">Combo ×{combo}</span>
+					<span class="pill pill-dark text-[0.8rem]"><Zap size={11} /> {score} pts</span>
 				</div>
 			{/if}
 
@@ -348,7 +348,7 @@
 						<h1 class="mt-2 display text-2xl font-semibold">Pilot the Atlas-9</h1>
 						<p class="mt-1 text-xs leading-relaxed text-white/60">Solve 10 maths puzzles to charge the ship, collect star crystals and survive the nebula. Three shields. Twenty seconds each.</p>
 						<button class="btn btn-lime mt-4 w-full" onclick={start}><Play size={16} fill="currentColor" /> Launch mission</button>
-						<p class="mt-2 text-[0.6rem] font-bold text-white/35">Use the answer buttons below the ship</p>
+						<p class="mt-2 text-[0.8rem] font-bold text-white/35">Use the answer buttons below the ship</p>
 					</div>
 				</div>
 			{/if}
@@ -379,8 +379,8 @@
 				<div class="absolute inset-x-0 bottom-0 z-10 p-3 sm:p-4">
 					<div class="mx-auto max-w-2xl rounded-[1.5rem] border border-white/15 bg-[#071f17]/85 p-3.5 backdrop-blur-xl sm:p-4">
 						<div class="flex items-center justify-between gap-2">
-							<p class="text-[0.58rem] font-extrabold uppercase tracking-[0.14em] text-lime">Charge the thrusters</p>
-							<span class="text-[0.58rem] font-bold text-white/40">Round {round} · {question.prompt}</span>
+							<p class="text-[0.75rem] font-extrabold uppercase tracking-[0.14em] text-lime">Charge the thrusters</p>
+							<span class="text-[0.75rem] font-bold text-white/40">Round {round} · {question.prompt}</span>
 						</div>
 						<h2 class="display mt-1 text-center text-2xl font-semibold sm:text-3xl">{question.prompt}</h2>
 						<div class="mt-3 grid grid-cols-2 gap-2">
@@ -409,7 +409,7 @@
 		</div>
 	</div>
 
-	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.64rem] font-bold text-slate">
+	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.8rem] font-bold text-slate">
 		<span class="flex items-center gap-1"><Shield size={12} /> Correct answers collect crystals and build your combo.</span>
 		<span class="flex items-center gap-1"><RotateCcw size={12} /> Replay to beat your best score.</span>
 	</div>

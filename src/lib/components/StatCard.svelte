@@ -22,7 +22,7 @@
 	<div class="flex items-start justify-between gap-3">
 		<span class={`grid h-10 w-10 place-items-center rounded-2xl text-lg ${tone}`}>{emoji}</span>
 		{#if trend}
-			<span class={`pill ${trendUp ? '' : 'pill-coral'} text-[0.64rem]`}>{trendUp ? '▲' : '▼'} {trend}</span>
+			<span class={`pill ${trendUp ? '' : 'pill-coral'} text-[0.8rem]`}>{trendUp ? '▲' : '▼'} {trend}</span>
 		{/if}
 	</div>
 	<p class="mt-4 display text-[1.7rem] font-semibold leading-none">{value}</p>

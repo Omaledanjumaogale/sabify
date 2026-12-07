@@ -7,11 +7,13 @@
 	import { initBackendSync } from '$lib/backend/sync';
 import { safeGet, safeSet } from '$lib/engine/safeStorage';
 	import { captureReferralFromUrl, attachPendingReferral, startDownlineEngine, ensureEwinId, startTeacherEarningsEngine } from '$lib/stores/wallet';
-	import { session } from '$lib/stores/session';
+	import { refreshSession, session } from '$lib/stores/session';
 
 	let { children }: { children: Snippet } = $props();
 
 	onMount(() => {
+		// The signed cookie is the source of truth; cached identity only paints fast.
+		void refreshSession();
 		initBackendSync();
 		// E-WIN referral tracking: capture ?ref= from any entry link, attach it
 		// to the account once one exists, and keep the wallet engine ticking.

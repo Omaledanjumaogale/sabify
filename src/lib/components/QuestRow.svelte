@@ -12,12 +12,12 @@
 	<div class="min-w-0 flex-1">
 		<div class="flex items-center justify-between gap-2">
 			<p class="truncate text-[0.82rem] font-extrabold leading-tight">{quest.title}</p>
-			<span class="pill pill-gold shrink-0 text-[0.58rem]">+{quest.xp} XP</span>
+			<span class="pill pill-gold shrink-0 text-[0.75rem]">+{quest.xp} XP</span>
 		</div>
-		<p class="truncate text-[0.68rem] text-slate">{quest.description}</p>
+		<p class="truncate text-[0.8rem] text-slate">{quest.description}</p>
 		<div class="mt-1.5 flex items-center gap-2">
 			<div class="progress-track h-1.5 flex-1"><div class="progress-fill" style={`width:${pct}%`}></div></div>
-			<span class="text-[0.6rem] font-extrabold text-slate">{Math.min(quest.progress, quest.target)}/{quest.target}</span>
+			<span class="text-[0.8rem] font-extrabold text-slate">{Math.min(quest.progress, quest.target)}/{quest.target}</span>
 		</div>
 	</div>
 	{#if done}

@@ -84,7 +84,7 @@
 		<div class="relative">
 			<div class="flex flex-wrap items-center justify-between gap-3">
 				<div>
-					<p class="text-[0.6rem] font-extrabold uppercase tracking-[0.18em] text-[#c9f26b]">E-WIN Project · My wallet</p>
+					<p class="text-[0.8rem] font-extrabold uppercase tracking-[0.18em] text-[#c9f26b]">E-WIN Project · My wallet</p>
 					<h1 class="display mt-1 text-2xl font-semibold sm:text-3xl">{formatNaira(w.balance)}</h1>
 					<p class="mt-1 text-sm text-white/70">
 						Available now · {formatNaira(w.totalEarned)} earned all-time · {formatNaira(w.withdrawn)} withdrawn
@@ -98,24 +98,24 @@
 
 			<div class="mt-5 grid gap-3 sm:grid-cols-2">
 				<div class="rounded-2xl border border-white/10 bg-white/[0.06] p-3.5">
-					<p class="text-[0.6rem] font-extrabold uppercase tracking-wider text-white/50">Your E-WIN ID</p>
+					<p class="text-[0.8rem] font-extrabold uppercase tracking-wider text-white/50">Your E-WIN ID</p>
 					<div class="mt-1.5 flex items-center gap-2">
 						<p class="display text-lg font-semibold tracking-wide">{w.ewinId ?? '—'}</p>
 						<button class="grid h-7 w-7 place-items-center rounded-lg bg-white/10 transition hover:bg-white/20" onclick={() => w.ewinId && copy(w.ewinId, 'id')} aria-label="Copy E-WIN ID">
 							{#if copied === 'id'}<Check size={13} />{:else}<Copy size={13} />{/if}
 						</button>
 					</div>
-					<p class="mt-1 text-[0.66rem] text-white/55">Links this account to the central E-WIN platform. Your ID never changes.</p>
+					<p class="mt-1 text-[0.8rem] text-white/55">Links this account to the central E-WIN platform. Your ID never changes.</p>
 				</div>
 				<div class="rounded-2xl border border-white/10 bg-white/[0.06] p-3.5">
-					<p class="text-[0.6rem] font-extrabold uppercase tracking-wider text-white/50">Your referral link</p>
+					<p class="text-[0.8rem] font-extrabold uppercase tracking-wider text-white/50">Your referral link</p>
 					<div class="mt-1.5 flex items-center gap-2">
 						<p class="flex-1 truncate text-[0.78rem] text-white/80">{link.replace('https://', '')}</p>
 						<button class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/10 transition hover:bg-white/20" onclick={() => copy(link, 'link')} aria-label="Copy referral link">
 							{#if copied === 'link'}<Check size={13} />{:else}<Copy size={13} />{/if}
 						</button>
 					</div>
-					<p class="mt-1 text-[0.66rem] text-white/55">Anyone who joins with this link becomes your downline, forever.</p>
+					<p class="mt-1 text-[0.8rem] text-white/55">Anyone who joins with this link becomes your downline, forever.</p>
 				</div>
 			</div>
 
@@ -167,11 +167,11 @@
 							</span>
 							<div class="min-w-0 flex-1">
 								<p class="truncate text-[0.78rem] font-extrabold">{meta.label}</p>
-								<p class="truncate text-[0.68rem] text-slate">{tx.product} · {tx.date}</p>
+								<p class="truncate text-[0.8rem] text-slate">{tx.product} · {tx.date}</p>
 							</div>
 							<div class="text-right">
 								<p class={`text-[0.8rem] font-extrabold ${meta.cls}`}>{meta.sign}{formatNaira(Math.abs(tx.amount))}</p>
-								<p class={`text-[0.6rem] font-bold ${tx.status === 'credited' ? 'text-[#0b6b45] dark:text-[#7ee0a8]' : 'text-[#a27000] dark:text-[#ffd27a]'}`}>
+								<p class={`text-[0.8rem] font-bold ${tx.status === 'credited' ? 'text-[#0b6b45] dark:text-[#7ee0a8]' : 'text-[#a27000] dark:text-[#ffd27a]'}`}>
 									{tx.status === 'credited' ? 'Credited' : tx.status === 'pending' ? 'Payout queued' : 'Paid out'}
 								</p>
 							</div>
@@ -194,13 +194,13 @@
 						<span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#f2f7e8] dark:bg-white/10 text-lg">{d.avatar}</span>
 						<div class="min-w-0 flex-1">
 							<p class="truncate text-[0.78rem] font-extrabold">{d.name}</p>
-							<p class="text-[0.66rem] text-slate">
+							<p class="text-[0.8rem] text-slate">
 								Joined {new Date(d.joinedAt).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' })} · paid {formatNaira(d.paidTotal)}
 							</p>
 						</div>
 						<div class="text-right">
 							<p class="text-[0.8rem] font-extrabold text-[#0b6b45] dark:text-[#7ee0a8]">+{formatNaira(d.earned)}</p>
-							<p class="text-[0.6rem] font-bold text-slate">{d.payments} payment{d.payments === 1 ? '' : 's'}</p>
+							<p class="text-[0.8rem] font-bold text-slate">{d.payments} payment{d.payments === 1 ? '' : 's'}</p>
 						</div>
 					</div>
 				{:else}
@@ -210,7 +210,7 @@
 					</div>
 				{/each}
 			</div>
-			<div class="mt-4 flex items-center gap-2 rounded-xl bg-[#eaf8ff] dark:bg-[#59c8f5]/10 p-2.5 text-[0.68rem] leading-snug text-[#0a6486] dark:text-[#8fdcff]">
+			<div class="mt-4 flex items-center gap-2 rounded-xl bg-[#eaf8ff] dark:bg-[#59c8f5]/10 p-2.5 text-[0.8rem] leading-snug text-[#0a6486] dark:text-[#8fdcff]">
 				<Info size={14} class="shrink-0" />
 				<p>Downlines also using the wider E-WIN platform (e-book studio, courses) count here too — everything they pay earns you {COMMISSION_PERCENT}%.</p>
 			</div>

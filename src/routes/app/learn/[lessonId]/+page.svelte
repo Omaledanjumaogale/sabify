@@ -120,7 +120,7 @@
 	<EmptyState title="Lesson not found" body="This lesson may have moved. Browse your subjects to pick up where you left off." cta="Browse subjects" href="/app/subjects" emoji="📘" />
 {:else}
 	<div class="space-y-4">
-		<div class="flex flex-wrap items-center gap-1.5 text-[0.68rem] font-bold text-slate">
+		<div class="flex flex-wrap items-center gap-1.5 text-[0.8rem] font-bold text-slate">
 			<a href="/app/subjects" class="hover:text-forest">Subjects</a>
 			<span>/</span>
 			<a href={`/app/subjects/${course?.subjectId}`} class="hover:text-forest">{course?.title}</a>
@@ -131,9 +131,9 @@
 		<div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
 			<div>
 				<div class="flex flex-wrap items-center gap-1.5">
-					<span class="pill text-[0.58rem]">{course?.emoji} {course?.title}</span>
-					<span class="pill pill-sky text-[0.58rem]"><Clock size={11} /> {lesson.minutes} min</span>
-					<span class="pill pill-gold text-[0.58rem]"><Zap size={11} /> +{lesson.xp} XP</span>
+					<span class="pill text-[0.75rem]">{course?.emoji} {course?.title}</span>
+					<span class="pill pill-sky text-[0.75rem]"><Clock size={11} /> {lesson.minutes} min</span>
+					<span class="pill pill-gold text-[0.75rem]"><Zap size={11} /> +{lesson.xp} XP</span>
 				</div>
 				<h1 class="mt-2 display text-2xl font-semibold sm:text-3xl">{lesson.title}</h1>
 				<p class="mt-1 text-sm text-slate">{lesson.objective}</p>
@@ -144,13 +144,13 @@
 		<div class="card overflow-hidden">
 			<div class="flex items-center gap-3 border-b border-[#eee9dc] px-4 py-2.5">
 				<div class="flex-1">
-					<div class="flex items-center justify-between text-[0.62rem] font-extrabold text-slate">
+					<div class="flex items-center justify-between text-[0.8rem] font-extrabold text-slate">
 						<span>{phase === 'learn' ? `Lesson ${cardIndex + 1} of ${lesson.cards.length}` : phase === 'quiz' ? 'Practice time' : 'Lesson complete'}</span>
 						<span>{progressPct}%</span>
 					</div>
 					<div class="progress-track mt-1.5 h-1.5"><div class="progress-fill" style={`width:${progressPct}%`}></div></div>
 				</div>
-				<span class="hidden pill text-[0.56rem] sm:inline-flex">{lesson.level}</span>
+				<span class="hidden pill text-[0.75rem] sm:inline-flex">{lesson.level}</span>
 			</div>
 
 			{#if phase === 'learn' && card}
@@ -159,7 +159,7 @@
 				<div class="p-5 sm:p-7">
 					<div class="flex items-center gap-2">
 						<span class={`grid h-9 w-9 place-items-center rounded-xl ${meta.tone}`}><Icon size={17} /></span>
-						<p class="text-[0.64rem] font-extrabold uppercase tracking-[0.12em] text-slate">{meta.label}</p>
+						<p class="text-[0.8rem] font-extrabold uppercase tracking-[0.12em] text-slate">{meta.label}</p>
 					</div>
 					{#if card.title}<h2 class="mt-4 display text-2xl font-semibold leading-tight">{card.title}</h2>{/if}
 					<div class="mt-3 text-[0.95rem] leading-relaxed text-[#2f4a3d]">
@@ -181,7 +181,7 @@
 						<textarea class="input mt-4 min-h-28" placeholder="Write your thoughts here…" bind:value={note}></textarea>
 						<div class="mt-2 flex items-center gap-2">
 							<button class="btn btn-ghost btn-sm" onclick={saveNote}><PenLine size={14} /> Save note</button>
-							{#if noteSaved}<span class="text-[0.68rem] font-bold text-[#0b6b45]">Saved ✓</span>{/if}
+							{#if noteSaved}<span class="text-[0.8rem] font-bold text-[#0b6b45]">Saved ✓</span>{/if}
 						</div>
 					{/if}
 
@@ -199,7 +199,7 @@
 						<Mascot size={52} expression="think" />
 						<div>
 							<p class="text-sm font-extrabold">You’ve got this, {lesson.level === 'Champion' ? 'champion' : 'explorer'}.</p>
-							<p class="text-[0.68rem] text-slate">Answer {lesson.questions.length} questions. Every answer updates your mastery map.</p>
+							<p class="text-[0.8rem] text-slate">Answer {lesson.questions.length} questions. Every answer updates your mastery map.</p>
 						</div>
 					</div>
 					<QuizRunner questions={lesson.questions} onfinish={finish} />
@@ -217,9 +217,9 @@
 							<ProgressRing value={resultPct} size={104} stroke={10} color={resultPct >= 80 ? '#10b981' : '#ffc53d'} sublabel="score" />
 							<div class="text-left">
 								<p class="display text-2xl font-semibold text-[#0b6b45]">+{lesson.xp} XP</p>
-								<p class="text-[0.68rem] font-bold text-slate">+25 coins · mastery updated</p>
+								<p class="text-[0.8rem] font-bold text-slate">+25 coins · mastery updated</p>
 								<div class="mt-2 flex flex-wrap gap-1">
-									{#each skills as s}<span class="pill text-[0.56rem]">{s}</span>{/each}
+									{#each skills as s}<span class="pill text-[0.75rem]">{s}</span>{/each}
 								</div>
 							</div>
 						</div>
@@ -244,12 +244,12 @@
 				<div class="mt-2.5 space-y-1.5">
 					{#each lesson.cards as c, i}
 						<div class={`flex items-center gap-2 rounded-xl px-2 py-1.5 text-[0.72rem] font-bold ${phase === 'learn' && cardIndex === i ? 'bg-[#f2fbdf] text-[#256b16]' : 'text-slate'}`}>
-							<span class={`grid h-5 w-5 place-items-center rounded-full text-[0.56rem] ${phase === 'learn' && cardIndex === i ? 'bg-[#256b16] text-white' : 'bg-[#f1eee3]'}`}>{i + 1}</span>
+							<span class={`grid h-5 w-5 place-items-center rounded-full text-[0.75rem] ${phase === 'learn' && cardIndex === i ? 'bg-[#256b16] text-white' : 'bg-[#f1eee3]'}`}>{i + 1}</span>
 							<span class="truncate">{c.title ?? c.kind}</span>
 						</div>
 					{/each}
 					<div class={`flex items-center gap-2 rounded-xl px-2 py-1.5 text-[0.72rem] font-bold ${phase === 'quiz' ? 'bg-[#fff4d2] text-[#7a4f00]' : 'text-slate'}`}>
-						<span class={`grid h-5 w-5 place-items-center rounded-full text-[0.56rem] ${phase === 'quiz' ? 'bg-[#7a4f00] text-white' : 'bg-[#f1eee3]'}`}>✓</span>
+						<span class={`grid h-5 w-5 place-items-center rounded-full text-[0.75rem] ${phase === 'quiz' ? 'bg-[#7a4f00] text-white' : 'bg-[#f1eee3]'}`}>✓</span>
 						Practice quiz · {lesson.questions.length} questions
 					</div>
 				</div>
@@ -260,7 +260,7 @@
 					<h3 class="display text-base font-semibold">Ask Sabi for a hint</h3>
 					<Sparkles size={16} class="text-[#7a4f00]" />
 				</div>
-				<p class="mt-1 text-[0.68rem] text-slate">Stuck? Sabi gives a nudge, not the answer.</p>
+				<p class="mt-1 text-[0.8rem] text-slate">Stuck? Sabi gives a nudge, not the answer.</p>
 				{#if hintOpen}
 					<div class="mt-3 rounded-2xl bg-[#f7f5ec] p-3 text-xs leading-relaxed text-[#3f564b]">
 						{#if lesson.questions[0]?.hint}
@@ -268,12 +268,12 @@
 						{:else}
 							Read the question twice. Underline the key numbers or words, then ask: “What is this question really asking me to find?”
 						{/if}
-						<p class="mt-2 text-[0.62rem] font-bold text-slate">Sabi · age-appropriate hint</p>
+						<p class="mt-2 text-[0.8rem] font-bold text-slate">Sabi · age-appropriate hint</p>
 					</div>
 				{:else}
 					<button class="btn btn-ghost btn-sm mt-3" onclick={() => (hintOpen = true)}><Lightbulb size={14} /> Show me a hint</button>
 				{/if}
-				<a href="/app/tutor" class="mt-3 inline-flex items-center gap-1 text-[0.66rem] font-extrabold text-forest">Open full study buddy <ArrowRight size={12} /></a>
+				<a href="/app/tutor" class="mt-3 inline-flex items-center gap-1 text-[0.8rem] font-extrabold text-forest">Open full study buddy <ArrowRight size={12} /></a>
 			</div>
 		</div>
 	</div>

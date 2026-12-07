@@ -77,7 +77,7 @@ export async function hydrateBackendProgress() {
 				earnedBadges: remote.badgeCodes.length ? remote.badgeCodes : local.earnedBadges,
 				lastActive: new Date().toISOString()
 			});
-		} else if (!state.isDemo) {
+		} else {
 			resetToEmptyLearner();
 		}
 	}

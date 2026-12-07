@@ -56,7 +56,7 @@
 	<!-- Greeting -->
 	<div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
 		<div>
-			<p class="text-[0.66rem] font-extrabold uppercase tracking-[0.14em] text-slate">{dateLabel}</p>
+			<p class="text-[0.8rem] font-extrabold uppercase tracking-[0.14em] text-slate">{dateLabel}</p>
 			<h1 class="mt-1 display text-2xl font-semibold sm:text-3xl">{greeting}, {user?.firstName} 👋</h1>
 			<p class="mt-1 text-sm text-slate">You’re <span class="font-extrabold text-forest">{$xpToNextLevel} XP</span> from level {$level + 1}. One lesson will do it.</p>
 		</div>
@@ -74,8 +74,8 @@
 			<div class="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
 				<div class="max-w-lg">
 					<div class="flex flex-wrap items-center gap-2">
-						<span class="pill pill-dark text-[0.58rem]">Continue where you left off</span>
-						<span class="pill pill-dark text-[0.58rem]">{currentCourse.emoji} {currentCourse.title}</span>
+						<span class="pill pill-dark text-[0.75rem]">Continue where you left off</span>
+						<span class="pill pill-dark text-[0.75rem]">{currentCourse.emoji} {currentCourse.title}</span>
 					</div>
 					<h2 class="mt-3 display text-2xl font-semibold leading-tight sm:text-3xl">{currentLesson.title}</h2>
 					<p class="mt-1.5 text-sm leading-relaxed text-white/60">{currentLesson.objective}</p>
@@ -91,7 +91,7 @@
 				</div>
 				<div class="flex shrink-0 items-center gap-3 sm:flex-col sm:gap-1">
 					<ProgressRing value={courseProgress} size={108} stroke={10} color="#c9f26b" track="rgba(255,255,255,0.14)" sublabel="course" />
-					<p class="text-[0.62rem] font-bold text-white/45">{courseProgress}% complete</p>
+					<p class="text-[0.8rem] font-bold text-white/45">{courseProgress}% complete</p>
 				</div>
 			</div>
 		</div>
@@ -112,21 +112,21 @@
 					<div class="flex items-start justify-between">
 						<div>
 							<h3 class="display text-base font-semibold">Learning momentum</h3>
-							<p class="text-[0.68rem] text-slate">XP earned over the last 7 days</p>
+							<p class="text-[0.8rem] text-slate">XP earned over the last 7 days</p>
 						</div>
-						<span class="pill text-[0.6rem]">+18% this week</span>
+						<span class="pill text-[0.8rem]">+18% this week</span>
 					</div>
 					<div class="mt-4"><BarChart data={weeklyXp} height={150} color="#10b981" accent="#c9f26b" showValues /></div>
 					<div class="mt-3 grid grid-cols-3 gap-2 border-t border-[#eee9dc] pt-3">
 						{#each [{ l: 'Minutes', v: `${$progress.minutesLearned}` }, { l: 'Games', v: `${$progress.gamesPlayed}` }, { l: 'Quizzes', v: `${$progress.quizzesPlayed}` }] as m}
-							<div><p class="display text-base font-semibold">{m.v}</p><p class="text-[0.58rem] font-bold uppercase tracking-wider text-slate">{m.l}</p></div>
+							<div><p class="display text-base font-semibold">{m.v}</p><p class="text-[0.75rem] font-bold uppercase tracking-wider text-slate">{m.l}</p></div>
 						{/each}
 					</div>
 				</div>
 				<div class="card p-4 sm:p-5">
 					<div class="flex items-center justify-between">
 						<h3 class="display text-base font-semibold">Skill mastery</h3>
-						<a href="/app/profile" class="text-[0.64rem] font-extrabold text-forest">View all</a>
+						<a href="/app/profile" class="text-[0.8rem] font-extrabold text-forest">View all</a>
 					</div>
 					<div class="mt-3 space-y-2.5">
 						{#each [{ label: 'Science', value: 91 }, { label: 'Maths', value: 88 }, { label: 'English', value: 84 }, { label: 'Coding', value: 76 }, { label: 'Money', value: 68 }] as item}
@@ -134,8 +134,8 @@
 						{/each}
 					</div>
 					<div class="mt-3 rounded-xl bg-[#fff8e8] p-2.5">
-						<p class="text-[0.66rem] font-bold text-[#7a4f00]">💡 Focus suggestion</p>
-						<p class="mt-0.5 text-[0.66rem] leading-snug text-[#7a4f00]/75">Fractions is your lowest skill. Try the 10-minute Fraction Friends lesson.</p>
+						<p class="text-[0.8rem] font-bold text-[#7a4f00]">💡 Focus suggestion</p>
+						<p class="mt-0.5 text-[0.8rem] leading-snug text-[#7a4f00]/75">Fractions is your lowest skill. Try the 10-minute Fraction Friends lesson.</p>
 					</div>
 				</div>
 			</div>
@@ -149,9 +149,9 @@
 							<span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f4f8ec] text-lg">{item.course.emoji}</span>
 							<div class="min-w-0 flex-1">
 								<p class="truncate text-[0.8rem] font-extrabold">{item.lesson.title}</p>
-								<p class="truncate text-[0.64rem] text-slate">{item.course.title} · {item.lesson.minutes} min</p>
+								<p class="truncate text-[0.8rem] text-slate">{item.course.title} · {item.lesson.minutes} min</p>
 							</div>
-							<span class="pill text-[0.56rem]">+{item.lesson.xp} XP</span>
+							<span class="pill text-[0.75rem]">+{item.lesson.xp} XP</span>
 						</a>
 					{/each}
 				</div>
@@ -162,16 +162,16 @@
 				<div class="flex items-center justify-between">
 					<div>
 						<h3 class="display text-base font-semibold">Quick play</h3>
-						<p class="text-[0.68rem] text-slate">Ten minutes. One skill stronger.</p>
+						<p class="text-[0.8rem] text-slate">Ten minutes. One skill stronger.</p>
 					</div>
-					<a href="/app/games" class="text-[0.64rem] font-extrabold text-forest">All games</a>
+					<a href="/app/games" class="text-[0.8rem] font-extrabold text-forest">All games</a>
 				</div>
 				<div class="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
 					{#each games.slice(0, 4) as g}
 						<a href={`/app/games/${g.slug}`} class="group rounded-2xl border border-[#eee9dc] p-3 transition hover:border-[#cfdcc0]">
 							<span class="text-2xl">{g.emoji}</span>
 							<p class="mt-2 text-[0.74rem] font-extrabold leading-tight">{g.name}</p>
-							<p class="text-[0.6rem] text-slate">{g.skill}</p>
+							<p class="text-[0.8rem] text-slate">{g.skill}</p>
 						</a>
 					{/each}
 				</div>
@@ -184,9 +184,9 @@
 				<div class="flex items-center justify-between">
 					<div>
 						<h3 class="display text-base font-semibold">Today’s quests</h3>
-						<p class="text-[0.68rem] text-slate">{dailyQuests.filter((q) => q.progress >= q.target).length}/{dailyQuests.length} complete</p>
+						<p class="text-[0.8rem] text-slate">{dailyQuests.filter((q) => q.progress >= q.target).length}/{dailyQuests.length} complete</p>
 					</div>
-					<a href="/app/quests" class="text-[0.64rem] font-extrabold text-forest">All quests</a>
+					<a href="/app/quests" class="text-[0.8rem] font-extrabold text-forest">All quests</a>
 				</div>
 				<div class="mt-1 divide-y divide-[#f0ece0]">
 					{#each dailyQuests as quest}
@@ -199,18 +199,21 @@
 			<div class="card p-4 sm:p-5">
 				<div class="flex items-center justify-between">
 					<h3 class="display text-base font-semibold">Class leaderboard</h3>
-					<a href="/app/leaderboard" class="text-[0.64rem] font-extrabold text-forest">View all</a>
+					<a href="/app/leaderboard" class="text-[0.8rem] font-extrabold text-forest">View all</a>
 				</div>
 				<div class="mt-2 space-y-1">
+					{#if leaderboard.length === 0}
+						<p class="rounded-xl bg-[#faf8f0] px-3 py-3 text-sm leading-relaxed text-slate">Your class leaderboard appears here once a teacher connects your class. <a href="/app/profile" class="font-extrabold text-forest">Add a class code</a>.</p>
+					{/if}
 					{#each leaderboard.slice(0, 5) as row, i}
 						<div class={`flex items-center gap-2.5 rounded-xl px-2 py-2 ${row.isMe ? 'bg-[#f2fbdf]' : ''}`}>
-							<span class={`w-5 text-center text-[0.66rem] font-extrabold ${i === 0 ? 'text-[#a27000]' : 'text-slate'}`}>{i === 0 ? '🥇' : i + 1}</span>
+							<span class={`w-5 text-center text-[0.8rem] font-extrabold ${i === 0 ? 'text-[#a27000]' : 'text-slate'}`}>{i === 0 ? '🥇' : i + 1}</span>
 							<Avatar emoji={row.avatar} size={28} ring={false} />
 							<div class="min-w-0 flex-1">
 								<p class="truncate text-[0.74rem] font-extrabold">{row.name}{row.isMe ? ' · you' : ''}</p>
-								<p class="text-[0.58rem] text-slate">{row.grade}</p>
+								<p class="text-[0.75rem] text-slate">{row.grade}</p>
 							</div>
-							<span class="text-[0.66rem] font-extrabold">{row.xp.toLocaleString()}</span>
+							<span class="text-[0.8rem] font-extrabold">{row.xp.toLocaleString()}</span>
 						</div>
 					{/each}
 				</div>
@@ -221,20 +224,20 @@
 				<div class="card p-4">
 					<div class="flex items-center justify-between">
 						<h3 class="display text-sm font-semibold">Next badge</h3>
-						<a href="/app/achievements" class="text-[0.62rem] font-extrabold text-forest">All</a>
+						<a href="/app/achievements" class="text-[0.8rem] font-extrabold text-forest">All</a>
 					</div>
 					<div class="mt-2"><BadgeTile badge={nextBadge} size="sm" /></div>
 				</div>
 				<div class="card p-4">
 					<div class="flex items-center justify-between">
-						<h3 class="display text-sm font-semibold">Due soon</h3>
-						<span class="pill pill-coral text-[0.56rem]">1 active</span>
+						<h3 class="display text-sm font-semibold">Pick up here</h3>
+						<span class="pill text-[0.7rem]">{currentCourse.title}</span>
 					</div>
 					<div class="mt-2 rounded-xl bg-[#faf8f0] p-3">
-						<p class="text-[0.6rem] font-extrabold uppercase tracking-wider text-slate">{assignments[0].subject}</p>
-						<p class="mt-0.5 text-[0.8rem] font-extrabold leading-tight">{assignments[0].title}</p>
-						<p class="mt-1 flex items-center gap-1 text-[0.64rem] text-slate"><Clock size={11} /> {assignments[0].due}</p>
-						<a href="/app/subjects/mathematics" class="mt-2 inline-flex items-center gap-1 text-[0.66rem] font-extrabold text-forest">Start now <ChevronRight size={12} /></a>
+						<p class="text-[0.7rem] font-extrabold uppercase tracking-wider text-slate">{currentModule?.title ?? 'Lesson'}</p>
+						<p class="mt-0.5 text-sm font-extrabold leading-tight">{currentLesson.title}</p>
+						<p class="mt-1 flex items-center gap-1 text-[0.72rem] text-slate"><Clock size={12} /> {currentLesson.minutes} min</p>
+						<a href={`/app/subjects/${currentCourse.subjectId}`} class="mt-2 inline-flex items-center gap-1 text-[0.74rem] font-extrabold text-forest">Continue <ChevronRight size={13} /></a>
 					</div>
 				</div>
 			</div>
@@ -246,7 +249,7 @@
 		<div class="flex items-center justify-between">
 			<div>
 				<h3 class="display text-base font-semibold">Your subjects</h3>
-				<p class="text-[0.68rem] text-slate">Eight worlds to explore, one step at a time.</p>
+				<p class="text-[0.8rem] text-slate">Eight worlds to explore, one step at a time.</p>
 			</div>
 			<a href="/app/subjects" class="btn btn-ghost btn-sm">Browse all <ArrowRight size={14} /></a>
 		</div>

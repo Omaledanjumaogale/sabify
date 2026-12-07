@@ -42,78 +42,25 @@ export interface ProgressState {
 const KEY = 'sabify.progress.v1';
 
 const initial: ProgressState = {
-	xp: 4120,
-	streak: 12,
-	bestStreak: 18,
-	coins: 840,
-	completedLessons: [
-		'math-place-value',
-		'math-addition',
-		'eng-phonics',
-		'sci-living',
-		'money-needs'
-	],
-	lessonScores: {
-		'math-place-value': 100,
-		'math-addition': 90,
-		'eng-phonics': 85,
-		'sci-living': 95,
-		'money-needs': 90
-	},
-	gameBests: {
-		'number-nebula': 780,
-		'word-forge': 620,
-		'memory-match': 540,
-		'quiz-arena': 860,
-		'logic-lab': 410
-	},
-	gamesPlayed: 34,
-	quizzesPlayed: 21,
-	questionsAnswered: 386,
-	correctAnswers: 338,
-	minutesLearned: 462,
-	earnedBadges: [
-		'first-step',
-		'streak-7',
-		'xp-1000',
-		'quiz-ace',
-		'science-spark',
-		'arena-crown'
-	],
-	skillMastery: {
-		'Place value': 92,
-		Addition: 86,
-		Fractions: 68,
-		Phonics: 94,
-		'Context clues': 82,
-		Comprehension: 78,
-		'Living things': 90,
-		Plants: 84,
-		Forces: 72,
-		Algorithms: 80,
-		Loops: 74,
-		'Needs & wants': 88,
-		Saving: 76,
-		Budgeting: 64,
-		'Online safety': 86
-	},
-	quizHistory: [
-		{ id: 'qh1', title: 'Daily quiz — 21 Nov', score: 5, total: 6, xp: 80, at: '2026-11-21' },
-		{ id: 'qh2', title: 'Fractions checkpoint', score: 4, total: 5, xp: 60, at: '2026-11-20' },
-		{ id: 'qh3', title: 'Science sprint', score: 6, total: 6, xp: 100, at: '2026-11-19' }
-	],
-	dailyXp: 65,
+	xp: 0,
+	streak: 0,
+	bestStreak: 0,
+	coins: 0,
+	completedLessons: [],
+	lessonScores: {},
+	gameBests: {},
+	gamesPlayed: 0,
+	quizzesPlayed: 0,
+	questionsAnswered: 0,
+	correctAnswers: 0,
+	minutesLearned: 0,
+	earnedBadges: [],
+	skillMastery: {},
+	quizHistory: [],
+	dailyXp: 0,
 	lastActive: new Date().toISOString(),
-	questProgress: {
-		q1: 1,
-		q2: 0,
-		q3: 0,
-		q4: 65,
-		q5: 3,
-		q6: 6,
-		q7: 2
-	},
-	freezes: 2
+	questProgress: {},
+	freezes: 0
 };
 
 function load(): ProgressState {

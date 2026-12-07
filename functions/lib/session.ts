@@ -6,6 +6,8 @@ export interface SessionPayload {
 	provider: string;
 	iat: number;
 	exp: number;
+	/** Server-side session id; present for revocable account sessions. */
+	sid?: string;
 }
 
 const encoder = new TextEncoder();
@@ -79,6 +81,17 @@ export function json(data: unknown, status = 200, headers: Record<string, string
 		status,
 		headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers }
 	});
+}
+
+/** Reject cross-site form posts; browsers send Origin on fetch POSTs. */
+export function sameOrigin(request: Request): boolean {
+	const origin = request.headers.get('Origin');
+	if (!origin) return true;
+	try {
+		return origin === new URL(request.url).origin;
+	} catch {
+		return false;
+	}
 }
 
 export function normalizeEmail(email: string): string {

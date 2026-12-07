@@ -81,7 +81,7 @@
 		<div class="space-y-4">
 			<div class="card p-4 sm:p-5">
 				<div class="flex items-center gap-2"><Volume2 size={17} class="text-forest" /><h2 class="display text-base font-semibold">Sound & experience</h2></div>
-				<p class="mt-1 text-[0.68rem] text-slate">Control audio feedback, hovers and motion.</p>
+				<p class="mt-1 text-[0.8rem] text-slate">Control audio feedback, hovers and motion.</p>
 				<div class="mt-3 divide-y divide-[#f0ece0]">
 					{#each [
 						{ label: 'Sound effects', desc: 'Correct-answer chimes and game feedback.', checked: sound, set: (v: boolean) => (sound = v) },
@@ -90,7 +90,7 @@
 						{ label: 'Reduce motion', desc: 'Fewer animations and floating elements.', checked: reduceMotion, set: (v: boolean) => (reduceMotion = v) }
 					] as row}
 						<div class="flex items-center gap-3 py-3">
-							<div class="flex-1"><p class="text-[0.8rem] font-extrabold">{row.label}</p><p class="text-[0.64rem] text-slate">{row.desc}</p></div>
+							<div class="flex-1"><p class="text-[0.8rem] font-extrabold">{row.label}</p><p class="text-[0.8rem] text-slate">{row.desc}</p></div>
 							<button role="switch" aria-label={row.label} aria-checked={row.checked} class={`relative h-6 w-11 shrink-0 rounded-full transition ${row.checked ? 'bg-forest' : 'bg-[#ddd8c8]'}`} onclick={() => row.set(!row.checked)}>
 								<span class={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition ${row.checked ? 'left-[22px]' : 'left-0.5'}`}></span>
 							</button>
@@ -134,7 +134,7 @@
 						</select>
 					</div>
 				</div>
-				<div class="mt-3 rounded-xl bg-[#f7f5ec] p-3 text-[0.66rem] text-slate">Changing curriculum keeps your progress. Sabify re-maps skills to the new framework and shows any gaps.</div>
+				<div class="mt-3 rounded-xl bg-[#f7f5ec] p-3 text-[0.8rem] text-slate">Changing curriculum keeps your progress. Sabify re-maps skills to the new framework and shows any gaps.</div>
 			</div>
 
 			<div class="card p-4 sm:p-5">
@@ -146,7 +146,7 @@
 						{ label: 'Product updates', desc: 'New games, features and curriculum packs.', checked: productNews, set: (v: boolean) => (productNews = v) }
 					] as row}
 						<div class="flex items-center gap-3 py-3">
-							<div class="flex-1"><p class="text-[0.8rem] font-extrabold">{row.label}</p><p class="text-[0.64rem] text-slate">{row.desc}</p></div>
+							<div class="flex-1"><p class="text-[0.8rem] font-extrabold">{row.label}</p><p class="text-[0.8rem] text-slate">{row.desc}</p></div>
 							<button role="switch" aria-label={row.label} aria-checked={row.checked} class={`relative h-6 w-11 shrink-0 rounded-full transition ${row.checked ? 'bg-forest' : 'bg-[#ddd8c8]'}`} onclick={() => row.set(!row.checked)}>
 								<span class={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition ${row.checked ? 'left-[22px]' : 'left-0.5'}`}></span>
 							</button>
@@ -163,7 +163,7 @@
 						{ label: 'Save AI conversation history', desc: 'Keep Sabi chats so you can revisit explanations.', checked: aiHistory, set: (v: boolean) => (aiHistory = v) }
 					] as row}
 						<div class="flex items-center gap-3 py-3">
-							<div class="flex-1"><p class="text-[0.8rem] font-extrabold">{row.label}</p><p class="text-[0.64rem] text-slate">{row.desc}</p></div>
+							<div class="flex-1"><p class="text-[0.8rem] font-extrabold">{row.label}</p><p class="text-[0.8rem] text-slate">{row.desc}</p></div>
 							<button role="switch" aria-label={row.label} aria-checked={row.checked} class={`relative h-6 w-11 shrink-0 rounded-full transition ${row.checked ? 'bg-forest' : 'bg-[#ddd8c8]'}`} onclick={() => row.set(!row.checked)}>
 								<span class={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition ${row.checked ? 'left-[22px]' : 'left-0.5'}`}></span>
 							</button>
@@ -192,9 +192,9 @@
 			<div class="card p-4 sm:p-5">
 				<div class="flex items-center gap-2"><GraduationCap size={16} class="text-forest" /><p class="text-sm font-extrabold">My teacher</p></div>
 				{#if $wallet.myTeacher}
-					<p class="mt-1.5 text-[0.68rem] text-slate">You are assigned to <strong class="text-fg">{$wallet.myTeacher.name}</strong> <span class="text-[0.6rem]">({$wallet.myTeacher.code})</span> — they earn 25% of your subscription as their teaching commission.</p>
+					<p class="mt-1.5 text-[0.8rem] text-slate">You are assigned to <strong class="text-fg">{$wallet.myTeacher.name}</strong> <span class="text-[0.8rem]">({$wallet.myTeacher.code})</span> — they earn 25% of your subscription as their teaching commission.</p>
 				{:else}
-					<p class="mt-1.5 text-[0.68rem] leading-relaxed text-slate">Enter the class code your teacher shared with you (looks like TEACH-XXXX-XX). Your teacher then earns 25% of your subscription fee as their commission.</p>
+					<p class="mt-1.5 text-[0.8rem] leading-relaxed text-slate">Enter the class code your teacher shared with you (looks like TEACH-XXXX-XX). Your teacher then earns 25% of your subscription fee as their commission.</p>
 					<div class="mt-2 flex gap-2">
 						<input class="input flex-1" placeholder="TEACH-XXXX-XX" bind:value={teacherCodeInput} aria-label="Teacher class code" />
 						<button class="btn btn-primary btn-sm shrink-0" onclick={linkTeacher}>Link teacher</button>
@@ -204,21 +204,21 @@
 
 			<div class="card p-4 sm:p-5">
 				<div class="flex items-center gap-2"><Sparkles size={16} class="text-[#7a4f00]" /><p class="text-sm font-extrabold">Saved automatically</p></div>
-				<p class="mt-1 text-[0.68rem] leading-relaxed text-slate">Your preferences are stored on this device. In the full app they sync securely to your Convex account.</p>
+				<p class="mt-1 text-[0.8rem] leading-relaxed text-slate">Your preferences are stored on this device. In the full app they sync securely to your Convex account.</p>
 				<button class="btn btn-primary mt-3 w-full" onclick={save}>{#if saved}<Check size={15} /> Saved{:else}<Zap size={15} /> Save settings{/if}</button>
 			</div>
 
 			<div class="card border-[#f0d5ce] p-4 sm:p-5">
 				<div class="flex items-center gap-2"><Trash2 size={16} class="text-[#b42318]" /><p class="text-sm font-extrabold text-[#b42318]">Danger zone</p></div>
-				<p class="mt-1 text-[0.66rem] leading-relaxed text-slate">Reset progress and clear local data. Your account remains active.</p>
+				<p class="mt-1 text-[0.8rem] leading-relaxed text-slate">Reset progress and clear local data. Your account remains active.</p>
 				<button class="btn btn-danger btn-sm mt-3 w-full" onclick={wipe}>Reset progress</button>
 				<button class="btn btn-ghost btn-sm mt-2 w-full" onclick={signOut}><LogOut size={14} /> Sign out</button>
 			</div>
 
 			<div class="rounded-[1.5rem] bg-[#f4f1e4] p-4 text-center">
-				<p class="text-[0.6rem] font-bold uppercase tracking-wider text-slate">Sabify for Web</p>
+				<p class="text-[0.8rem] font-bold uppercase tracking-wider text-slate">Sabify for Web</p>
 				<p class="mt-1 text-xs font-extrabold">Version 1.0.0 · Build 2026.11</p>
-				<p class="mt-1 text-[0.62rem] text-slate">Made with care in Nigeria 🇳🇬</p>
+				<p class="mt-1 text-[0.8rem] text-slate">Made with care in Nigeria 🇳🇬</p>
 			</div>
 		</div>
 	</div>

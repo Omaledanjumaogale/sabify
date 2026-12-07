@@ -112,9 +112,9 @@
 					<h1 class="mt-2 display text-2xl font-semibold">Forge eight words</h1>
 					<p class="mx-auto mt-1 max-w-md text-xs leading-relaxed text-[#5c3a1a]">Unscramble letters, use the clue and beat the 30-second timer. The faster you forge, the more points you earn.</p>
 					<div class="mt-4 flex flex-wrap justify-center gap-2">
-						<span class="chip bg-white/70 text-[0.66rem]">📚 Vocabulary</span>
-						<span class="chip bg-white/70 text-[0.66rem]">⏱️ 30s per word</span>
-						<span class="chip bg-white/70 text-[0.66rem]">⚡ +15 XP each</span>
+						<span class="chip bg-white/70 text-[0.8rem]">📚 Vocabulary</span>
+						<span class="chip bg-white/70 text-[0.8rem]">⏱️ 30s per word</span>
+						<span class="chip bg-white/70 text-[0.8rem]">⚡ +15 XP each</span>
 					</div>
 					<button class="btn btn-primary mt-5 w-full sm:w-auto" onclick={start}>Start forging</button>
 				</div>
@@ -136,7 +136,7 @@
 			{:else if current}
 				<div class="rounded-[1.75rem] border border-white/50 bg-white/85 p-4 backdrop-blur sm:p-6">
 					<div class="flex items-center justify-between">
-						<span class="pill bg-white/80 text-[0.6rem]">Word {idx + 1} / {words.length}</span>
+						<span class="pill bg-white/80 text-[0.8rem]">Word {idx + 1} / {words.length}</span>
 						<div class={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-extrabold ${timeLeft <= 8 ? 'bg-[#fff0ee] text-[#b42318]' : 'bg-white/80 text-[#5c3a1a]'}`}>
 							<Timer size={13} /> {timeLeft}s
 						</div>
@@ -146,7 +146,7 @@
 							<span class="grid h-10 w-9 place-items-center rounded-xl border border-[#e8d3b8] bg-white text-lg font-extrabold shadow-sm sm:h-12 sm:w-11" style={`transform:rotate(${(i % 3) - 1}deg)`}>{letter}</span>
 						{/each}
 					</div>
-					<p class="mt-4 text-center text-[0.62rem] font-extrabold uppercase tracking-[0.14em] text-[#8a5a28]">Clue</p>
+					<p class="mt-4 text-center text-[0.8rem] font-extrabold uppercase tracking-[0.14em] text-[#8a5a28]">Clue</p>
 					<p class="mt-0.5 text-center text-sm font-bold text-[#3d2a14]">{current.clue}</p>
 
 					<form class="mt-4 flex flex-col gap-2 sm:flex-row" onsubmit={(e) => { e.preventDefault(); submit(); }}>
@@ -175,14 +175,14 @@
 							</button>
 							<button class="btn btn-ghost btn-sm" onclick={skip}><Shuffle size={13} /> Skip</button>
 						</div>
-						<span class="flex items-center gap-1 text-[0.62rem] font-bold text-[#8a5a28]"><Zap size={11} /> {score} points</span>
+						<span class="flex items-center gap-1 text-[0.8rem] font-bold text-[#8a5a28]"><Zap size={11} /> {score} points</span>
 					</div>
 				</div>
 			{/if}
 		</div>
 	</div>
 
-	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.64rem] font-bold text-slate">
+	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.8rem] font-bold text-slate">
 		<span class="flex items-center gap-1"><Lightbulb size={12} /> Hints cost 25 points but keep the learning moving.</span>
 		<span class="flex items-center gap-1"><RotateCcw size={12} /> Every word appears in your vocabulary review.</span>
 	</div>

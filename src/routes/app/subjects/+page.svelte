@@ -62,18 +62,18 @@
 					Eight subjects, {courses.length} courses and hundreds of small wins. Every lesson is mapped to a real skill and adapted to how you learn.
 				</p>
 				<div class="mt-4 flex flex-wrap gap-2">
-					<span class="pill pill-dark text-[0.62rem]"><BookOpen size={12} /> {courses.reduce((s, c) => s + c.modules.reduce((n, m) => n + m.lessons.length, 0), 0)} lessons</span>
-					<span class="pill pill-dark text-[0.62rem]"><Sparkles size={12} /> 6 curriculum frameworks</span>
-					<span class="pill pill-dark text-[0.62rem]">🎮 Game-linked practice</span>
+					<span class="pill pill-dark text-[0.8rem]"><BookOpen size={12} /> {courses.reduce((s, c) => s + c.modules.reduce((n, m) => n + m.lessons.length, 0), 0)} lessons</span>
+					<span class="pill pill-dark text-[0.8rem]"><Sparkles size={12} /> 6 curriculum frameworks</span>
+					<span class="pill pill-dark text-[0.8rem]">🎮 Game-linked practice</span>
 				</div>
 			</div>
 			<div class="rounded-2xl border border-white/10 bg-white/[0.07] p-4 backdrop-blur">
-				<p class="text-[0.6rem] font-extrabold uppercase tracking-wider text-white/40">Your progress</p>
+				<p class="text-[0.8rem] font-extrabold uppercase tracking-wider text-white/40">Your progress</p>
 				<div class="mt-2 flex items-end gap-2">
 					<span class="display text-4xl font-semibold text-lime">{$progress.completedLessons.length}</span>
 					<span class="pb-1 text-xs font-bold text-white/50">lessons completed</span>
 				</div>
-				<p class="mt-1 text-[0.66rem] text-white/45">Keep going — the next badge is closer than you think.</p>
+				<p class="mt-1 text-[0.8rem] text-white/45">Keep going — the next badge is closer than you think.</p>
 			</div>
 		</div>
 	</div>
@@ -82,7 +82,7 @@
 		<div class="flex items-center gap-2 rounded-2xl border border-[#e5e0d1] bg-white px-4 py-3">
 			<Search size={16} class="text-slate" />
 			<p class="text-sm font-bold">Results for “{q}”</p>
-			<span class="pill text-[0.58rem]">{filteredSubjects.length} subjects · {filteredCourses.length} courses</span>
+			<span class="pill text-[0.75rem]">{filteredSubjects.length} subjects · {filteredCourses.length} courses</span>
 			<a href="/app/subjects" class="ml-auto text-xs font-extrabold text-forest">Clear search</a>
 		</div>
 	{/if}
@@ -100,9 +100,9 @@
 		<SectionHeader eyebrow="Course catalogue" title="All courses" subtitle="Filter by subject or level to find the right fit.">
 			<div class="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
 				<div class="no-scrollbar flex gap-1.5 overflow-x-auto">
-					<button class={`chip shrink-0 text-[0.68rem] ${filter === 'all' ? 'border-forest bg-forest text-white' : ''}`} onclick={() => (filter = 'all')}>All subjects</button>
+					<button class={`chip shrink-0 text-[0.8rem] ${filter === 'all' ? 'border-forest bg-forest text-white' : ''}`} onclick={() => (filter = 'all')}>All subjects</button>
 					{#each subjects as s}
-						<button class={`chip shrink-0 text-[0.68rem] ${filter === s.id ? 'border-forest bg-forest text-white' : ''}`} onclick={() => (filter = s.id)}>{s.emoji} {s.short}</button>
+						<button class={`chip shrink-0 text-[0.8rem] ${filter === s.id ? 'border-forest bg-forest text-white' : ''}`} onclick={() => (filter = s.id)}>{s.emoji} {s.short}</button>
 					{/each}
 				</div>
 				<select class="input !min-h-9 !rounded-full !py-1.5 text-xs sm:ml-auto sm:w-36" bind:value={level} aria-label="Filter by level">
@@ -138,7 +138,7 @@
 					<span class="text-2xl">{c.flag}</span>
 					<div>
 						<p class="text-sm font-extrabold">{c.name}</p>
-						<p class="text-[0.64rem] font-bold uppercase tracking-wider text-slate">{c.country}</p>
+						<p class="text-[0.8rem] font-bold uppercase tracking-wider text-slate">{c.country}</p>
 						<p class="mt-1.5 text-[0.7rem] leading-snug text-slate">{c.description}</p>
 					</div>
 				</div>

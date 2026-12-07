@@ -1,25 +1,4 @@
-import { get } from 'svelte/store';
-import { session } from '$lib/stores/session';
-import { planActive, type SubscriptionState } from '$lib/stores/subscription';
-
 export type Section = 'learner' | 'parent' | 'teacher' | 'admin';
-
-/**
- * Routes an authenticated user may open WITHOUT an active plan — exactly the
- * screens they need to top up their wallet, subscribe, or manage the account.
- * Everything else under /app, /parent and /teacher is plan-gated.
- */
-const PLAN_EXEMPT = new Set([
-	'/app/wallet',
-	'/app/subscription',
-	'/app/profile',
-	'/app/settings',
-	'/parent/billing'
-]);
-
-export function isPlanExempt(path: string): boolean {
-	return PLAN_EXEMPT.has(path);
-}
 
 /** Absolute RBAC: which persona roles may open which section. Admin sees all. */
 export function roleAllowed(role: string | undefined | null, section: Section): boolean {
@@ -30,13 +9,7 @@ export function roleAllowed(role: string | undefined | null, section: Section): 
 	return section === 'learner';
 }
 
-/** Plan gate: is the signed-in user locked out of this route? */
-export function planLocked(path: string, state: SubscriptionState): boolean {
-	if (isPlanExempt(path)) return false;
-	return !planActive(state);
-}
-
-/** Friendly name for the popup headline. */
+/** Friendly name for a gated feature (kept for consistent wording). */
 export function featureLabel(path: string): string {
 	const p = path.split('?')[0];
 	if (p.startsWith('/app/games')) return 'the Arcade';

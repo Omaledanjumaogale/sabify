@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { BookOpen, Check, Eye, EyeOff, Filter, Gamepad2, MoreHorizontal, Plus, Search, ShieldCheck, Sparkles, Star, Upload } from '@lucide/svelte';
+	import { Eye, EyeOff, Plus, Search, Sparkles, Upload } from '@lucide/svelte';
 	import { courses, subjects } from '$lib/data/curriculum';
 	import { games } from '$lib/data/games';
 	import { toast } from '$lib/stores/toast';
@@ -16,7 +16,6 @@
 	let rows = $derived(courses.filter((c) => c.title.toLowerCase().includes(q.toLowerCase()) || (subjects.find((s) => s.id === c.subjectId)?.name ?? '').toLowerCase().includes(q.toLowerCase())));
 	let detailCourse = $derived(detail ? courses.find((c) => c.slug === detail) : null);
 	let totalLessons = $derived(courses.reduce((s, c) => s + c.modules.reduce((a, m) => a + m.lessons.length, 0), 0));
-	let enrollments: Record<string, number> = { 'number-ninjas': 4210, 'algebra-explorers': 3120, 'word-wizards': 3880, 'story-crafters': 2740, 'science-sparks': 4015, 'space-matter': 2280, 'code-quest': 3610, 'web-builders': 1980, 'digital-citizens': 2410, 'money-movers': 3050, 'naija-heroes': 3320, 'creative-studio': 1870 };
 
 	function toggle(slug: string) {
 		published[slug] = !published[slug];
@@ -41,7 +40,7 @@
 
 	<div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
 		{#each [{ l: 'Courses', v: courses.length.toString(), e: '📚' }, { l: 'Lessons', v: totalLessons.toString(), e: '📖' }, { l: 'Learning games', v: games.length.toString(), e: '🎮' }, { l: 'Subjects', v: subjects.length.toString(), e: '🌍' }] as s}
-			<div class="card p-4"><span class="text-xl">{s.e}</span><p class="mt-1 display text-2xl font-semibold">{s.v}</p><p class="text-[0.6rem] font-extrabold uppercase tracking-wider text-slate">{s.l}</p></div>
+			<div class="card p-4"><span class="text-xl">{s.e}</span><p class="mt-1 display text-2xl font-semibold">{s.v}</p><p class="text-[0.8rem] font-extrabold uppercase tracking-wider text-slate">{s.l}</p></div>
 		{/each}
 	</div>
 
@@ -54,12 +53,12 @@
 					<Search size={14} class="absolute left-3 top-1/2 -translate-y-1/2 text-slate" />
 					<input class="input !min-h-9 !rounded-full !py-1.5 !pl-9 text-xs" placeholder="Search courses…" bind:value={q} aria-label="Search courses" />
 				</div>
-				<span class="ml-auto text-[0.62rem] font-bold text-slate">{rows.length} courses</span>
+				<span class="ml-auto text-[0.8rem] font-bold text-slate">{rows.length} courses</span>
 			</div>
 			<div class="overflow-x-auto">
 				<table class="w-full min-w-[700px] text-left">
-					<thead><tr class="bg-[#faf8f0] text-[0.56rem] uppercase tracking-wider text-slate">
-						<th class="px-4 py-2.5 font-extrabold">Course</th><th class="px-3 py-2.5 font-extrabold">Subject</th><th class="px-3 py-2.5 font-extrabold">Lessons</th><th class="px-3 py-2.5 font-extrabold">Enrolled</th><th class="px-3 py-2.5 font-extrabold">Rating</th><th class="px-3 py-2.5 font-extrabold">Status</th><th class="px-3 py-2.5 text-right font-extrabold">Actions</th>
+					<thead><tr class="bg-[#faf8f0] text-[0.75rem] uppercase tracking-wider text-slate">
+						<th class="px-4 py-2.5 font-extrabold">Course</th><th class="px-3 py-2.5 font-extrabold">Subject</th><th class="px-3 py-2.5 font-extrabold">Lessons</th><th class="px-3 py-2.5 font-extrabold">Modules</th><th class="px-3 py-2.5 font-extrabold">Status</th><th class="px-3 py-2.5 text-right font-extrabold">Actions</th>
 					</tr></thead>
 					<tbody>
 						{#each rows as c (c.slug)}
@@ -67,16 +66,15 @@
 								<td class="px-4 py-2.5">
 									<div class="flex items-center gap-2.5">
 										<span class="grid h-8 w-8 place-items-center rounded-lg text-base" style="background:#f4f8ec">{c.emoji}</span>
-										<div><p class="text-[0.72rem] font-extrabold">{c.title}</p><p class="text-[0.58rem] text-slate">{c.level} · {c.modules.length} modules</p></div>
+										<div><p class="text-[0.72rem] font-extrabold">{c.title}</p><p class="text-[0.75rem] text-slate">{c.level} · {c.modules.length} modules</p></div>
 									</div>
 								</td>
-								<td class="px-3 py-2.5 text-[0.64rem] text-slate">{subjects.find((s) => s.id === c.subjectId)?.name ?? c.subjectId}</td>
-								<td class="px-3 py-2.5 text-[0.66rem] font-bold">{c.modules.reduce((a, m) => a + m.lessons.length, 0)}</td>
-								<td class="px-3 py-2.5 text-[0.66rem] font-bold">{formatNumber(enrollments[c.slug] ?? 1200)}</td>
-								<td class="px-3 py-2.5"><span class="flex items-center gap-1 text-[0.64rem] font-bold"><Star size={11} class="fill-gold text-gold" /> {(4.6 + ((c.title.length % 4) / 10)).toFixed(1)}</span></td>
-								<td class="px-3 py-2.5"><span class={`pill text-[0.5rem] ${published[c.slug] ? '' : 'pill-gold'}`}>{published[c.slug] ? 'Published' : 'Draft'}</span></td>
+								<td class="px-3 py-2.5 text-[0.8rem] text-slate">{subjects.find((s) => s.id === c.subjectId)?.name ?? c.subjectId}</td>
+								<td class="px-3 py-2.5 text-[0.8rem] font-bold">{c.modules.reduce((a, m) => a + m.lessons.length, 0)}</td>
+								<td class="px-3 py-2.5 text-[0.8rem] font-bold">{c.modules.length}</td>
+								<td class="px-3 py-2.5"><span class={`pill text-[0.75rem] ${published[c.slug] ? '' : 'pill-gold'}`}>{published[c.slug] ? 'Published' : 'Draft'}</span></td>
 								<td class="px-3 py-2.5 text-right">
-									<button class="rounded-lg px-2 py-1 text-[0.6rem] font-extrabold text-forest hover:bg-[#f2fbdf]" onclick={() => (detail = c.slug)}>Review</button>
+									<button class="rounded-lg px-2 py-1 text-[0.8rem] font-extrabold text-forest hover:bg-[#f2fbdf]" onclick={() => (detail = c.slug)}>Review</button>
 									<button class="rounded-lg p-1 text-slate hover:bg-[#f4f1e6]" onclick={() => toggle(c.slug)} aria-label="Toggle publish">{#if published[c.slug]}<EyeOff size={13} />{:else}<Eye size={13} />{/if}</button>
 								</td>
 							</tr>
@@ -92,34 +90,20 @@
 					<div class="flex items-start justify-between">
 						<div class="flex items-center gap-2.5">
 							<span class="grid h-10 w-10 place-items-center rounded-xl text-xl" style="background:#f4f8ec">{g.emoji}</span>
-							<div><p class="text-[0.76rem] font-extrabold">{g.name}</p><p class="text-[0.58rem] text-slate">{g.skill}</p></div>
+							<div><p class="text-[0.76rem] font-extrabold">{g.name}</p><p class="text-[0.75rem] text-slate">{g.skill}</p></div>
 						</div>
-						<span class="pill text-[0.48rem]">Live</span>
+						<span class="pill text-[0.75rem]">Live</span>
 					</div>
-					<p class="mt-2 text-[0.64rem] leading-snug text-slate">{g.description}</p>
-					<div class="mt-2 flex items-center justify-between text-[0.6rem] font-bold text-slate"><span>👥 {formatNumber(1800 + g.name.length * 210)} plays</span><span>⭐ {(4.6 + (g.name.length % 4) / 10).toFixed(1)}</span></div>
+					<p class="mt-2 text-[0.8rem] leading-snug text-slate">{g.description}</p>
+					<div class="mt-2 flex items-center justify-between text-[0.7rem] font-bold text-slate"><span>{g.featured ? 'Featured game' : 'Arcade game'}</span><span>{g.xp ?? 0} XP max</span></div>
 					<button class="btn btn-ghost btn-sm mt-2 w-full" onclick={() => toast(`${g.name} settings opened`, 'info', '🎮')}>Manage game</button>
 				</div>
 			{/each}
 		</div>
 	{:else}
-		<div class="card overflow-hidden">
-			<div class="border-b border-[#eee9dc] px-4 py-3"><h2 class="display text-base font-semibold">Teacher-submitted content</h2><p class="text-[0.66rem] text-slate">AI-generated drafts require human review before learners see them.</p></div>
-			<div class="divide-y divide-[#f4f1e6]">
-				{#each [
-					{ t: 'Fractions exit ticket', by: 'Mr. Emeka Obi', type: 'Quiz', items: 5, flag: 'Auto-checked', e: '📘' },
-					{ t: 'Photosynthesis card sort', by: 'Ms. Bisi Ade', type: 'Game', items: 8, flag: 'Needs review', e: '🎮' },
-					{ t: 'Market story comprehension', by: 'Mrs. Halima Sani', type: 'Lesson', items: 4, flag: 'Auto-checked', e: '📖' },
-					{ t: 'Budgeting role-play', by: 'Mr. Kunle A.', type: 'Game', items: 5, flag: 'Needs review', e: '💰' }
-				] as m}
-					<div class="flex flex-wrap items-center gap-2 px-4 py-3">
-						<span class="grid h-9 w-9 place-items-center rounded-xl bg-[#f4f8ec] text-lg">{m.e}</span>
-						<div class="min-w-0 flex-1"><p class="truncate text-[0.74rem] font-extrabold">{m.t}</p><p class="text-[0.6rem] text-slate">{m.by} · {m.type} · {m.items} items</p></div>
-						<span class={`pill text-[0.5rem] ${m.flag === 'Needs review' ? 'pill-gold' : ''}`}>{m.flag}</span>
-						<button class="btn btn-ghost btn-sm" onclick={() => toast(`${m.t} approved`, 'success', '✅')}><Check size={12} /> Approve</button>
-					</div>
-				{/each}
-			</div>
+		<div class="card px-5 py-10 text-center">
+			<h2 class="display text-base font-semibold">No submissions to review</h2>
+			<p class="mt-1 text-sm text-slate">Teacher-submitted lessons and AI drafts land here for human review before learners see them.</p>
 		</div>
 	{/if}
 </div>
@@ -131,9 +115,9 @@
 			<div class="space-y-1.5">
 				{#each detailCourse.modules as m, i}
 					<div class="rounded-xl border border-[#eee9dc] p-2.5">
-						<div class="flex items-center gap-2"><span class="grid h-5 w-5 place-items-center rounded-full bg-[#f2fbdf] text-[0.56rem] font-extrabold text-[#256b16]">{i + 1}</span><p class="text-[0.7rem] font-extrabold">{m.title}</p><span class="ml-auto text-[0.56rem] text-slate">{m.lessons.length} lessons</span></div>
+						<div class="flex items-center gap-2"><span class="grid h-5 w-5 place-items-center rounded-full bg-[#f2fbdf] text-[0.75rem] font-extrabold text-[#256b16]">{i + 1}</span><p class="text-[0.7rem] font-extrabold">{m.title}</p><span class="ml-auto text-[0.75rem] text-slate">{m.lessons.length} lessons</span></div>
 						<ul class="mt-1 space-y-0.5 pl-7">
-							{#each m.lessons as l}<li class="text-[0.6rem] text-slate">· {l.title}</li>{/each}
+							{#each m.lessons as l}<li class="text-[0.8rem] text-slate">· {l.title}</li>{/each}
 						</ul>
 					</div>
 				{/each}

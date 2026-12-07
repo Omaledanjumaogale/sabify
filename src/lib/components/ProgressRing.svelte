@@ -40,6 +40,6 @@
 	</svg>
 	<div class="absolute text-center leading-tight">
 		<div class="display text-lg font-semibold">{label || `${Math.round(value)}%`}</div>
-		{#if sublabel}<div class="text-[0.6rem] font-bold uppercase tracking-wider text-slate">{sublabel}</div>{/if}
+		{#if sublabel}<div class="text-[0.8rem] font-bold uppercase tracking-wider text-slate">{sublabel}</div>{/if}
 	</div>
 </div>

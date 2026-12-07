@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { loginWithIdentity } from '$lib/stores/session';
+	import { refreshSession } from '$lib/stores/session';
 	import { popNext } from '$lib/access';
 	import Logo from '$lib/components/Logo.svelte';
 	import Mascot from '$lib/components/Mascot.svelte';
@@ -19,7 +19,7 @@
 				return;
 			}
 			const role = data.role === 'superadmin' || data.role === 'admin' ? 'admin' : data.role === 'teacher' ? 'teacher' : data.role === 'parent' ? 'parent' : 'learner';
-			loginWithIdentity({ email: data.email, name: data.name, role });
+			await refreshSession();
 			status = `Welcome, ${data.name}. Opening your workspace…`;
 			setTimeout(() => {
 				const next = popNext();
@@ -44,7 +44,7 @@
 		{#if failed}
 			<a href="/login" class="btn btn-primary mt-4 w-full">Back to sign in</a>
 		{:else}
-			<div class="mt-4 flex items-center justify-center gap-2 text-[0.66rem] font-bold text-[#0b6b45]"><span class="h-2 w-2 animate-pulse rounded-full bg-emerald"></span> Securing your session</div>
+			<div class="mt-4 flex items-center justify-center gap-2 text-[0.8rem] font-bold text-[#0b6b45]"><span class="h-2 w-2 animate-pulse rounded-full bg-emerald"></span> Securing your session</div>
 		{/if}
 	</div>
 </div>

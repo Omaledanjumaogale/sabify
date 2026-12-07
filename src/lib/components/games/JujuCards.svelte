@@ -253,7 +253,7 @@
 						<h1 class="mt-2 display text-2xl font-semibold">Juju Cards</h1>
 						<p class="mt-1 text-xs text-slate">21 cards. One secret card. Sabi reads your mind — three deals, three taps, one impossible reveal.</p>
 						<button class="btn btn-primary mt-4 w-full" onclick={start}><Play size={16} fill="currentColor" /> Start the trick</button>
-						<p class="mt-2 text-[0.6rem] text-slate">You never touch the cards — Sabi does all the dealing.</p>
+						<p class="mt-2 text-[0.8rem] text-slate">You never touch the cards — Sabi does all the dealing.</p>
 					</div>
 				</div>
 			{:else if phase === 'reveal' && revealed}
@@ -277,7 +277,7 @@
 		</div>
 		{#if started && !over}
 			<div class="mt-3 flex flex-wrap items-center justify-center gap-2">
-				<span class="pill bg-white/90 text-[0.62rem] text-[#2a0a14]"><Wand2 size={12} /> {hint}</span>
+				<span class="pill bg-white/90 text-[0.8rem] text-[#2a0a14]"><Wand2 size={12} /> {hint}</span>
 				{#if phase === 'pick'}
 					<div class="flex gap-1.5">
 						{#each [0, 1, 2] as column}
@@ -293,7 +293,7 @@
 		{/if}
 	</div>
 
-	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.64rem] font-bold text-slate">
+	<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.8rem] font-bold text-slate">
 		<span class="flex items-center gap-1"><Sparkles size={12} /> Works every time — and it is pure maths, no juju.</span>
 		<span>Tap a card, or use the column buttons.</span>
 	</div>
