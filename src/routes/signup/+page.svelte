@@ -112,21 +112,21 @@
 					<label class="label" for="name">Full name</label>
 					<div class="relative">
 						<User size={17} class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate" />
-						<input id="name" class="input pl-10" bind:value={name} autocomplete="name" placeholder="Your full name" required />
+						<input id="name" class="input !pl-10" bind:value={name} autocomplete="name" placeholder="Your full name" required />
 					</div>
 				</div>
 				<div>
 					<label class="label" for="email">Email address</label>
 					<div class="relative">
 						<Mail size={17} class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate" />
-						<input id="email" class="input pl-10" type="email" bind:value={email} autocomplete="email" placeholder="you@example.com" required />
+						<input id="email" class="input !pl-10" type="email" bind:value={email} autocomplete="email" placeholder="you@example.com" required />
 					</div>
 				</div>
 				<div>
 					<label class="label" for="password">Password</label>
 					<div class="relative">
 						<Lock size={17} class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate" />
-						<input id="password" class="input pl-10 pr-11" type={show ? 'text' : 'password'} bind:value={password} autocomplete="new-password" placeholder="At least 8 characters" required />
+						<input id="password" class="input !pl-10 !pr-11" type={show ? 'text' : 'password'} bind:value={password} autocomplete="new-password" placeholder="At least 8 characters" required />
 						<button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate" onclick={() => (show = !show)} aria-label={show ? 'Hide password' : 'Show password'}>
 							{#if show}<EyeOff size={18} />{:else}<Eye size={18} />{/if}
 						</button>

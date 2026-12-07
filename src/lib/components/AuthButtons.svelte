@@ -42,5 +42,4 @@
 	{#if services && !live}
 		<p class="text-center text-[0.8rem] font-semibold text-slate">OAuth sign-in is available when Google or GitHub credentials are configured.</p>
 	{/if}
-	<div class="flex items-center gap-2"><span class="h-px flex-1 bg-[#e7e2d3]"></span><span class="text-[0.75rem] font-extrabold uppercase tracking-wider text-slate">or continue with email</span><span class="h-px flex-1 bg-[#e7e2d3]"></span></div>
 </div>

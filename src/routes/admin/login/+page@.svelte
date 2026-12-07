@@ -71,7 +71,7 @@
 				<div>
 					<label class="label" for="admin-password">Password</label>
 					<div class="relative">
-						<input id="admin-password" class="input pr-11" type={show ? 'text' : 'password'} autocomplete="current-password" bind:value={password} placeholder="Enter your password" required />
+						<input id="admin-password" class="input !pr-11" type={show ? 'text' : 'password'} autocomplete="current-password" bind:value={password} placeholder="Enter your password" required />
 						<button type="button" class="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-slate hover:bg-[#f1eee3]" onclick={() => (show = !show)} aria-label={show ? 'Hide password' : 'Show password'}>
 							{#if show}<EyeOff size={16} />{:else}<Eye size={16} />{/if}
 						</button>
