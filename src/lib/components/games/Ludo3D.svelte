@@ -135,12 +135,10 @@
 		RING.forEach((cell, i) => {
 			let color = 0xead9b0;
 			for (const p of [0, 1, 2, 3]) {
-				const startStep = (52 - RING_START[p]) % 52;
 				if (i === (RING_START[p] + 1) % 52) color = PLAYER_COLORS[p];
 			}
 			addTile(cell, color);
 		});
-		void startStepUnused;
 		// Home stretches
 		for (const p of [0, 1, 2, 3]) for (const cell of HOME_PATHS[p]) addTile(cell, PLAYER_COLORS[p], true);
 		// Yards
@@ -184,10 +182,6 @@
 			homeMarkers.push(marker);
 		}
 		updateCamera();
-	}
-
-	function startStepUnused() {
-		/* helper placeholder to satisfy the earlier unused let */
 	}
 
 	function updateCamera() {

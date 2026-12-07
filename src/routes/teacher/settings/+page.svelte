@@ -101,7 +101,7 @@
 					<div class="flex items-center gap-2"><Wallet size={17} class="text-forest" /><p class="text-sm font-extrabold">Teaching earnings</p></div>
 					<span class="pill text-[0.75rem] pill-gold">{COMMISSION_PERCENT}% of learner fees</span>
 				</div>
-				<p class="mt-1.5 text-[0.8rem] leading-relaxed text-slate">Every time a learner you teach pays for a plan, {COMMISSION_PERCENT}% of the subscription fee lands in your E-WIN wallet — for as long as they keep learning.</p>
+				<p class="mt-1.5 text-[0.8rem] leading-relaxed text-slate">When a learner you teach pays for a plan, {COMMISSION_PERCENT}% is recorded for your E-WIN wallet. Credits appear only after the payment provider and payout API are connected.</p>
 				<div class="mt-3 grid grid-cols-3 gap-2 text-center">
 					<div class="rounded-xl bg-[#f7f5ec] p-2.5"><p class="text-[0.75rem] font-bold uppercase tracking-wider text-slate">Balance</p><p class="display text-sm font-semibold">{formatNaira($wallet.balance)}</p></div>
 					<div class="rounded-xl bg-[#f7f5ec] p-2.5"><p class="text-[0.75rem] font-bold uppercase tracking-wider text-slate">Total earned</p><p class="display text-sm font-semibold">{formatNaira($wallet.totalEarned)}</p></div>
@@ -125,7 +125,7 @@
 						<p class="py-2 text-[0.8rem] text-slate">Your learners appear here once they pay for a plan.</p>
 					{/each}
 				</div>
-				<p class="mt-2 text-[0.8rem] text-slate">Withdrawals run every Friday from your E-WIN wallet (minimum ₦1,000). Open the wallet from the top bar.</p>
+				<p class="mt-2 text-[0.8rem] text-slate">Class codes are issued by the school workspace once a class is created. Payouts open when the E-WIN payout API is connected (minimum ₦1,000).</p>
 			</div>
 
 			<div class="card p-4 sm:p-5">
@@ -136,7 +136,7 @@
 
 			<div class="card p-4">
 				<div class="flex items-center gap-2"><Shield size={16} class="text-forest" /><p class="text-sm font-extrabold">Safeguarding</p></div>
-				<p class="mt-1 text-[0.8rem] leading-relaxed text-slate">All teacher accounts are verified against school records. Learner conversations with Sabi are filtered and visible to guardians.</p>
+				<p class="mt-1 text-[0.8rem] leading-relaxed text-slate">Learner conversations with Sabi are filtered for safety. Guardians can review their child’s activity from the parent dashboard.</p>
 				<a href="/pricing" class="mt-2 inline-flex items-center gap-1 text-[0.8rem] font-extrabold text-forest">Read safety policy</a>
 			</div>
 

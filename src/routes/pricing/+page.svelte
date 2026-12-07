@@ -162,7 +162,7 @@
 				<h2 class="mt-3 display text-3xl font-semibold">Before you commit.</h2>
 				<div class="mt-5 flex items-center gap-3 rounded-2xl bg-white p-3.5">
 					<Mascot size={54} expression="think" />
-					<p class="text-xs font-semibold leading-snug text-[#3f564b]">“Still unsure? Try the demo first. No card, no pressure — just a look around.”</p>
+					<p class="text-xs font-semibold leading-snug text-[#3f564b]">“Still unsure? Start on the free plan. No card, no pressure — upgrade only when you need more.”</p>
 				</div>
 			</div>
 			<div class="space-y-2.5">
@@ -188,7 +188,7 @@
 				<p class="mx-auto mt-2 max-w-xl text-sm text-white/55">The Day Pass unlocks everything for 24 hours. Monthly plans add Sabi Keys for the whole family or school.</p>
 				<div class="mt-5 flex flex-col justify-center gap-2 sm:flex-row">
 					<a href="/signup" class="btn btn-lime btn-lg">Start with a Day Pass <ArrowRight size={18} /></a>
-					<a href="/app" class="btn btn-white btn-lg">Explore the demo</a>
+					<a href="/app" class="btn btn-white btn-lg">Start free</a>
 				</div>
 			</div>
 		</div>

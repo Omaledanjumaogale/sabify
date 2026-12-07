@@ -5,8 +5,8 @@ import { derived, writable } from 'svelte/store';
  * Daily social stats powering the period leaderboards:
  * scores, play time, paired duels, opponents faced and awards earned —
  * tracked per day so the board can filter Today / This week / This month /
- * All-time. On the demo layer this lives in localStorage; the Convex
- * `socialStats` table takes over the same shape when connected.
+ * All-time. This lives in localStorage until the Convex `socialStats`
+ * table is connected for the signed-in account.
  */
 
 export interface DayStat {

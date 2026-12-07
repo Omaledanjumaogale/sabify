@@ -8,7 +8,7 @@ import { anyApi } from 'convex/server';
  *
  * When PUBLIC_CONVEX_URL is present, Sabify hydrates real progress and syncs
  * learner actions to Convex. When it is absent (or the deployment is
- * unreachable), every screen keeps working on the seeded demo data.
+ * unreachable), callers fall back to the signed-in account and local state.
  */
 export const convexUrl = env.PUBLIC_CONVEX_URL?.trim() ?? '';
 export const convexConfigured = Boolean(convexUrl);
@@ -31,7 +31,7 @@ export async function convexQuery<T = any>(path: string, args: Record<string, un
 	try {
 		return (await c.query(resolve(path), args)) as T;
 	} catch (error) {
-		console.warn(`[Sabify] Convex query ${path} unavailable; using demo data.`, error);
+		console.warn(`[Sabify] Convex query ${path} unavailable; using local state.`, error);
 		return null;
 	}
 }

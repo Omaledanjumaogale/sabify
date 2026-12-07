@@ -513,7 +513,7 @@
 					{/each}
 				</div>
 				<div class="mt-6 flex flex-col gap-2 sm:flex-row">
-					<a href="/teacher" class="btn btn-lime">Open teacher demo <ArrowRight size={16} /></a>
+					<a href="/teacher" class="btn btn-lime">Explore teacher tools <ArrowRight size={16} /></a>
 					<a href="mailto:schools@sabify.ewinproject.org" class="btn btn-white">Book a school tour</a>
 				</div>
 			</div>
