@@ -43,7 +43,13 @@ export interface PublicAccount {
 }
 
 const encoder = new TextEncoder();
-const PASSWORD_ITERATIONS = 210_000;
+// Cloudflare Workers' WebCrypto PBKDF2 implementation rejects iteration
+// counts above 100,000 with a NotSupportedError. Using a higher value here
+// made production sign-up throw before an account could be created (500 /
+// error 1101), even though local Miniflare accepted it. Keep the cost at
+// the platform maximum and clamp any legacy/explicit higher values.
+const PASSWORD_ITERATIONS = 100_000;
+const MAX_SUPPORTED_PBKDF2_ITERATIONS = 100_000;
 const SESSION_SECONDS = 60 * 60 * 24 * 7;
 
 export function authStore(env: any): KVNamespace | null {
@@ -119,14 +125,18 @@ export async function hashPassword(
 	saltBase64?: string,
 	iterations = PASSWORD_ITERATIONS
 ): Promise<{ hash: string; salt: string; iterations: number }> {
+	const safeIterations = Math.min(
+		Math.max(1, Math.floor(iterations) || PASSWORD_ITERATIONS),
+		MAX_SUPPORTED_PBKDF2_ITERATIONS
+	);
 	const salt = saltBase64 ? fromBase64(saltBase64) : crypto.getRandomValues(new Uint8Array(16));
 	const baseKey = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits']);
 	const bits = await crypto.subtle.deriveBits(
-		{ name: 'PBKDF2', salt, iterations, hash: 'SHA-256' },
+		{ name: 'PBKDF2', salt, iterations: safeIterations, hash: 'SHA-256' },
 		baseKey,
 		256
 	);
-	return { hash: toBase64(new Uint8Array(bits)), salt: toBase64(salt), iterations };
+	return { hash: toBase64(new Uint8Array(bits)), salt: toBase64(salt), iterations: safeIterations };
 }
 
 export function constantTimeEqual(a: string, b: string): boolean {
@@ -140,8 +150,14 @@ export function constantTimeEqual(a: string, b: string): boolean {
 
 export async function verifyPassword(account: Account, password: string): Promise<boolean> {
 	if (!account.passwordHash || !account.passwordSalt) return false;
-	const result = await hashPassword(password, account.passwordSalt, account.iterations || PASSWORD_ITERATIONS);
-	return constantTimeEqual(result.hash, account.passwordHash);
+	try {
+		const result = await hashPassword(password, account.passwordSalt, account.iterations || PASSWORD_ITERATIONS);
+		return constantTimeEqual(result.hash, account.passwordHash);
+	} catch {
+		// Never let a malformed/legacy stored hash (for example an iteration
+		// count this runtime cannot derive) bubble up as a Worker exception.
+		return false;
+	}
 }
 
 export async function findAccount(env: any, email: string): Promise<Account | null> {
