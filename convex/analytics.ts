@@ -85,6 +85,31 @@ export const teacherOverview = query({
 	}
 });
 
+/** School workspaces for the admin console: pipeline, seats and status. */
+export const schoolsOverview = query({
+	args: {},
+	handler: async (ctx) => {
+		const schools = await ctx.db.query('schools').order('desc').collect();
+		const classes = await ctx.db.query('classes').collect();
+		return {
+			total: schools.length,
+			active: schools.filter((s) => s.status === 'active').length,
+			trial: schools.filter((s) => s.status === 'trial').length,
+			totalSeats: schools.reduce((sum, s) => sum + s.seats, 0),
+			schools: schools.map((s) => ({
+				name: s.name,
+				city: s.city,
+				state: s.state,
+				contactEmail: s.contactEmail,
+				seats: s.seats,
+				status: s.status,
+				createdAt: s.createdAt,
+				classes: classes.filter((c) => c.schoolId === s._id).length
+			}))
+		};
+	}
+});
+
 export const adminOverview = query({
 	args: {},
 	handler: async (ctx) => {
