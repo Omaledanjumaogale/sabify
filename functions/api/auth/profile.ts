@@ -1,12 +1,9 @@
-import { getCookie, json, sameOrigin, verifyToken } from '../../lib/session';
-import { findAccount, publicAccount, saveAccount, validateName } from '../../lib/accounts';
+import { json, sameOrigin } from '../../lib/session';
+import { authenticateRequest, findAccount, publicAccount, saveAccount, validateName } from '../../lib/accounts';
 
 export const onRequestPost = async (context: any) => {
 	if (!sameOrigin(context.request)) return json({ ok: false, error: 'Cross-site request rejected.' }, 403);
-	const token = getCookie(context.request, 'sabify_session');
-	const secret = context.env?.ADMIN_SESSION_SECRET;
-	if (!token || !secret) return json({ ok: false, error: 'Sign in to update your profile.' }, 401);
-	const payload = await verifyToken(token, secret);
+	const payload = await authenticateRequest(context.request, context.env ?? {});
 	if (!payload) return json({ ok: false, error: 'Your session expired. Sign in again.' }, 401);
 
 	const account = await findAccount(context.env, payload.email);

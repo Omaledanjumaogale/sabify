@@ -1,4 +1,4 @@
-import { getCookie, verifyToken } from './lib/session';
+import { authenticateRequest } from './lib/accounts';
 
 const securityHeaders: Record<string, string> = {
 	'X-Content-Type-Options': 'nosniff',
@@ -15,9 +15,10 @@ export const onRequest = async (context: any) => {
 	const isAdminPath = url.pathname === '/admin' || url.pathname.startsWith('/admin/');
 	const isLoginPath = url.pathname === '/admin/login' || url.pathname === '/admin/login/';
 
-	if (isAdminPath && !isLoginPath && env.ADMIN_SESSION_SECRET) {
-		const token = getCookie(context.request, 'sabify_session');
-		const session = token ? await verifyToken(token, env.ADMIN_SESSION_SECRET) : null;
+	if (isAdminPath && !isLoginPath) {
+		// Fail closed: without the session secret nobody can hold a valid admin
+		// session, so the console stays shut instead of serving the shell.
+		const session = env.ADMIN_SESSION_SECRET ? await authenticateRequest(context.request, env) : null;
 		if (!session || (session.role !== 'superadmin' && session.role !== 'admin')) {
 			return new Response(null, {
 				status: 302,

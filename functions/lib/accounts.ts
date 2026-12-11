@@ -1,4 +1,4 @@
-import { normalizeEmail } from './session';
+import { getCookie, normalizeEmail, verifyToken, type SessionPayload } from './session';
 
 export type AccountRole = 'learner' | 'teacher' | 'parent' | 'admin';
 export type AuthProvider = 'password' | 'google' | 'github';
@@ -268,6 +268,25 @@ export async function readSession(env: any, sid: string): Promise<SessionRecord 
 	const record = (await store.get(`session:${sid}`, 'json')) as SessionRecord | null;
 	if (!record || record.expiresAt < Date.now()) return null;
 	return record;
+}
+
+/**
+ * Authenticate a request from the session cookie. A signed token whose
+ * server-side session record has been revoked (logout, password change,
+ * reset) is rejected even though the signature still verifies.
+ */
+export async function authenticateRequest(request: Request, env: any): Promise<SessionPayload | null> {
+	const secret = env?.ADMIN_SESSION_SECRET;
+	if (!secret) return null;
+	const token = getCookie(request, 'sabify_session');
+	if (!token) return null;
+	const payload = await verifyToken(token, secret);
+	if (!payload) return null;
+	if (payload.sid) {
+		const record = await readSession(env, payload.sid);
+		if (!record && authStore(env)) return null;
+	}
+	return payload;
 }
 
 export async function revokeSession(env: any, sid: string): Promise<void> {

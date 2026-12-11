@@ -252,6 +252,8 @@ export default defineSchema({
 		schoolId: v.optional(v.id('schools')),
 		subscriptionId: v.optional(v.id('subscriptions')),
 		amountNaira: v.number(),
+		plan: v.optional(v.union(v.literal('sabi-day'), v.literal('family-plus'), v.literal('school'), v.literal('school-xl'))),
+		interval: v.optional(v.union(v.literal('monthly'), v.literal('annual'))),
 		status: v.union(v.literal('pending'), v.literal('successful'), v.literal('failed'), v.literal('refunded')),
 		provider: v.string(),
 		reference: v.string(),

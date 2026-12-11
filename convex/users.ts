@@ -1,5 +1,5 @@
 import { v } from 'convex/values';
-import { mutation, query } from './_generated/server';
+import { internalMutation, mutation, query } from './_generated/server';
 
 const role = v.union(v.literal('learner'), v.literal('teacher'), v.literal('parent'), v.literal('admin'));
 
@@ -84,7 +84,9 @@ export const updateProfile = mutation({
 	}
 });
 
-export const setPlan = mutation({
+// Internal only: plans change exclusively after a verified payment, never
+// on the word of an unauthenticated client.
+export const setPlan = internalMutation({
 	args: {
 		userId: v.id('users'),
 		plan: v.union(v.literal('free'), v.literal('family'), v.literal('family-plus'), v.literal('school'), v.literal('educator'))

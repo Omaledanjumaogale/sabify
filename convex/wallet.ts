@@ -15,8 +15,9 @@ export const COMMISSION_RATE = 0.25;
 
 export const MIN_WITHDRAWAL = 1000;
 
-/** Get or create the unique E-WIN ID for a user. */
-export const ensureEwinId = mutation({
+/** Get or create the unique E-WIN ID for a user. Internal: the E-WIN Hub is
+ *  the money authority (ewin.platform.json); no client may move money here. */
+export const ensureEwinId = internalMutation({
 	args: { userId: v.id('users') },
 	handler: async (ctx, args) => {
 		const user = await ctx.db.get(args.userId);
@@ -32,7 +33,7 @@ export const ensureEwinId = mutation({
 });
 
 /** Attach a referrer when a new account signs up with ?ref=EWIN-XXXX-XXXX. */
-export const attachReferral = mutation({
+export const attachReferral = internalMutation({
 	args: { userId: v.id('users'), sponsorEwinId: v.string() },
 	handler: async (ctx, { userId, sponsorEwinId }) => {
 		const user = await ctx.db.get(userId);
@@ -144,7 +145,7 @@ export const walletSummary = query({
 });
 
 /** Queue a payout to a Nigerian bank account. */
-export const requestWithdrawal = mutation({
+export const requestWithdrawal = internalMutation({
 	args: { userId: v.id('users'), amount: v.number(), destination: v.string() },
 	handler: async (ctx, { userId, amount, destination }) => {
 		const user = await ctx.db.get(userId);

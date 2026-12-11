@@ -3,6 +3,7 @@ import {
 	getCookie,
 	normalizeEmail,
 	roleForEmail,
+	safeEqual,
 	sessionCookie,
 	signToken
 } from '../../../lib/session';
@@ -34,8 +35,9 @@ async function googleIdentity(code: string, env: any, redirectUri: string): Prom
 		headers: { Authorization: `Bearer ${tokens.access_token}` }
 	});
 	if (!infoResponse.ok) throw new Error('Google profile request failed');
-	const info = (await infoResponse.json()) as { email?: string; name?: string; picture?: string };
+	const info = (await infoResponse.json()) as { email?: string; email_verified?: boolean; name?: string; picture?: string };
 	if (!info.email) throw new Error('Google account has no email');
+	if (info.email_verified !== true) throw new Error('Google email is not verified');
 	return { email: info.email, name: info.name || info.email.split('@')[0], avatar: info.picture };
 }
 
@@ -84,7 +86,10 @@ export const onRequestGet = async (context: any) => {
 	const state = url.searchParams.get('state');
 	const expected = getCookie(context.request, 'sabify_oauth_state') ?? '';
 	const [stateProvider] = expected.split(':');
-	const stateMatches = Boolean(state && expected && state === expected.split(':').slice(1).join(':'));
+	// The provider echoes the full "provider:nonce" state we sent; compare the
+	// whole value in constant time. Comparing against the nonce alone made
+	// every OAuth sign-in fail with state_error.
+	const stateMatches = Boolean(state && expected && safeEqual(state, expected));
 
 	if (url.searchParams.get('error')) {
 		return Response.redirect(`${url.origin}/login?oauth=cancelled`, 302);

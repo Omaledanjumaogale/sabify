@@ -1,4 +1,4 @@
-import { mutation } from './_generated/server';
+import { internalMutation } from './_generated/server';
 import { courses, subjects } from '../src/lib/data/curriculum';
 
 const DEMO_BADGES = [
@@ -16,7 +16,9 @@ const DEMO_QUESTS = [
 	['weekly-mastery', 'Mastery climb', 'Improve two skills by 10%.', 'weekly', 2, 250, 60]
 ] as const;
 
-export const run = mutation({
+// Internal only: seeding inserts demo people, so it must never be callable
+// by an unauthenticated client. Run it with the deploy key when needed.
+export const run = internalMutation({
 	args: {},
 	handler: async (ctx) => {
 		const existing = await ctx.db.query('users').first();

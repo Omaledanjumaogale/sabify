@@ -1,5 +1,6 @@
-import { getCookie, json, sameOrigin, verifyToken } from '../../lib/session';
+import { json, sameOrigin } from '../../lib/session';
 import {
+	authenticateRequest,
 	findAccount,
 	hashPassword,
 	passwordIssues,
@@ -13,10 +14,7 @@ import {
 export const onRequestPost = async (context: any) => {
 	if (!sameOrigin(context.request)) return json({ ok: false, error: 'Cross-site request rejected.' }, 403);
 	const env = context.env ?? {};
-	const token = getCookie(context.request, 'sabify_session');
-	const secret = env.ADMIN_SESSION_SECRET;
-	if (!token || !secret) return json({ ok: false, error: 'Sign in to change your password.' }, 401);
-	const payload = await verifyToken(token, secret);
+	const payload = await authenticateRequest(context.request, env);
 	if (!payload) return json({ ok: false, error: 'Your session expired. Sign in again.' }, 401);
 
 	const account = await findAccount(env, payload.email);

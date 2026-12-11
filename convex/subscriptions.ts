@@ -1,5 +1,5 @@
 import { v } from 'convex/values';
-import { mutation, query } from './_generated/server';
+import { internalMutation, query } from './_generated/server';
 
 const plan = v.union(
 	v.literal('sabi-day'),
@@ -18,11 +18,27 @@ const PRICES = {
 } as const;
 
 const SEATS = { 'family-plus': 4, 'school': 150, 'school-xl': 500 } as const;
+
+/** Monthly catalogue price in Naira; annual billing is ten monthly payments. */
+function priceFor(p: keyof typeof PRICES, iv: 'monthly' | 'annual'): number {
+	if (p === 'sabi-day') return PRICES[p];
+	return iv === 'annual' ? PRICES[p] * 10 : PRICES[p];
+}
+
+function periodMsFor(p: string, iv: string): number {
+	if (p === 'sabi-day') return DAY;
+	return iv === 'annual' ? 365 * DAY : MONTH;
+}
 const DAY = 24 * 60 * 60 * 1000;
 const MONTH = 30 * DAY;
 
 function makeCode(kind: 'FAM' | 'SCH'): string {
-	const chunk = () => Math.random().toString(36).slice(2, 6).toUpperCase().replace(/[^A-Z0-9]/g, 'X');
+	const alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+	const chunk = () => {
+		const bytes = new Uint8Array(4);
+		crypto.getRandomValues(bytes);
+		return Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('');
+	};
 	return `SABI-${kind}-${chunk()}-${chunk()}`;
 }
 
@@ -46,8 +62,10 @@ export const accessState = query({
 	}
 });
 
-/** ₦100 buys 24 hours of everything. Confirmed by the payment webhook. */
-export const activateDayPass = mutation({
+/** ₦100 buys 24 hours of everything. Confirmed by the payment webhook.
+ *  Internal only — every money movement in this module is webhook/admin-driven;
+ *  the E-WIN Hub is the money authority and clients never call these. */
+export const activateDayPass = internalMutation({
 	args: { userId: v.id('users'), reference: v.string() },
 	handler: async (ctx, { userId, reference }) => {
 		const now = Date.now();
@@ -77,7 +95,7 @@ export const activateDayPass = mutation({
 });
 
 /** Owner generates a Sabi Key bound to their plan and its expiry. */
-export const createPlanKey = mutation({
+export const createPlanKey = internalMutation({
 	args: { userId: v.id('users'), plan },
 	handler: async (ctx, { userId, plan }) => {
 		if (plan === 'sabi-day') throw new Error('Day Passes do not have shareable keys');
@@ -113,7 +131,7 @@ export const createPlanKey = mutation({
 });
 
 /** Member pastes a key: joins the plan, shares its expiry, consumes a seat. */
-export const redeemPlanKey = mutation({
+export const redeemPlanKey = internalMutation({
 	args: { userId: v.id('users'), code: v.string() },
 	handler: async (ctx, { userId, code }) => {
 		const normalized = code.trim().toUpperCase();
@@ -151,7 +169,7 @@ export const redeemPlanKey = mutation({
 });
 
 /** Locks every key under a plan when it expires or is cancelled. */
-export const lockExpiredKeys = mutation({
+export const lockExpiredKeys = internalMutation({
 	args: {},
 	handler: async (ctx) => {
 		const now = Date.now();
@@ -190,14 +208,19 @@ export const invoices = query({
 });
 
 /** Creates a pending payment. The client then opens Paystack with the returned reference. */
-export const startCheckout = mutation({
+export const startCheckout = internalMutation({
 	args: { userId: v.id('users'), plan, interval, provider },
 	handler: async (ctx, { userId, plan, interval, provider }) => {
-		const amountNaira = PRICES[plan][interval];
-		const reference = `SAB-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+		const amountNaira = priceFor(plan, interval);
+		const bytes = new Uint8Array(4);
+		crypto.getRandomValues(bytes);
+		const suffix = Array.from(bytes, (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 6).toUpperCase();
+		const reference = `SAB-${Date.now().toString(36).toUpperCase()}-${suffix}`;
 		const paymentId = await ctx.db.insert('payments', {
 			userId,
 			amountNaira,
+			plan,
+			interval,
 			status: 'pending',
 			provider,
 			reference,
@@ -208,7 +231,7 @@ export const startCheckout = mutation({
 });
 
 /** Called by the verified payment webhook after Paystack confirms the charge. */
-export const confirmPayment = mutation({
+export const confirmPayment = internalMutation({
 	args: { reference: v.string() },
 	handler: async (ctx, { reference }) => {
 		const payment = await ctx.db
@@ -224,11 +247,15 @@ export const confirmPayment = mutation({
 		if (!userId) return { alreadyProcessed: false };
 
 		const user = await ctx.db.get(userId);
-		const paidPlan = payment.amountNaira <= 100 ? 'sabi-day' : payment.amountNaira >= 20_000 ? 'school-xl' : payment.amountNaira >= 10_000 ? 'school' : 'family-plus';
+		// Prefer the plan recorded at checkout; fall back to amount inference
+		// only for legacy payments created before plan was stored.
+		const paidPlan =
+			payment.plan ?? (payment.amountNaira <= 100 ? 'sabi-day' : payment.amountNaira >= 20_000 ? 'school-xl' : payment.amountNaira >= 10_000 ? 'school' : 'family-plus');
+		const paidInterval = payment.interval ?? 'monthly';
 		await ctx.db.patch(userId, { plan: paidPlan });
 
-		// ₦100 = 24h day pass; ₦5,000/₦10,000/₦20,000 = 30-day plans.
-		const periodMs = payment.amountNaira <= 100 ? 86_400_000 : 30 * 86_400_000;
+		// ₦100 = 24h day pass; monthly plans = 30 days; annual = 365 days.
+		const periodMs = periodMsFor(paidPlan, paidInterval);
 		const existing = await ctx.db
 			.query('subscriptions')
 			.withIndex('by_user', (q) => q.eq('userId', userId))
@@ -238,6 +265,8 @@ export const confirmPayment = mutation({
 		if (active) {
 			await ctx.db.patch(active._id, {
 				status: 'active',
+				plan: paidPlan,
+				interval: paidInterval as 'monthly' | 'annual',
 				amountNaira: payment.amountNaira,
 				provider: payment.provider as 'paystack' | 'transfer' | 'ussd',
 				reference,
@@ -248,7 +277,7 @@ export const confirmPayment = mutation({
 				userId,
 				plan: paidPlan,
 				amountNaira: payment.amountNaira,
-				interval: 'monthly',
+				interval: paidInterval as 'monthly' | 'annual',
 				status: 'active',
 				provider: payment.provider as 'paystack' | 'transfer' | 'ussd',
 				reference,
@@ -270,7 +299,7 @@ export const confirmPayment = mutation({
 	}
 });
 
-export const cancel = mutation({
+export const cancel = internalMutation({
 	args: { userId: v.id('users') },
 	handler: async (ctx, { userId }) => {
 		const subs = await ctx.db

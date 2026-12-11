@@ -1,3 +1,5 @@
+import { authenticateRequest, rateLimit } from '../lib/accounts';
+
 const UNSAFE = [
 	'kill myself',
 	'suicide',
@@ -96,6 +98,8 @@ function availableModels(env: Record<string, unknown>): ModelEntry[] {
 /** Catalogue the client model selector reads: only routable models are listed. */
 export const onRequestGet = async (context: any) => {
 	const env = context.env ?? {};
+	const caller = await authenticateRequest(context.request, env);
+	if (!caller) return Response.json({ ok: false, error: 'Sign in to use the tutor.' }, { status: 401 });
 	const models = availableModels(env).map((m) => ({ id: m.id, provider: m.provider, label: m.label }));
 	return Response.json({ ok: true, models, auto: models.length > 1 });
 };
@@ -118,6 +122,10 @@ Rules:
 
 export const onRequestPost = async (context: any) => {
 	const env = context.env ?? {};
+	const caller = await authenticateRequest(context.request, env);
+	if (!caller) return Response.json({ reply: null, error: 'Sign in to use the tutor.' }, { status: 401 });
+	const limited = await rateLimit(env, `tutor:${caller.email}`, 30, 60);
+	if (!limited.allowed) return Response.json({ reply: null, error: 'The tutor is resting — try again in a minute.' }, { status: 429 });
 	const body = await context.request.json().catch(() => null);
 	const raw = Array.isArray(body?.messages) ? body.messages.slice(-10) : [];
 	const messages: ChatMessage[] = raw

@@ -55,7 +55,10 @@ export const onRequestPost = async (context: any) => {
 	const generic = { ok: true, message: 'If that email has an account, a reset code is on its way.' };
 	if (!account || !account.passwordHash) return json(generic);
 
-	const code = String(Math.floor(100000 + Math.random() * 900000));
+	// Cryptographically random 6-digit code (never Math.random for credentials).
+	const span = new Uint32Array(1);
+	crypto.getRandomValues(span);
+	const code = String(100000 + (span[0] % 900000));
 	const store = env.SABIFY_AUTH;
 	if (!store) return json({ ok: false, error: 'Account storage is not configured.' }, 503);
 	await store.put(

@@ -1,5 +1,6 @@
 import { AwsClient } from 'aws4fetch';
-import { getCookie, json, verifyToken } from '../../lib/session';
+import { json } from '../../lib/session';
+import { authenticateRequest } from '../../lib/accounts';
 
 const ALLOWED = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml', 'application/pdf']);
 
@@ -14,8 +15,7 @@ function safeName(input: string): string {
 
 export const onRequestPost = async (context: any) => {
 	const env = context.env ?? {};
-	const token = getCookie(context.request, 'sabify_session');
-	const session = token && env.ADMIN_SESSION_SECRET ? await verifyToken(token, env.ADMIN_SESSION_SECRET) : null;
+	const session = await authenticateRequest(context.request, env);
 	if (!session || (session.role !== 'superadmin' && session.role !== 'admin' && session.role !== 'teacher')) {
 		return json({ ok: false, error: 'Sign in as a teacher or administrator to upload.' }, 401);
 	}
