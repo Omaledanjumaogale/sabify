@@ -37,5 +37,9 @@
     "canvas-confetti": "^1.9.4",
     "convex": "^1.51.0",
     "three": "^0.187.0"
+  },
+  "overrides": {
+    "ws": "^8.23.1",
+    "undici": "^7.30.1"
   }
 }
