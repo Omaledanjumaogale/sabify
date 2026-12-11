@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Shell from '$lib/components/Shell.svelte';
 	import type { Snippet } from 'svelte';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { session } from '$lib/stores/session';
 	import { toast } from '$lib/stores/toast';

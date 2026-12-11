@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ArrowRight, BookOpen, Filter, Search, Sparkles } from '@lucide/svelte';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import SubjectCard from '$lib/components/SubjectCard.svelte';
 	import CourseCard from '$lib/components/CourseCard.svelte';
 	import SectionHeader from '$lib/components/SectionHeader.svelte';

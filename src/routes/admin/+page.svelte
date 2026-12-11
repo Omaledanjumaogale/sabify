@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { ArrowRight, BookOpen, ChevronRight, CreditCard, Globe2, GraduationCap, Server, ShieldCheck, Sparkles, TrendingUp, Users } from '@lucide/svelte';
-	import { env } from '$env/dynamic/public';
+	import * as env from '$app/env/public';
 	import { courses, subjects } from '$lib/data/curriculum';
 	import { formatNaira } from '$lib/utils';
 	import BarChart from '$lib/components/BarChart.svelte';

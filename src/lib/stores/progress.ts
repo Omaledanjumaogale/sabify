@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { safeRemove } from '$lib/engine/safeStorage';
 import { derived, get, writable } from 'svelte/store';
 import { badges as badgeSeed, quests as questSeed, type BadgeDef, type Quest } from '$lib/data/seed';

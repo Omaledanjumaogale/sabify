@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { derived, writable } from 'svelte/store';
 import { getAward, medalTiersForScore, type AwardDef } from '$lib/data/awards';
 import { toast } from '$lib/stores/toast';

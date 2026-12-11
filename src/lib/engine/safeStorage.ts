@@ -9,7 +9,7 @@
  * Every storage touch in the app goes through these helpers so a blocked
  * storage degrades to "no saved state" instead of crashing the page.
  */
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 export function safeGet(storage: 'local' | 'session', key: string): string | null {
 	if (!browser) return null;

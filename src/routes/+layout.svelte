@@ -3,7 +3,7 @@
 	import ToastHost from '$lib/components/ToastHost.svelte';
 	import Confetti from '$lib/components/Confetti.svelte';
 	import { onMount, type Snippet } from 'svelte';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { initBackendSync } from '$lib/backend/sync';
 import { safeGet, safeSet } from '$lib/engine/safeStorage';
 	import { captureReferralFromUrl, attachPendingReferral, startDownlineEngine, ensureEwinId, startTeacherEarningsEngine } from '$lib/stores/wallet';

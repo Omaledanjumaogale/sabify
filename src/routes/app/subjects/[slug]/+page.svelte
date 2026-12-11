@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ArrowRight, BookOpen, Check, Clock, Gamepad2, Sparkles, Target, Zap } from '@lucide/svelte';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { getSubject, coursesForSubject, getLesson } from '$lib/data/curriculum';
 	import { games } from '$lib/data/games';
 	import { progress } from '$lib/stores/progress';

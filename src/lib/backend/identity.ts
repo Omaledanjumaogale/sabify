@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { convexConfigured, convexMutation, convexQuery } from './convex';
 
 const KEY = 'sabify.convex.identity.v1';

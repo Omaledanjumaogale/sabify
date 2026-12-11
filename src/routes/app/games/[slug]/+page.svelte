@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { getGame } from '$lib/data/games';
 	import { Swords } from '@lucide/svelte';
 	import EmptyState from '$lib/components/EmptyState.svelte';

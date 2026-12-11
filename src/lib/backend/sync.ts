@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { get } from 'svelte/store';
 import { progress } from '$lib/stores/progress';
 import { session } from '$lib/stores/session';

@@ -4,7 +4,7 @@
 	import { addPlaySeconds, playSecondsToday } from '$lib/stores/social';
 	import { checkPlaytimeAward } from '$lib/stores/awards';
 	import { onMount } from 'svelte';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { session } from '$lib/stores/session';
 	import { stashNext } from '$lib/access';

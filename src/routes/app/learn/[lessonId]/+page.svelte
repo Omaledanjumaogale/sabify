@@ -16,7 +16,7 @@
 		Target,
 		Zap
 	} from '@lucide/svelte';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { getLesson, getCourseForLesson } from '$lib/data/curriculum';
 	import { completeLesson, progress } from '$lib/stores/progress';
 	import { toast } from '$lib/stores/toast';
