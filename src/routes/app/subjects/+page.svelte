@@ -7,7 +7,7 @@
 	import { subjects, courses, curricula, coursesForSubject } from '$lib/data/curriculum';
 	import { progress } from '$lib/stores/progress';
 
-	let q = $derived($page.url.searchParams.get('q')?.toLowerCase() ?? '');
+	let q = $derived(page.url.searchParams.get('q')?.toLowerCase() ?? '');
 	let filter = $state('all');
 	let level = $state('all');
 

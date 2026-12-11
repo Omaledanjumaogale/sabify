@@ -133,7 +133,7 @@ import { formatNaira } from '$lib/utils';
 	];
 
 	let nav = $derived(role === 'teacher' ? teacherNav : role === 'parent' ? parentNav : role === 'admin' ? adminNav : learnerNav);
-	let path = $derived($page.url.pathname);
+	let path = $derived(page.url.pathname);
 	let user = $derived($session.user);
 	let identity = $derived(
 		role === 'teacher'

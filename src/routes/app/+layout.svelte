@@ -21,14 +21,14 @@
 		return () => clearInterval(timer);
 	});
 
-	let path = $derived($page.url.pathname);
+	let path = $derived(page.url.pathname);
 	let loading = $derived($session.status === 'loading');
 	let authed = $derived(Boolean($session.user));
 
 	// RBAC gate — no account: any deep link is preserved through credentials.
 	$effect(() => {
 		if (!loading && !authed) {
-			const next = path + $page.url.search;
+			const next = path + page.url.search;
 			stashNext(next);
 			goto('/login?next=' + encodeURIComponent(next), { replaceState: true });
 		}

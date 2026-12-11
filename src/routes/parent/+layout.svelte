@@ -9,14 +9,14 @@
 
 	let { children }: { children: Snippet } = $props();
 
-	let path = $derived($page.url.pathname);
+	let path = $derived(page.url.pathname);
 	let loading = $derived($session.status === 'loading');
 	let authed = $derived(Boolean($session.user));
 	let roleOk = $derived(authed && roleAllowed($session.user!.role, 'parent'));
 
 	$effect(() => {
 		if (!loading && !authed) {
-			goto('/login?next=' + encodeURIComponent(path + $page.url.search), { replaceState: true });
+			goto('/login?next=' + encodeURIComponent(path + page.url.search), { replaceState: true });
 		}
 	});
 

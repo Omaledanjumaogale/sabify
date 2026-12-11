@@ -42,7 +42,7 @@ import { safeGet, safeSet } from '$lib/engine/safeStorage';
 
 	// A fresh ?ref= can arrive while navigating (shared WhatsApp links etc.).
 	$effect(() => {
-		const url = $page.url;
+		const url = page.url;
 		captureReferralFromUrl(url.search);
 	});
 

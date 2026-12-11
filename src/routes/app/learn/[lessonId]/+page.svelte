@@ -28,7 +28,7 @@
 	import ProgressRing from '$lib/components/ProgressRing.svelte';
 	import Mascot from '$lib/components/Mascot.svelte';
 
-	let lessonId = $derived($page.params.lessonId ?? '');
+	let lessonId = $derived(page.params.lessonId ?? '');
 	let lesson = $derived(getLesson(lessonId));
 	let course = $derived(getCourseForLesson(lessonId));
 	let allLessons = $derived(course?.modules.flatMap((m) => m.lessons) ?? []);

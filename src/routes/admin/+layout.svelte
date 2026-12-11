@@ -9,7 +9,7 @@
 
 	let { children }: { children: Snippet } = $props();
 
-	let path = $derived($page.url.pathname);
+	let path = $derived(page.url.pathname);
 	let loading = $derived($session.status === 'loading');
 	let authed = $derived(Boolean($session.user));
 	// Only platform administrators may open the admin console.
@@ -18,7 +18,7 @@
 	// Gate 1 — no account: credentials required, deep link preserved.
 	$effect(() => {
 		if (!loading && !authed) {
-			goto('/login?next=' + encodeURIComponent(path + $page.url.search), { replaceState: true });
+			goto('/login?next=' + encodeURIComponent(path + page.url.search), { replaceState: true });
 			return;
 		}
 	});

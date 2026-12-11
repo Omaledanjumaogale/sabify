@@ -9,7 +9,7 @@
 	import EmptyState from '$lib/components/EmptyState.svelte';
 	import GameCard from '$lib/components/GameCard.svelte';
 
-	let slug = $derived($page.params.slug ?? '');
+	let slug = $derived(page.params.slug ?? '');
 	let subject = $derived(getSubject(slug));
 	let courses = $derived(subject ? coursesForSubject(subject.id) : []);
 	let lessons = $derived(courses.flatMap((c) => c.modules.flatMap((m) => m.lessons)));

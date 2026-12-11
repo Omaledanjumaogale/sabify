@@ -19,7 +19,7 @@
 	import Ludo3D from '$lib/components/games/Ludo3D.svelte';
 	import JujuCards from '$lib/components/games/JujuCards.svelte';
 
-	let slug = $derived($page.params.slug ?? '');
+	let slug = $derived(page.params.slug ?? '');
 	let game = $derived(getGame(slug));
 </script>
 
