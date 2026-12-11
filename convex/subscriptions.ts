@@ -1,5 +1,5 @@
 import { v } from 'convex/values';
-import { internalMutation, query } from './_generated/server';
+import { internalMutation, internalQuery, query } from './_generated/server';
 
 const plan = v.union(
 	v.literal('sabi-day'),
@@ -244,6 +244,25 @@ export const startCheckout = internalMutation({
 			createdAt: Date.now()
 		});
 		return { paymentId, reference, amountNaira };
+	}
+});
+
+** Read-back for webhook verification: Pages Functions compare the gateway's
+ *  re-queried amount/reference against this pending record before settling. */
+export const paymentByReference = internalQuery({
+	args: { reference: v.string() },
+	handler: async (ctx, { reference }) => {
+		const payment = await ctx.db
+			.query('payments')
+			.withIndex('by_reference', (q) => q.eq('reference', reference))
+			.first();
+		if (!payment) return null;
+		return {
+			amountNaira: payment.amountNaira,
+			status: payment.status,
+			provider: payment.provider,
+			userId: payment.userId
+		};
 	}
 });
 

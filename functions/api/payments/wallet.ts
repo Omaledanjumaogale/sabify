@@ -17,8 +17,8 @@ export const onRequestGet = async (context: any) => {
 
 	const gateways = gatewayStatus(env);
 	const bridge = await hubWalletRequest(env, 'balance', {
-		email: caller.email,
-		userId: caller.sub,
+		subject: caller.sub,
+		key: `sabify:balance:${caller.sub}:${crypto.randomUUID()}`,
 		platformId: 'sabify'
 	});
 

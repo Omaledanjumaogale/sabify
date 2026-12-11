@@ -5,6 +5,29 @@
 	import Mascot from '$lib/components/Mascot.svelte';
 	import { pricingPlans, faqs, testimonials } from '$lib/data/seed';
 	import { formatNaira } from '$lib/utils';
+	import { get } from 'svelte/store';
+	import { session } from '$lib/stores/session';
+	import { startSabifyCheckout, type PaymentProvider, type SabifyPlan } from '$lib/payments/checkout';
+
+	let sessionState = $state(get(session));
+	$effect(() => session.subscribe((v) => (sessionState = v)));
+	let paying = $state('');
+	let payError = $state('');
+	let payNotice = $state('');
+
+	async function pay(planId: SabifyPlan, provider: PaymentProvider) {
+		paying = `${planId}:${provider}`;
+		payError = '';
+		payNotice = '';
+		try {
+			const outcome = await startSabifyCheckout(planId, provider);
+			if (outcome.activated) payNotice = 'E-WIN wallet checkout complete — your plan is active now.';
+		} catch (error) {
+			payError = error instanceof Error ? error.message : 'Payment could not be completed. Please try again.';
+		} finally {
+			paying = '';
+		}
+	}
 
 	let activeFaq = $state(0);
 
@@ -64,10 +87,20 @@
 								<li class="flex items-start gap-1.5 text-[0.72rem] font-semibold"><Check size={13} class={`mt-0.5 shrink-0 ${plan.highlight ? 'text-lime' : 'text-emerald'}`} /><span class={plan.highlight ? 'text-white/75' : 'text-[#3f564b]'}>{f}</span></li>
 							{/each}
 						</ul>
-						<a href="/signup" class={`btn mt-5 ${plan.highlight ? 'btn-lime' : 'btn-ghost'} btn-sm`}>{plan.cta}</a>
+						{#if sessionState.user && plan.price > 0}
+							<div class="mt-5 grid grid-cols-2 gap-2">
+								{#each [['flutterwave', 'Flutterwave'], ['korapay', 'Korapay'], ['opay', 'OPay'], ['ewin-wallet', 'E-WIN wallet']] as [provider, label]}
+									<button type="button" class="btn btn-sm {plan.highlight ? 'btn-lime' : 'btn-ghost'}" disabled={paying !== ''} onclick={() => pay(plan.id as SabifyPlan, provider as PaymentProvider)}>{paying === `${plan.id}:${provider}` ? 'Opening…' : label}</button>
+								{/each}
+							</div>
+						{:else}
+							<a href="/signup" class={`btn mt-5 ${plan.highlight ? 'btn-lime' : 'btn-ghost'} btn-sm`}>{plan.cta}</a>
+						{/if}
 					</div>
 				{/each}
 			</div>
+			{#if payError}<p class="mt-4 text-center text-sm font-bold text-red-700" role="alert">{payError}</p>{/if}
+			{#if payNotice}<p class="mt-4 text-center text-sm font-bold text-emerald-700" role="status">{payNotice}</p>{/if}
 			<div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-[0.8rem] font-bold text-slate">
 				<span class="flex items-center gap-1"><Clock size={13} /> Day Pass locks itself after 24 hours</span>
 				<span class="flex items-center gap-1"><ShieldCheck size={13} /> Flutterwave · Korapay · OPay via the E-WIN wallet</span>
