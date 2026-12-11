@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { BadgePercent, Banknote, Check, Copy, Info, Share2, Users, Wallet as WalletIcon } from '@lucide/svelte';
+	import { onMount } from 'svelte';
+	import { BadgePercent, Banknote, Check, Copy, ExternalLink, Info, Share2, Users, Wallet as WalletIcon } from '@lucide/svelte';
 	import { wallet, COMMISSION_PERCENT, referralLink } from '$lib/stores/wallet';
 	import { formatNaira } from '$lib/utils';
 	import { toast } from '$lib/stores/toast';
@@ -7,6 +8,19 @@
 	let w = $derived($wallet);
 	let link = $derived(referralLink(w.ewinId));
 	let copied = $state<'link' | 'id' | null>(null);
+	let hubAvailable = $state<boolean | null>(null);
+
+	onMount(async () => {
+		try {
+			const response = await fetch('/api/payments/wallet');
+			if (response.ok) {
+				const data = await response.json();
+				hubAvailable = Boolean(data.available);
+			}
+		} catch {
+			hubAvailable = false;
+		}
+	});
 
 	async function copy(text: string, which: 'link' | 'id') {
 		try {
@@ -76,6 +90,28 @@
 					Referral commission is <strong>{COMMISSION_PERCENT}%</strong> of a verified payment. It is credited by the server ledger — this page never adds money on its own.
 				</p>
 			</div>
+		</div>
+	</div>
+
+	<div class="card p-4 sm:p-5">
+		<div class="flex flex-wrap items-center justify-between gap-3">
+			<div>
+				<h2 class="display text-lg font-semibold">Top up your wallet</h2>
+				<p class="mt-1 max-w-xl text-sm leading-relaxed text-slate">
+					Your balance lives in the central E-WIN wallet. Top it up with <strong>Flutterwave</strong>, <strong>Korapay</strong> or <strong>OPay</strong> on the hub — Sabify plans are then deducted from your wallet balance.
+				</p>
+			</div>
+			<a href="https://ewinproject.org/wallet" target="_blank" rel="noreferrer" class="btn btn-primary btn-sm shrink-0">Open E-WIN wallet top-up <ExternalLink size={14} /></a>
+		</div>
+		<div class="mt-3 flex flex-wrap items-center gap-2">
+			<span class="pill">Flutterwave</span>
+			<span class="pill">Korapay</span>
+			<span class="pill">OPay</span>
+			{#if hubAvailable === true}
+				<span class="pill pill-green text-[0.72rem]">Hub wallet connected</span>
+			{:else if hubAvailable === false}
+				<span class="pill pill-gold text-[0.72rem]">Hub balance unavailable here — manage on the hub</span>
+			{/if}
 		</div>
 	</div>
 

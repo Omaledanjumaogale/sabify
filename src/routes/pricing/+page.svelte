@@ -70,7 +70,7 @@
 			</div>
 			<div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-[0.8rem] font-bold text-slate">
 				<span class="flex items-center gap-1"><Clock size={13} /> Day Pass locks itself after 24 hours</span>
-				<span class="flex items-center gap-1"><ShieldCheck size={13} /> Secure Paystack & Flutterwave checkout</span>
+				<span class="flex items-center gap-1"><ShieldCheck size={13} /> Flutterwave · Korapay · OPay via the E-WIN wallet</span>
 				<span class="flex items-center gap-1"><Zap size={13} /> No hidden fees</span>
 				<span class="flex items-center gap-1"><Users size={13} /> School invoices available</span>
 			</div>

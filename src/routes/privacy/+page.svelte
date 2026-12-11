@@ -39,7 +39,7 @@
 		<li><strong>Convex</strong> provides the cloud database for learning data when cloud sync is enabled.</li>
 		<li><strong>Google and GitHub</strong> handle sign-in only when you choose those buttons.</li>
 		<li><strong>Resend</strong> delivers password-reset email when that service is configured.</li>
-		<li><strong>Paystack</strong> processes payments when payments are enabled.</li>
+		<li><strong>Flutterwave, Korapay and OPay</strong> process wallet top-ups on the central E-WIN Hub; Sabify plans are deducted from your hub wallet balance.</li>
 		<li><strong>Agnes AI and Cloudflare Workers AI</strong> generate tutor responses. Prompts are sent without your email address or password.</li>
 	</ul>
 	<p>We do not sell personal data. We disclose it only to these processors, to a school that administers your seat, or where the law requires it.</p>

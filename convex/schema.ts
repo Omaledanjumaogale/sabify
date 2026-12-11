@@ -221,7 +221,14 @@ export default defineSchema({
 		amountNaira: v.number(),
 		interval: v.union(v.literal('monthly'), v.literal('annual')),
 		status: v.union(v.literal('active'), v.literal('past_due'), v.literal('cancelled'), v.literal('trialing')),
-		provider: v.union(v.literal('paystack'), v.literal('transfer'), v.literal('ussd')),
+		provider: v.union(
+			v.literal('flutterwave'),
+			v.literal('korapay'),
+			v.literal('opay'),
+			v.literal('ewin-wallet'),
+			v.literal('transfer'),
+			v.literal('ussd')
+		),
 		reference: v.string(),
 		currentPeriodEnd: v.number(),
 		createdAt: v.number()

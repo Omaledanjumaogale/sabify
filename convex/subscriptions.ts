@@ -8,7 +8,23 @@ const plan = v.union(
 	v.literal('school-xl')
 );
 const interval = v.union(v.literal('monthly'), v.literal('annual'));
-const provider = v.union(v.literal('paystack'), v.literal('transfer'), v.literal('ussd'));
+// Cash enters the E-WIN Hub wallet via Flutterwave, Korapay or OPay; plan
+// purchases are deducted from that wallet ('ewin-wallet') or settled by a
+// verified gateway webhook for a Sabify checkout reference.
+const provider = v.union(
+	v.literal('flutterwave'),
+	v.literal('korapay'),
+	v.literal('opay'),
+	v.literal('ewin-wallet'),
+	v.literal('transfer'),
+	v.literal('ussd')
+);
+type PaymentProvider = 'flutterwave' | 'korapay' | 'opay' | 'ewin-wallet' | 'transfer' | 'ussd';
+function normalizeProvider(value: string): PaymentProvider {
+	return (['flutterwave', 'korapay', 'opay', 'ewin-wallet', 'transfer', 'ussd'] as PaymentProvider[]).includes(value as PaymentProvider)
+		? (value as PaymentProvider)
+		: 'ewin-wallet';
+}
 
 const PRICES = {
 	'sabi-day': 100,
@@ -84,7 +100,7 @@ export const activateDayPass = internalMutation({
 				amountNaira: 100,
 				interval: 'monthly',
 				status: 'active',
-				provider: 'paystack',
+				provider: 'ewin-wallet',
 				reference,
 				currentPeriodEnd: periodEnd,
 				createdAt: now
@@ -158,7 +174,7 @@ export const redeemPlanKey = internalMutation({
 				amountNaira: 0,
 				interval: 'monthly',
 				status: 'active',
-				provider: 'paystack',
+				provider: 'ewin-wallet',
 				reference: normalized,
 				currentPeriodEnd: key.expiresAt,
 				createdAt: Date.now()
@@ -207,7 +223,8 @@ export const invoices = query({
 	}
 });
 
-/** Creates a pending payment. The client then opens Paystack with the returned reference. */
+/** Creates a pending payment. The hub wallet is debited, or the returned
+ *  reference is paid through Flutterwave/Korapay/OPay and settled by webhook. */
 export const startCheckout = internalMutation({
 	args: { userId: v.id('users'), plan, interval, provider },
 	handler: async (ctx, { userId, plan, interval, provider }) => {
@@ -230,7 +247,8 @@ export const startCheckout = internalMutation({
 	}
 });
 
-/** Called by the verified payment webhook after Paystack confirms the charge. */
+/** Called by the verified gateway webhook (Flutterwave/Korapay/OPay) after
+ *  the charge succeeds, or by the hub after a wallet debit. */
 export const confirmPayment = internalMutation({
 	args: { reference: v.string() },
 	handler: async (ctx, { reference }) => {
@@ -268,7 +286,7 @@ export const confirmPayment = internalMutation({
 				plan: paidPlan,
 				interval: paidInterval as 'monthly' | 'annual',
 				amountNaira: payment.amountNaira,
-				provider: payment.provider as 'paystack' | 'transfer' | 'ussd',
+				provider: normalizeProvider(payment.provider),
 				reference,
 				currentPeriodEnd: Date.now() + periodMs
 			});
@@ -279,7 +297,7 @@ export const confirmPayment = internalMutation({
 				amountNaira: payment.amountNaira,
 				interval: paidInterval as 'monthly' | 'annual',
 				status: 'active',
-				provider: payment.provider as 'paystack' | 'transfer' | 'ussd',
+				provider: normalizeProvider(payment.provider),
 				reference,
 				currentPeriodEnd: Date.now() + periodMs,
 				createdAt: Date.now()

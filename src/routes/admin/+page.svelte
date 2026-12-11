@@ -39,7 +39,7 @@
 		{ l: 'Agnes AI tutor', v: services?.llm ? 'Operational' : 'Offline tutor', ok: Boolean(services?.llm), note: services?.llm ? 'Live model connected' : 'Rule-based fallback' },
 		{ l: 'Google sign-in', v: services?.google ? 'Configured' : 'Not configured', ok: Boolean(services?.google), note: 'OAuth 2.0 with state check' },
 		{ l: 'GitHub sign-in', v: services?.github ? 'Configured' : 'Not configured', ok: Boolean(services?.github), note: 'Verified email required' },
-		{ l: 'Payments', v: services?.payments ? 'Paystack connected' : 'Not connected', ok: Boolean(services?.payments), note: services?.payments ? 'Live checkout enabled' : 'Plans start on Free' },
+		{ l: 'Payments', v: services?.payments ? 'Gateway connected' : 'Not connected', ok: Boolean(services?.payments), note: services?.payments ? 'Flutterwave / Korapay / OPay → E-WIN wallet' : 'Plans start on Free' },
 		{ l: 'Transactional email', v: services?.email ? 'Resend connected' : 'Not configured', ok: Boolean(services?.email), note: services?.email ? 'Password resets enabled' : 'Reset requests return 503' },
 		{ l: 'R2 media', v: services?.r2 ? 'Connected' : 'Not configured', ok: Boolean(services?.r2), note: 'Signed upload URLs' }
 	]);
@@ -106,7 +106,7 @@
 		<StatCard label="Learners" value={stats ? stats.byRole.learner.toLocaleString() : '—'} emoji="👩🏾‍🎓" tone="bg-[#eaf8ff]" sub={stats ? `${stats.newToday} joined today` : 'Loading live data'} />
 		<StatCard label="Teachers" value={stats ? stats.byRole.teacher.toLocaleString() : '—'} emoji="👨🏾‍🏫" tone="bg-[#f0edff]" sub={stats ? `${stats.newThisWeek} new this week` : 'Loading live data'} />
 		<StatCard label="Parents" value={stats ? stats.byRole.parent.toLocaleString() : '—'} emoji="🏫" tone="bg-[#fff4d2]" sub={stats ? `${stats.byRole.admin} admin accounts` : 'Loading live data'} />
-		<StatCard label="MRR" value={formatNaira(0, true)} emoji="💳" tone="bg-[#fff1ee]" sub={services?.payments ? 'Paystack connected' : 'No payment provider'} />
+		<StatCard label="MRR" value={formatNaira(0, true)} emoji="💳" tone="bg-[#fff1ee]" sub={services?.payments ? 'E-WIN wallet billing live' : 'No payment gateway configured'} />
 	</div>
 
 	<div class="grid gap-4 xl:grid-cols-[1.5fr_1fr]">
@@ -239,7 +239,7 @@
 
 			<div class="card p-4">
 				<div class="flex items-center gap-2"><CreditCard size={16} class="text-forest" /><p class="text-sm font-extrabold">Billing</p></div>
-				<p class="mt-1 text-[0.8rem] leading-relaxed text-slate">No payment provider is connected, so no charges are being made. Connect Paystack before offering paid plans.</p>
+				<p class="mt-1 text-[0.8rem] leading-relaxed text-slate">No payment gateway is connected, so no charges are being made. Configure Flutterwave, Korapay or OPay (cash-in to the E-WIN Hub wallet) before offering paid plans.</p>
 				<a href="/admin/revenue" class="btn btn-ghost btn-sm mt-2 w-full">Billing overview <ChevronRight size={13} /></a>
 			</div>
 		</div>

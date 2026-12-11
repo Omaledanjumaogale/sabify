@@ -29,7 +29,7 @@
 		</div>
 		<div class="mt-4 rounded-xl border border-[#f0d9a8] bg-[#fff8e6] p-4">
 			<div class="flex items-center gap-2"><CreditCard size={16} class="text-[#7a4f00]" /><p class="text-sm font-extrabold text-[#7a4f00]">No payment provider connected</p></div>
-			<p class="mt-1 text-sm leading-relaxed text-[#7a4f00]/80">Paid plans cannot be purchased on this deployment until Paystack is configured. Nothing will be charged in the meantime.</p>
+			<p class="mt-1 text-sm leading-relaxed text-[#7a4f00]/80">Plans are paid from the family E-WIN wallet (topped up via Flutterwave, Korapay or OPay on the hub). This deployment cannot verify wallet debits yet, so nothing can be purchased or charged here.</p>
 		</div>
 		<a href="/pricing" class="btn btn-ghost btn-sm mt-3">Compare plans</a>
 	</div>

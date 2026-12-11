@@ -29,8 +29,9 @@
 			<span class="pill pill-green text-[0.7rem]">{plan === 'free' ? '● Free' : '● Active'}</span>
 		</div>
 		<div class="mt-4 rounded-xl border border-[#f0d9a8] bg-[#fff8e6] p-4">
-			<div class="flex items-center gap-2"><CreditCard size={16} class="text-[#7a4f00]" /><p class="text-sm font-extrabold text-[#7a4f00]">Checkout is not connected yet</p></div>
-			<p class="mt-1 text-sm leading-relaxed text-[#7a4f00]/80">This deployment has no payment provider key, so no card is charged and no plan can be activated here. Plans and prices below are the real catalogue.</p>
+			<div class="flex items-center gap-2"><CreditCard size={16} class="text-[#7a4f00]" /><p class="text-sm font-extrabold text-[#7a4f00]">Paid from your E-WIN wallet</p></div>
+			<p class="mt-1 text-sm leading-relaxed text-[#7a4f00]/80">Plans are deducted from your central E-WIN wallet balance — top the wallet up with <strong>Flutterwave</strong>, <strong>Korapay</strong> or <strong>OPay</strong> on the hub, then pay here. This deployment cannot verify wallet debits yet, so no plan can be activated and nothing is charged here. Plans and prices below are the real catalogue.</p>
+			<a href="https://ewinproject.org/wallet" target="_blank" rel="noreferrer" class="btn btn-ghost btn-sm mt-3">Top up on the E-WIN Hub ↗</a>
 		</div>
 	</div>
 
@@ -82,14 +83,15 @@
 	</div>
 </div>
 
-<Modal open={checkout !== null} title="Checkout unavailable" subtitle="No payment provider is connected" onclose={() => (checkout = null)}>
+<Modal open={checkout !== null} title="Wallet checkout unavailable" subtitle="E-WIN wallet bridge not configured" onclose={() => (checkout = null)}>
 	{#if checkout}
 		<div class="space-y-3">
 			<div class="rounded-2xl bg-[#f2fbdf] p-3">
 				<div class="flex items-center justify-between"><span class="text-sm font-extrabold">{checkout.name}</span><span class="display text-lg font-semibold">{formatNaira(checkout.price)}</span></div>
 				<p class="text-[0.72rem] text-slate">Nothing has been charged.</p>
 			</div>
-			<p class="text-sm leading-relaxed text-[#3f564b]">Paid plans open once Paystack is configured for this deployment. There is no demo checkout and no card form on this page.</p>
+			<p class="text-sm leading-relaxed text-[#3f564b]">Sabify plans are paid from your E-WIN wallet, which you top up with Flutterwave, Korapay or OPay on the hub. This deployment has no wallet-bridge credentials yet, so no debit can be verified here. There is no demo checkout and no card form on this page.</p>
+			<a href="https://ewinproject.org/wallet" target="_blank" rel="noreferrer" class="btn btn-ghost w-full">Open the E-WIN wallet ↗</a>
 			{#if checkout.id.startsWith('school')}
 				<a href="mailto:schools@sabify.ewinproject.org" class="btn btn-primary w-full">Email the schools team</a>
 			{:else}

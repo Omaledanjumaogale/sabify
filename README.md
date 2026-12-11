@@ -86,11 +86,13 @@ Build command `npm run build`, output directory `build`, Node 20+. Auto-deploys 
 | `ADMIN_SESSION_SECRET` | HMAC key for the signed `sabify_session` cookie |
 | `SUPER_ADMIN_EMAILS`, `SUPER_ADMIN_PASSWORD` | Break-glass admin account |
 | `GOOGLE_*`, `GITHUB_*` | OAuth clients |
-| `RESEND_API_KEY` / `RESEND_FROM` | Password-reset email |
-| `PAYSTACK_SECRET_KEY` / `PAYSTACK_PUBLIC_KEY` | Paid plans and webhooks |
+| `RESEND_API_KEY` / `AUTH_EMAIL_FROM` | Password-reset email |
+| `FLUTTERWAVE_*`, `KORAPAY_*`, `OPAY_*` | Gateway keys + webhook secrets; cash-in to the E-WIN Hub wallet |
+| `EWIN_WALLET_SECRET` / `EWIN_WALLET_BRIDGE_URL` | Hub wallet bridge credentials (plans are deducted from the hub wallet) |
+| `CONVEX_DEPLOY_KEY` | Lets verified gateway webhooks (`/api/payments/webhook/:gateway`) settle checkouts in Convex |
 | `R2_*` | Media uploads |
 
-Until `PAYSTACK_*` secrets exist, paid plans are catalogue-only and the UI says so; until `RESEND_*` exists, password reset is disabled. `/api/health` reports every one of these truthfully.
+Payments are wallet-first: the central E-WIN Hub wallet is the money authority, topped up via Flutterwave, Korapay or OPay, and Sabify plans are deducted from that balance. Until gateway keys and `EWIN_WALLET_SECRET` exist, paid plans are catalogue-only and the UI says so. Until `RESEND_*` exists, password reset is disabled. `/api/health` reports every one of these truthfully.
 
 ---
 

@@ -45,11 +45,11 @@
 			{#if !checked}
 				<p class="mt-3 text-sm text-slate">Checking the deployed API…</p>
 			{:else if payments}
-				<p class="mt-3 text-sm leading-relaxed text-slate">Paystack is configured. Successful charges, invoices and refunds will appear here once the first checkout completes. Nothing is simulated on this screen.</p>
+				<p class="mt-3 text-sm leading-relaxed text-slate">A payment gateway is configured. Successful charges, invoices and refunds will appear here once the first checkout completes. Nothing is simulated on this screen.</p>
 			{:else}
 				<div class="mt-3 rounded-xl border border-[#f0d9a8] bg-[#fff8e6] p-4">
 					<p class="text-sm font-extrabold text-[#7a4f00]">No payment provider connected</p>
-					<p class="mt-1 text-sm leading-relaxed text-[#7a4f00]/80">The deployment has no <code class="rounded bg-white/60 px-1 py-0.5 text-[0.8rem]">PAYSTACK_SECRET_KEY</code>. Checkout stays unavailable and every account remains on the Free plan. Add the key in Cloudflare Pages → Settings → Environment variables, then redeploy.</p>
+					<p class="mt-1 text-sm leading-relaxed text-[#7a4f00]/80">The deployment has no gateway keys (<code class="rounded bg-white/60 px-1 py-0.5 text-[0.8rem]">FLUTTERWAVE_SECRET_KEY</code>, <code class="rounded bg-white/60 px-1 py-0.5 text-[0.8rem]">KORAPAY_SECRET_KEY</code> or <code class="rounded bg-white/60 px-1 py-0.5 text-[0.8rem]">OPAY_SECRET_KEY</code>) and no E-WIN wallet bridge credentials. Wallet checkout stays unavailable and every account remains on the Free plan. Add the keys in Cloudflare Pages → Settings → Environment variables, then redeploy.</p>
 				</div>
 			{/if}
 			<div class="mt-4 rounded-xl bg-[#faf8f0] p-4">
@@ -62,7 +62,7 @@
 			<div class="flex items-center gap-2"><ReceiptText size={17} class="text-forest" /><h2 class="display text-base font-semibold">Transactions</h2></div>
 			<div class="mt-6 rounded-xl border border-dashed border-[#dcd6c4] p-6 text-center">
 				<p class="text-sm font-extrabold">No transactions yet</p>
-				<p class="mt-1 text-sm leading-relaxed text-slate">Payments appear here after Paystack confirms them. Exporting an empty report is disabled.</p>
+				<p class="mt-1 text-sm leading-relaxed text-slate">Payments appear here after a gateway webhook (Flutterwave / Korapay / OPay) or a hub wallet debit confirms them. Exporting an empty report is disabled.</p>
 			</div>
 		</div>
 	</div>
